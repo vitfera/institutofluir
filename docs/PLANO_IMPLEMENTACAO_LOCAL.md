@@ -60,12 +60,12 @@ Os rascunhos nunca geram rotas, arquivos públicos, sitemap ou resultados de bus
 
 ## Etapa 5 — busca e SEO
 
-- [ ] Usar Pagefind Component UI no cabeçalho desktop/mobile e índice após Astro.
-- [ ] Configurar canonical, Open Graph, JSON-LD de organização, sitemap, robots e 404.
-- [ ] Manter versão local sem indexação por padrão; produção depende de configuração explícita.
-- [ ] Testar busca, abertura/Escape/foco, rotas e exclusão de dados privados no build.
-- [ ] Registrar resultados e limites em docs/VERIFICACAO_LOCAL.md e atualizar status.
-- [ ] Commit: feat: integra busca Pagefind e metadados SEO.
+- [x] Usar Pagefind Component UI no cabeçalho desktop/mobile e índice após Astro.
+- [x] Configurar canonical, Open Graph, JSON-LD de organização, sitemap, robots e 404.
+- [x] Manter versão local sem indexação por padrão; produção depende de configuração explícita.
+- [x] Testar busca, abertura/Escape/foco, rotas e exclusão de dados privados no build.
+- [x] Registrar resultados e limites em docs/VERIFICACAO_LOCAL.md e atualizar status.
+- [x] Commit: feat: integra busca Pagefind e metadados SEO.
 
 ## Verificação e limites
 

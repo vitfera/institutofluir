@@ -1,0 +1,66 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+test('busca no cabeçalho encontra os dois projetos e devolve o foco ao fechar', async ({page}) => {
+  await page.goto('/');
+  const trigger = page.getByRole('button', {name:'Pesquisar no site', exact:true});
+  await expect(trigger).toBeVisible(); await trigger.click();
+  const input = page.locator('pagefind-modal input[type="search"]');
+  await expect(input).toBeFocused(); await input.fill('Raias');
+  await expect(page.locator('pagefind-modal pagefind-results a').filter({hasText:'Raias do Amanhã'}).first()).toBeVisible();
+  await expect(page.locator('pagefind-modal .result-type').filter({hasText:'Projeto'}).first()).toBeVisible();
+  await input.fill('Festival');
+  await expect(page.locator('pagefind-modal pagefind-results a').filter({hasText:'Festival das Minas'}).first()).toBeVisible();
+  const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+  expect(results.violations).toEqual([]);
+  await input.fill('DRE');
+  await expect(page.locator('pagefind-modal pagefind-summary')).toContainText(/nenhum|0/i);
+  await expect(page.locator('pagefind-modal pagefind-results a')).toHaveCount(0);
+  await page.keyboard.press('Escape'); await expect(trigger).toBeFocused();
+});
+
+test('mobile mantém lupa visível e menu operável com Escape', async ({page}) => {
+  await page.setViewportSize({width:375,height:812}); await page.goto('/');
+  await expect(page.getByRole('button',{name:'Pesquisar no site',exact:true})).toBeVisible();
+  const menu = page.getByRole('button',{name:'Menu',exact:true}); await menu.click();
+  await expect(menu).toHaveAttribute('aria-expanded','true');
+  await expect(page.locator('#primary-nav').getByRole('link',{name:'Projetos',exact:true})).toBeVisible();
+  await menu.focus(); await page.keyboard.press('Escape'); await expect(menu).toHaveAttribute('aria-expanded','false'); await expect(menu).toBeFocused();
+});
+
+test('home, projetos e transparência refluem entre 320 e 1440 pixels', async ({page}) => {
+  for (const width of [320,375,768,1024,1440]) {
+    await page.setViewportSize({width,height:900});
+    for (const path of ['/','/projetos/','/transparencia/']) {
+      await page.goto(path);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+      expect(overflow,`${path} em ${width}px`).toBe(false);
+      if (path === '/' && [375,1440].includes(width)) await page.screenshot({path:`test-results/home-${width}.png`});
+    }
+  }
+});
+
+test('canonical, contato e exclusão de rascunhos permanecem consistentes', async ({page,request}) => {
+  await page.goto('/projetos/raias-do-amanha/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://institutofluir.org.br/projetos/raias-do-amanha/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex, nofollow');
+  const phones = await page.locator('a[href^="tel:"]').evaluateAll(links => links.map(a=>a.getAttribute('href')));
+  expect(phones.length).toBeGreaterThan(0); expect(phones.every(href=>href==='tel:+5562996440254')).toBe(true);
+  for (const route of ['/revisao/','/documentos/estatuto-social/','/noticias/raias-do-amanha/']) expect((await request.get(route)).status()).toBe(404);
+});
+
+test('verificação axe automática nas páginas centrais', async ({page}) => {
+  for (const route of ['/','/projetos/','/transparencia/']) {
+    await page.goto(route);
+    const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+    expect(results.violations,route).toEqual([]);
+  }
+});
+
+test('navegação e acesso à busca permanecem disponíveis sem JavaScript', async ({browser}) => {
+  const context = await browser.newContext({javaScriptEnabled:false,viewport:{width:375,height:812}});
+  const page = await context.newPage(); await page.goto('http://127.0.0.1:4322/');
+  await expect(page.locator('#primary-nav').getByRole('link',{name:'Projetos',exact:true})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Pesquisar no site',exact:true})).toBeVisible();
+  await context.close();
+});

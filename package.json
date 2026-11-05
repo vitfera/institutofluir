@@ -8,9 +8,12 @@
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check && tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
     "test:migration": "python3 -m unittest discover -s tests/migration -v",
-    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && pagefind --site dist --root-selector '[data-pagefind-body]' --force-language pt",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview --host 127.0.0.1",
-    "migrate:wordpress": "python3 scripts/migrate_wordpress.py --help"
+    "migrate:wordpress": "python3 scripts/migrate_wordpress.py --help",
+    "test:browser": "playwright test",
+    "verify:build": "node scripts/verify-build.mjs",
+    "test:publication": "node tests/integration/publication.mjs"
   },
   "dependencies": {
     "@astrojs/check": "0.9.12",
@@ -25,6 +28,10 @@
     "node": ">=22.23.4"
   },
   "devDependencies": {
-    "@types/node": "22.20.5"
+    "@astrojs/sitemap": "3.7.4",
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.64.1",
+    "@types/node": "22.20.5",
+    "pagefind": "1.6.0"
   }
 }

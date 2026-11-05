@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { getInstitute } from '../lib/content';
+import SearchResults from '../components/SearchResults.astro';
+const { ui, navigation } = await getInstitute();
+---
+<BaseLayout title={ui.search} description={ui.searchDescription} noindex>
+  <PageIntro title={ui.search} description={ui.searchDescription} />
+  <section class="container content-section"><div class="search-page"><pagefind-input placeholder={ui.searchLabel}></pagefind-input><pagefind-summary></pagefind-summary><SearchResults /></div><nav class="link-list" aria-label={ui.navigation}>{navigation.filter(link => link.href !== '/').map(link => <a href={link.href}>{link.label}</a>)}</nav></section>
+</BaseLayout>

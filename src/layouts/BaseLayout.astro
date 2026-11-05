@@ -2,18 +2,38 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import SearchResults from '../components/SearchResults.astro';
 import { getInstitute, validateSiteContent } from '../lib/content';
 interface Props { title: string; description: string; type?: string; noindex?: boolean }
 const { title, description, type = 'Institucional', noindex = false } = Astro.props;
 const institute = await getInstitute();
 await validateSiteContent();
+const fullTitle = title === institute.title ? title : `${title} · ${institute.title}`;
+const canonical = new URL(Astro.url.pathname, institute.siteUrl).href;
+const robots = noindex || import.meta.env.PUBLIC_SITE_ENV !== 'production' ? 'noindex, nofollow' : 'index, follow';
+const structuredData = {
+  '@context': 'https://schema.org', '@type': 'Organization', name: institute.title,
+  url: institute.siteUrl, telephone: institute.telefoneE164,
+  logo: new URL('/imagens/instituto-fluir.png', institute.siteUrl).href,
+  ...(institute.cnpj ? { taxID: institute.cnpj } : {}),
+};
 ---
 <!doctype html><html lang="pt-BR"><head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title === institute.title ? title : `${title} · ${institute.title}`}</title>
+  <title>{fullTitle}</title><link rel="canonical" href={canonical} />
   <meta name="description" content={description} /><meta name="theme-color" content="#284460" />
-  {noindex && <meta name="robots" content="noindex, nofollow" />}
+  <meta name="robots" content={robots} />
+  <meta property="og:locale" content="pt_BR" /><meta property="og:type" content="website" />
+  <meta property="og:site_name" content={institute.title} /><meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
+  <meta property="og:image" content={structuredData.logo} /><meta property="og:image:alt" content={institute.title} />
+  <meta name="twitter:card" content="summary" /><meta name="twitter:title" content={fullTitle} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={structuredData.logo} />
+  <link rel="sitemap" href="/sitemap-index.xml" /><link rel="stylesheet" href="/pagefind/pagefind-component-ui.css" />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+  <script is:inline type="module" src="/pagefind/pagefind-component-ui.js"></script>
 </head><body>
   <a class="skip-link" href="#conteudo">{institute.ui.skip}</a><Header />
-  <main id="conteudo" tabindex="-1" data-pagefind-body={noindex ? undefined : ''} data-pagefind-filter={`tipo:${type}`}><slot /></main><Footer />
+  <main id="conteudo" tabindex="-1" data-pagefind-body={noindex ? undefined : ''} data-pagefind-filter={`tipo:${type}`} data-pagefind-meta={`tipo:${type}`}><slot /></main><Footer />
+  <pagefind-config bundle-path="/pagefind/" lang="pt"></pagefind-config>
+  <pagefind-modal><pagefind-modal-header><pagefind-input placeholder={institute.ui.searchLabel}></pagefind-input></pagefind-modal-header><pagefind-modal-body><pagefind-summary></pagefind-summary><SearchResults /></pagefind-modal-body><pagefind-modal-footer><pagefind-keyboard-hints></pagefind-keyboard-hints></pagefind-modal-footer></pagefind-modal>
 </body></html>

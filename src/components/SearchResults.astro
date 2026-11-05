@@ -1,0 +1,9 @@
+---
+const template = `
+    <li class="fluir-search-result">
+      <p class="result-type">{{ meta.tipo }}</p>
+      <h3><a href="{{ url | safeUrl }}">{{ meta.title }}</a></h3>
+      <p class="result-excerpt">{{+ excerpt +}}</p>
+    </li>`;
+---
+<pagefind-results hide-sub-results><script is:inline type="text/pagefind-template" set:html={template} /></pagefind-results>

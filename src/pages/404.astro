@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { getInstitute } from '../lib/content';
+const { ui } = await getInstitute();
+---
+<BaseLayout title={ui.notFoundTitle} description={ui.notFoundDescription} noindex><PageIntro title={ui.notFoundTitle} description={ui.notFoundDescription} eyebrow="404" /><section class="container content-section"><div class="button-row"><a class="button" href="/">{ui.home}</a><a class="text-link" href="/busca/">{ui.search}</a></div></section></BaseLayout>

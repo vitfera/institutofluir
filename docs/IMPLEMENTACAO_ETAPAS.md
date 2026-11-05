@@ -62,3 +62,27 @@ symlink, páginas fixas em rascunho e remuneração não aplicável contraditór
 Verificação final: 18 testes Node passaram, check sem erros/avisos de diagnóstico
 e build estático de 20 páginas. O revisor reconferiu os três pontos sem bloqueio
 adicional. A coleção de parcerias vazia gera avisos informativos do Astro.
+
+## Etapa 5 — busca e SEO
+
+Pagefind Component UI 1.6 no cabeçalho desktop/mobile e página complementar de
+busca. Resultados apresentam tipo, título e trecho. Indexação após Astro, apenas
+no conteúdo público marcado com data-pagefind-body. Rascunhos, busca, revisão
+e 404 não integram o índice. Canonical, Open Graph, Twitter, JSON-LD protegido
+e sitemap foram adicionados. Robots e noindex bloqueiam indexação externa local.
+
+Verificação final após npm ci: 18 testes Node, 16 testes Python e seis testes
+Playwright passaram; check terminou sem diagnósticos; 22 páginas geradas e
+20 indexadas pelo Pagefind. O verificador de artefato conferiu links, telefone,
+canonical, sitemap e exclusão de rascunhos. Um teste isolado construiu fixtures
+MROSC N:N e documento com alternativa HTML e confirmou as buscas reais.
+
+Axe não encontrou violações nas regras selecionadas nas três páginas centrais
+e modal. Home desktop/mobile foi inspecionada em capturas; reflow foi conferido
+em 320/375/768/1024/1440 px. Isso não substitui QA manual e homologação WCAG.
+A revisão final independente não encontrou bloqueios na etapa 5.
+
+Desenvolvimento também foi conferido por HTTP: 64 rascunhos disponíveis apenas
+na área /revisao/, com a rota pública do rascunho ausente. Servidores de teste
+foram encerrados. O quinto commit encerra a implementação local autorizada,
+sem push, deploy ou alteração de URLs antigas.

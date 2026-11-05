@@ -1,6 +1,7 @@
 ---
 import { getInstitute, contactLinks } from '../lib/content';
 import Icon from './Icon.astro';
+import SearchControl from './SearchControl.astro';
 const institute = await getInstitute();
 const { ui, navigation, institutionalLinks } = institute;
 const { whatsapp } = contactLinks(institute.telefoneE164);
@@ -9,7 +10,7 @@ const current = Astro.url.pathname;
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label={institute.title}><img src="/imagens/instituto-fluir.png" width="200" height="150" alt={institute.title} fetchpriority="high" /></a>
-    <div class="mobile-actions"><slot name="search"><a class="icon-button" href="/busca/" aria-label={ui.search}><Icon name="search" /></a></slot><button class="icon-button menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" hidden><Icon name="menu" /><span>{ui.menu}</span></button></div>
+    <div class="mobile-actions"><SearchControl /><button class="icon-button menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" hidden><Icon name="menu" /><span>{ui.menu}</span></button></div>
     <nav id="primary-nav" aria-label={ui.navigation}>
       <a href="/" aria-current={current === '/' ? 'page' : undefined}>{navigation[0]?.label}</a>
       <details class="institutional-menu"><summary>{ui.institutional}<Icon name="chevron" size={15} /></summary><div class="submenu">{institutionalLinks.map(link => <a href={link.href} aria-current={current === link.href ? 'page' : undefined}>{link.label}</a>)}</div></details>

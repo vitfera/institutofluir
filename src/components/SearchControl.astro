@@ -1,0 +1,14 @@
+---
+import { getInstitute } from '../lib/content';
+import Icon from './Icon.astro';
+const { ui } = await getInstitute();
+---
+<a class="icon-button" id="search-fallback" href="/busca/" aria-label={ui.search}><Icon name="search" /></a>
+<pagefind-modal-trigger id="search-trigger" placeholder={ui.search} compact hide-shortcut hidden></pagefind-modal-trigger>
+<script>
+  customElements.whenDefined('pagefind-modal-trigger').then(() => {
+    const trigger = document.getElementById('search-trigger');
+    const fallback = document.getElementById('search-fallback');
+    if (trigger && fallback) { trigger.hidden = false; fallback.hidden = true; }
+  });
+</script>

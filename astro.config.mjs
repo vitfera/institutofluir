@@ -1,10 +1,12 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://institutofluir.org.br',
   output: 'static',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
+  integrations: [sitemap({ filter: page => !['/404', '/busca', '/revisao'].some(path => new URL(page).pathname.startsWith(path)) })],
   vite: { plugins: [tailwindcss()] },
 });

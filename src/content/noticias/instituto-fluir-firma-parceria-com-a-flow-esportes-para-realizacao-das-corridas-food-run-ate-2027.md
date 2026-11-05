@@ -1,0 +1,13 @@
+---
+title: "Instituto Fluir firma parceria com a Flow Esportes para realização das corridas Food Run até 2027"
+description: "Instituto Fluir firma parceria com a Flow Esportes Firmada em março de 2024, a parceria tem como objetivo elevar o padrão técnico e organizacional do evento,…"
+draft: true
+sourceUrl: "https://institutofluir.org.br/esporte/instituto-fluir-firma-parceria-com-a-flow-esportes-para-realizacao-das-corridas-food-run-ate-2027/"
+wordpressId: "180"
+date: "2025-04-05T12:35:03"
+categories: ["Esporte"]
+relatedProjects: []
+relatedPartnerships: []
+---
+
+Instituto Fluir firma parceria com a Flow Esportes Firmada em março de 2024, a parceria tem como objetivo elevar o padrão técnico e organizacional do evento, que já é referência no calendário esportivo regional. A união com a Flow Esportes, liderada pelo experiente empresário **Mateus Suassuna**, reforça a busca pela excelência na realização de eventos que unem atividade física e qualidade de vida, ampliando o impacto social e econômico das corridas. A atuação do Instituto Fluir se destaca pelo uso estratégico de políticas públicas e leis de incentivo como ferramentas de transformação social. Nesta nova fase da Food Run, a organização ficará responsável pela **captação, gestão e prestação de contas de recursos públicos**, potencializando o alcance e a estrutura do evento. A parceria possibilita a ampliação do público atendido e a oferta de experiências mais completas e acessíveis, principalmente para jovens em situação de vulnerabilidade social. “A Food Run tem um enorme potencial de mobilização social, turística e econômica. Com a expertise do Instituto Fluir em gestão de projetos incentivados e a experiência da Flow Esportes em organização de corridas, temos uma parceria que soma forças para transformar vidas por meio do esporte”, destaca Mateus Suassuna, idealizador do projeto. Mais do que uma corrida, a **Food Run é uma vivência comunitária** que valoriza hábitos saudáveis, ativa a economia criativa e promove o acesso democrático à prática esportiva. Com percursos adaptáveis para todas as idades, atividades culturais, feira gastronômica e espaço kids, o evento já impactou milhares de pessoas em suas edições anteriores — e agora se prepara para voos ainda mais altos.

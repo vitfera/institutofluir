@@ -1,0 +1,23 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { getInstitute } from '../../lib/content';
+type ReviewCollection = 'paginas' | 'noticias' | 'faq' | 'documentos' | 'parcerias';
+type ReviewEntry = CollectionEntry<ReviewCollection>;
+export async function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  const names: ReviewCollection[] = ['paginas', 'noticias', 'faq', 'documentos', 'parcerias'];
+  const entries = (await Promise.all(names.map(async collection => (await getCollection(collection, ({data}) => data.draft)).map(entry => ({collection, entry}))))).flat();
+  return [{params:{entry:undefined},props:{selected:null,entries}}, ...entries.map(selected => ({params:{entry:`${selected.collection}/${selected.entry.id}`},props:{selected,entries}}))];
+}
+interface Props { selected: {collection: ReviewCollection;entry: ReviewEntry} | null; entries: {collection: ReviewCollection;entry: ReviewEntry}[] }
+const { selected, entries } = Astro.props;
+const rendered = selected ? await render(selected.entry) : null;
+const Content = rendered?.Content;
+const { ui } = await getInstitute();
+---
+<BaseLayout title={selected?.entry.data.title ?? ui.reviewTitle} description={ui.reviewDescription} noindex>
+  <PageIntro title={selected?.entry.data.title ?? ui.reviewTitle} description={ui.reviewNotice} />
+  <section class="container content-section">{selected ? <><div class="prose">{Content && <Content />}</div>{selected.entry.data.sourceUrl && <p><a class="text-link" href={selected.entry.data.sourceUrl} target="_blank" rel="noopener noreferrer">{ui.reviewSource}</a></p>}<a class="text-link" href="/revisao/">{ui.reviewBack}</a></> : <div class="link-list">{entries.map(({collection,entry}) => <a href={`/revisao/${collection}/${entry.id}/`}><span>{entry.data.title}</span><small>{collection}</small></a>)}</div>}</section>
+</BaseLayout>

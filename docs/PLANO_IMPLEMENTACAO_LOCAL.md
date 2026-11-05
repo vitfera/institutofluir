@@ -36,15 +36,15 @@ Os rascunhos nunca geram rotas, arquivos públicos, sitemap ou resultados de bus
 
 ## Etapa 3 — conteúdo
 
-- [ ] Criar conversor offline scripts/migrate_wordpress.py e testes de segurança
+- [x] Criar conversor offline scripts/migrate_wordpress.py e testes de segurança
   com fixtures sintéticas, sem copiar usuários, formulários, anexos ou segredos.
-- [ ] Converter páginas selecionadas, 27 posts e seis FAQs em rascunhos Markdown;
+- [x] Converter páginas selecionadas, 27 posts e seis FAQs em rascunhos Markdown;
   remover shortcodes e HTML inseguro, normalizar telefone e links legados.
-- [ ] Acrescentar relatório de revisão e preservar origem e datas históricas.
-- [ ] Criar páginas institucionais públicas neutras e rotas de notícias/FAQ que
+- [x] Acrescentar relatório de revisão e preservar origem e datas históricas.
+- [x] Criar páginas institucionais públicas neutras e rotas de notícias/FAQ que
   filtram rascunhos, com estados vazios úteis.
-- [ ] Executar testes do conversor, check e build; verificar ausência de rascunhos.
-- [ ] Commit: feat: prepara migração editorial do WordPress para Markdown.
+- [x] Executar testes do conversor, check e build; verificar ausência de rascunhos.
+- [x] Commit: feat: prepara migração editorial do WordPress para Markdown.
 
 ## Etapa 4 — projetos e transparência
 

@@ -28,3 +28,19 @@ foi removido; a versão está em .node-version. npm run check terminou com zero
 erros/avisos de diagnóstico e npm run build gerou a home. Os cinco testes de
 publicação continuaram passando. QA de navegador será registrado na integração
 da busca e não representa homologação WCAG completa.
+
+## Etapa 3 — conteúdo
+
+Conversor offline Python com lista explícita de tipos/páginas, remoção de
+shortcodes e HTML inseguro, normalização de contato e bloqueio de links para
+documentos sem revisão. Foram gerados 37 rascunhos com origem e data histórica:
+27 posts, seis respostas FAQ e quatro páginas institucionais.
+
+Páginas institucionais neutras, contato, privacidade, acessibilidade, notícias
+e FAQ têm templates públicos. Notícias e respostas importadas aguardam revisão.
+A rota /revisao/ existe apenas em dev, permitindo avaliar o acervo sem publicar.
+
+Verificação: 16 testes Python passaram; check terminou sem erros/avisos de
+diagnóstico; build estático passou. Conferência confirmou os 37 drafts, ausência
+de revisão local, PDFs e arquivos brutos em dist/. Nenhum documento foi aprovado
+por esta conversão. As rotas de projetos/transparência são registradas na etapa 4.

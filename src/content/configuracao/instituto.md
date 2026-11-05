@@ -102,4 +102,23 @@ ui:
   notRecorded: Não registrado
   financialNotes: Situação financeira verificada
   statusInstitutional: Apresentação institucional
+  organization: Organização da sociedade civil
+  period: Vigência
+  startDate: Início
+  endDate: Término
+  releaseDate: Data da liberação
+  teamTotal: Total destinado à equipe
+  applicable: Aplicável
+  accountabilityNotStarted: Não iniciada
+  accountabilityInPreparation: Em elaboração
+  accountabilitySubmitted: Apresentada
+  accountabilityInAnalysis: Em análise
+  accountabilityApproved: Aprovada
+  accountabilityRejected: Rejeitada
+  reports: Relatórios e demonstrativos
+  reviewTitle: Revisão editorial local
+  reviewDescription: Conteúdos em rascunho, disponíveis apenas durante o desenvolvimento local.
+  reviewNotice: Rascunho pendente de revisão. Este conteúdo não integra o build público nem o índice de busca.
+  reviewSource: Abrir página de origem
+  reviewBack: Voltar à lista de revisão
 ---

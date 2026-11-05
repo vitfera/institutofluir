@@ -1,0 +1,11 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { getInstitute } from '../lib/content';
+const page = (await getEntry('paginas', 'faq'))!;
+const questions = await Promise.all((await getCollection('faq', ({data}) => !data.draft)).map(async entry => ({entry,...await render(entry)})));
+const { ui } = await getInstitute();
+---
+<BaseLayout title={page.data.title} description={page.data.description}><PageIntro title={page.data.title} description={page.data.description} /><section class="container content-section">{questions.length ? questions.map(({entry, Content}) => <details class="faq-item"><summary>{entry.data.title}</summary><div class="prose"><Content /></div></details>) : <p class="empty-state">{ui.emptyFaq}</p>}</section></BaseLayout>
+<style>.faq-item { border-bottom: 1px solid var(--line); max-width: 80ch; }.faq-item summary { padding: 1.3rem 0; font-weight: 600; }.faq-item .prose { padding-block: 1rem; }</style>

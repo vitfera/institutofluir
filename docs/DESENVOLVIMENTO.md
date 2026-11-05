@@ -28,3 +28,10 @@ pelos schemas. A passagem para draft: false não substitui aprovação instituci
 
 Os commits são locais e organizados por etapa. Push, CI e deploy serão feitos
 em ciclos posteriores; o WordPress atual permanece preservado.
+
+## Revisão local dos rascunhos
+
+Com npm run dev, abra http://127.0.0.1:4321/revisao/. A área lista rascunhos
+para avaliação editorial e preserva a origem. Ela existe somente no modo dev: o
+build de produção não gera suas rotas e Pagefind não indexa seus conteúdos.
+Não use a aprovação do build como aprovação institucional de um texto.

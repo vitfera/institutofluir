@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+interface Props { title: string; links: { title: string; href: string }[] }
+const { title, links } = Astro.props;
+---
+{links.length > 0 && <section class="related-links"><h2>{title}</h2><ul class="link-list">{links.map(link => <li><a href={link.href}>{link.title}<Icon name="arrow" /></a></li>)}</ul></section>}

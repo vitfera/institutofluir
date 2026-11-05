@@ -5,6 +5,11 @@ const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use AAAA-MM-DD').refine((v
 const maybeDate = date.nullish();
 const ids = z.array(text).default([]);
 const applicability = z.enum(['a-verificar', 'aplicavel', 'nao-aplicavel']);
+export function requirePublicEntry<T extends { data: { draft: boolean } }>(entry: T | undefined, id: string): T {
+  if (!entry) throw new Error(`Conteúdo obrigatório ausente: ${id}`);
+  if (entry.data.draft) throw new Error(`Conteúdo obrigatório em rascunho: ${id}`);
+  return entry;
+}
 const base = z.object({
   title: text, description: text, draft: z.boolean().default(true),
   sourceUrl: z.url().optional(), wordpressId: z.string().optional(),
@@ -47,7 +52,7 @@ export const documentSchema = base.extend({
     ctx.addIssue({ code: 'custom', message: 'Documento publicado exige PDF público com caminho seguro', path: ['file'] });
   if (!data.approved || !data.privacyReviewedAt || !data.accessibilityReviewedAt)
     ctx.addIssue({ code: 'custom', message: 'Documento publicado exige aprovação e revisões de privacidade e acessibilidade' });
-  if (!data.accessiblePdf && !data.htmlEquivalentUrl?.startsWith('/'))
+  if (!data.accessiblePdf && !/^\/(?!\/)[a-z0-9/-]*$/i.test(data.htmlEquivalentUrl ?? ''))
     ctx.addIssue({ code: 'custom', message: 'PDF sem acessibilidade confirmada exige alternativa HTML' });
 });
 
@@ -59,19 +64,19 @@ export const partnershipSchema = base.extend({
     totalAmount: z.number().nonnegative().nullish(),
     releasedStatus: z.enum(['a-verificar', 'sem-liberacao-confirmada', 'com-liberacoes']).default('a-verificar'),
     releases: z.array(z.object({ date, amount: z.number().nonnegative(), source: text })).default([]),
-    notes: z.string().optional(),
+    notes: z.string().trim().optional(),
   }).default({ releasedStatus: 'a-verificar', releases: [] }),
   accountability: z.object({
     applicability: applicability.default('a-verificar'),
     status: z.enum(['a-verificar', 'nao-iniciada', 'em-elaboracao', 'apresentada', 'em-analise', 'aprovada', 'rejeitada', 'nao-aplicavel']).default('a-verificar'),
     expectedSubmissionDate: maybeDate, submittedAt: maybeDate,
-    analysisDeadline: maybeDate, conclusion: z.string().nullish(), notes: z.string().optional(),
+    analysisDeadline: maybeDate, conclusion: z.string().trim().nullish(), notes: z.string().trim().optional(),
   }).default({ applicability: 'a-verificar', status: 'a-verificar' }),
   teamCompensation: z.object({
     applicability: applicability.default('a-verificar'), fiscalYear: z.number().int().nullish(),
     totalAmount: z.number().nonnegative().nullish(),
     roles: z.array(z.object({ role: text, amount: z.number().nonnegative() })).default([]),
-    notes: z.string().optional(),
+    notes: z.string().trim().optional(),
   }).default({ applicability: 'a-verificar', roles: [] }),
   relatedProjects: ids, publicDocumentIds: ids,
   verifiedAt: maybeDate, verificationSource: text.nullish(),
@@ -89,12 +94,14 @@ export const partnershipSchema = base.extend({
   const a = d.accountability;
   if (a.applicability === 'a-verificar' || a.status === 'a-verificar') issue('Prestação de contas exige aplicabilidade e situação verificadas');
   if (a.applicability === 'nao-aplicavel' && (!a.notes || a.status !== 'nao-aplicavel')) issue('Não aplicabilidade das contas exige justificativa');
+  if (a.applicability === 'nao-aplicavel' && (a.expectedSubmissionDate || a.submittedAt || a.analysisDeadline || a.conclusion)) issue('Contas não aplicáveis não podem ocultar datas ou resultado preenchidos');
   if (a.applicability === 'aplicavel' && (!a.expectedSubmissionDate || a.status === 'nao-aplicavel')) issue('Prestação de contas aplicável exige data prevista');
   if (['apresentada', 'em-analise', 'aprovada', 'rejeitada'].includes(a.status) && (!a.submittedAt || !a.analysisDeadline)) issue('Contas apresentadas exigem data efetiva e prazo de análise');
   if (['aprovada', 'rejeitada'].includes(a.status) && !a.conclusion) issue('Contas concluídas exigem resultado conclusivo');
   const t = d.teamCompensation;
   if (t.applicability === 'a-verificar') issue('Remuneração de equipe exige aplicabilidade verificada');
   if (t.applicability === 'nao-aplicavel' && !t.notes) issue('Não aplicabilidade da remuneração exige justificativa');
+  if (t.applicability === 'nao-aplicavel' && (t.totalAmount != null || t.roles.length)) issue('Equipe não aplicável não pode ocultar remuneração ou funções');
   if (t.applicability === 'aplicavel' && (!t.fiscalYear || t.totalAmount == null || !t.roles.length)) issue('Equipe remunerada exige exercício, total, funções e remunerações');
   if (d.dateStart && d.dateEnd && d.dateEnd < d.dateStart) issue('Vigência final anterior à inicial');
 });

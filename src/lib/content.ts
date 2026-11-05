@@ -1,9 +1,36 @@
-import { getEntry } from 'astro:content';
+import { getEntry, getCollection } from 'astro:content';
+import { validateRelations, requirePublicEntry } from './schemas';
+import { validatePublicFiles } from './public-files';
+
+let validation: Promise<void> | undefined;
+export async function validateSiteContent() {
+  async function run() {
+    const [projetos, parcerias, noticias, documentos, paginas] = await Promise.all([
+      getCollection('projetos'), getCollection('parcerias'), getCollection('noticias'), getCollection('documentos'), getCollection('paginas'),
+    ]);
+    validateRelations({ projetos, parcerias, noticias, documentos });
+    const approvedDocuments = documentos.filter(entry => !entry.data.draft);
+    validatePublicFiles('./public', approvedDocuments.map(entry => entry.data.file!));
+    const institute = await getInstitute();
+    if (parcerias.some(entry => !entry.data.draft) && !institute.cnpj) throw new Error('Parceria pública exige CNPJ institucional verificado');
+    const routes = new Set(paginas.filter(entry => !entry.data.draft).map(entry => entry.data.route));
+    for (const document of approvedDocuments) {
+      const alternative = document.data.htmlEquivalentUrl;
+      if (alternative && !routes.has(alternative)) throw new Error(`Alternativa HTML inexistente: ${document.id}`);
+    }
+  }
+  if (import.meta.env.DEV) return run();
+  return validation ??= run();
+}
 
 export async function getInstitute() {
   const institute = await getEntry('configuracao', 'instituto');
   if (!institute || institute.data.draft) throw new Error('Configuração institucional pública ausente');
   return institute.data;
+}
+
+export async function getPublicPage(id: string) {
+  return requirePublicEntry(await getEntry('paginas', id), id);
 }
 
 export const contactLinks = (e164: string) => ({

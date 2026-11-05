@@ -48,15 +48,15 @@ Os rascunhos nunca geram rotas, arquivos públicos, sitemap ou resultados de bus
 
 ## Etapa 4 — projetos e transparência
 
-- [ ] Criar listagens e detalhes de projetos, parcerias e documentos, com relações
+- [x] Criar listagens e detalhes de projetos, parcerias e documentos, com relações
   múltiplas verificadas no build e estados explícitos de aplicabilidade.
-- [ ] Preparar Raias do Amanhã e Festival das Minas com informação neutra de origem
+- [x] Preparar Raias do Amanhã e Festival das Minas com informação neutra de origem
   confirmada; manter os textos de execução importados em rascunho separado.
-- [ ] Criar 27 fichas de documento em rascunho sem copiar PDF para public/.
-- [ ] Criar parceria de trabalho em rascunho apenas se a fonte documental justificar.
-- [ ] Validar completude MROSC, datas, situação financeira, privacidade e relações.
-- [ ] Testar uma ficha completa sintética sem publicá-la nem incluí-la no conteúdo real.
-- [ ] Commit: feat: estrutura projetos e transparência com validação documental.
+- [x] Criar 27 fichas de documento em rascunho sem copiar PDF para public/.
+- [x] Criar parceria de trabalho em rascunho apenas se a fonte documental justificar.
+- [x] Validar completude MROSC, datas, situação financeira, privacidade e relações.
+- [x] Testar uma ficha completa sintética sem publicá-la nem incluí-la no conteúdo real.
+- [x] Commit: feat: estrutura projetos e transparência com validação documental.
 
 ## Etapa 5 — busca e SEO
 

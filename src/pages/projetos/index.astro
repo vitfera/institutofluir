@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getInstitute } from '../../lib/content';
+import '../../styles/projects.css';
+const { ui, navigation } = await getInstitute();
+const title = navigation.find(link => link.href === '/projetos/')!.label;
+const projects = (await getCollection('projetos', ({ data }) => !data.draft)).sort((a, b) => a.data.title.localeCompare(b.data.title, 'pt-BR'));
+const areas = [...new Set(projects.map(project => project.data.area))].sort();
+---
+<BaseLayout title={title} description={ui.projectsDescription} type={ui.project}>
+  <PageIntro title={title} description={ui.projectsDescription} eyebrow={ui.projectsEyebrow} />
+  <section class="container content-section">
+    {areas.length > 1 && <div class="project-filter" id="project-filter" hidden><label for="project-area">{ui.filterLabel}</label><select id="project-area"><option value="">{ui.filterAll}</option>{areas.map(area => <option value={area}>{area}</option>)}</select></div>}
+    <div class="project-grid">{projects.map(project => <ProjectCard project={project} />)}</div>
+    <p id="no-projects" class="empty-state" role="status" hidden>{ui.noProjects}</p>
+  </section>
+</BaseLayout>
+<script>
+  const filter = document.getElementById('project-filter');
+  const select = document.getElementById('project-area') as HTMLSelectElement | null;
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-project-area]')];
+  const empty = document.getElementById('no-projects');
+  if (filter && select && empty) {
+    filter.hidden = false;
+    select.addEventListener('change', () => {
+      let visible = 0;
+      cards.forEach(card => { card.hidden = Boolean(select.value && card.dataset.projectArea !== select.value); if (!card.hidden) visible++; });
+      empty.hidden = visible > 0;
+    });
+  }
+</script>

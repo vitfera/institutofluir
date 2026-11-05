@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pageSchema, partnershipSchema, documentSchema, instituteSchema, validateRelations } from '../src/lib/schemas.ts';
+import { pageSchema, partnershipSchema, documentSchema, instituteSchema, validateRelations, requirePublicEntry } from '../src/lib/schemas.ts';
 
 test('drafts can contain incomplete partnership data, publication cannot', () => {
   assert.equal(partnershipSchema.safeParse({ title: 'Rascunho', description: 'Em revisão', draft: true }).success, true);
@@ -20,6 +20,12 @@ test('official telephone is validated at its single source', () => {
 
 test('editorial pages are drafts by default', () => {
   assert.equal(pageSchema.parse({ title: 'Página', description: 'Descrição' }).draft, true);
+});
+test('required static pages cannot render a draft or missing content', () => {
+  assert.throws(() => requirePublicEntry({data:{draft:true}}, 'inicio'), /rascunho/);
+  assert.throws(() => requirePublicEntry(undefined, 'inicio'), /ausente/);
+  const entry = {data:{draft:false}};
+  assert.equal(requirePublicEntry(entry, 'inicio'), entry);
 });
 
 test('cross references reject nonexistent entities and published links to drafts', () => {

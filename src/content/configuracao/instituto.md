@@ -121,4 +121,8 @@ ui:
   reviewNotice: Rascunho pendente de revisão. Este conteúdo não integra o build público nem o índice de busca.
   reviewSource: Abrir página de origem
   reviewBack: Voltar à lista de revisão
+  documentsDescription: Área de consulta às fichas de documentos institucionais.
+  institutionalTransparencyDescription: Informações de governança e documentos institucionais para consulta.
+  partnershipsDescription: Informações por instrumento sobre as parcerias celebradas com o poder público.
+  reportsDescription: Relatórios e demonstrativos organizados por exercício.
 ---

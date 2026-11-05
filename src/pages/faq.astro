@@ -1,9 +1,9 @@
 ---
-import { getCollection, getEntry, render } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
-import { getInstitute } from '../lib/content';
-const page = (await getEntry('paginas', 'faq'))!;
+import { getInstitute, getPublicPage } from '../lib/content';
+const page = await getPublicPage('faq');
 const questions = await Promise.all((await getCollection('faq', ({data}) => !data.draft)).map(async entry => ({entry,...await render(entry)})));
 const { ui } = await getInstitute();
 ---

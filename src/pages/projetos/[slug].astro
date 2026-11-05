@@ -1,0 +1,27 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { getInstitute } from '../../lib/content';
+import '../../styles/projects.css';
+export async function getStaticPaths() {
+  return (await getCollection('projetos', ({ data }) => !data.draft)).map(project => ({ params: { slug: project.id }, props: { project } }));
+}
+interface Props { project: CollectionEntry<'projetos'> }
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { ui, navigation } = await getInstitute();
+const partnerships = await getCollection('parcerias', ({ id, data }) => !data.draft && (project.data.partnerships.includes(id) || data.relatedProjects.includes(project.id)));
+const documents = await getCollection('documentos', ({ data }) => !data.draft && data.relatedProjects.includes(project.id));
+const news = await getCollection('noticias', ({ data }) => !data.draft && data.relatedProjects.includes(project.id));
+---
+<BaseLayout title={project.data.title} description={project.data.description} type={ui.project}>
+  <PageIntro title={project.data.title} description={project.data.description} eyebrow={project.data.area} />
+  <section class="container content-section"><div class="prose"><Content /></div>
+    <RelatedLinks title={ui.relatedPartnerships} links={partnerships.map(item => ({ title: item.data.title, href: `/transparencia/parcerias/${item.id}/` }))} />
+    <RelatedLinks title={ui.relatedDocuments} links={documents.map(item => ({ title: item.data.title, href: `/documentos/${item.id}/` }))} />
+    <RelatedLinks title={navigation.find(link => link.href === '/noticias/')!.label} links={news.map(item => ({ title: item.data.title, href: `/noticias/${item.id}/` }))} />
+    <a class="text-link" href="/projetos/">{ui.allProjects}</a>
+  </section>
+</BaseLayout>

@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import RelatedLinks from '../../../components/RelatedLinks.astro';
+import { getInstitute } from '../../../lib/content';
+import '../../../styles/projects.css';
+const { ui } = await getInstitute();
+const partnerships = (await getCollection('parcerias', ({data}) => !data.draft)).sort((a,b) => (b.data.signedAt ?? '').localeCompare(a.data.signedAt ?? ''));
+---
+<BaseLayout title={ui.partnerships} description={ui.partnershipsDescription}>
+  <PageIntro title={ui.partnerships} description={ui.partnershipsDescription} eyebrow={ui.transparencyEyebrow} />
+  <section class="container content-section">{partnerships.length ? <RelatedLinks title={ui.partnerships} links={partnerships.map(item => ({title: item.data.title, href: `/transparencia/parcerias/${item.id}/`}))} /> : <p class="empty-state">{ui.emptyPartnerships}</p>}</section>
+</BaseLayout>

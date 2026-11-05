@@ -1,0 +1,64 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import RelatedLinks from '../../../components/RelatedLinks.astro';
+import { getInstitute } from '../../../lib/content';
+import '../../../styles/projects.css';
+export async function getStaticPaths() {
+  return (await getCollection('parcerias', ({data}) => !data.draft)).map(partnership => ({params: {slug: partnership.id}, props: {partnership}}));
+}
+interface Props { partnership: CollectionEntry<'parcerias'> }
+const { partnership } = Astro.props;
+const d = partnership.data;
+const institute = await getInstitute(); const { ui } = institute;
+const { Content } = await render(partnership);
+const projects = await getCollection('projetos', ({id,data}) => !data.draft && (d.relatedProjects.includes(id) || data.partnerships.includes(partnership.id)));
+const documents = await getCollection('documentos', ({id,data}) => !data.draft && (d.publicDocumentIds.includes(id) || data.relatedPartnerships.includes(partnership.id)));
+const money = (amount: number | null | undefined) => amount == null ? ui.notRecorded : new Intl.NumberFormat('pt-BR', {style: 'currency', currency: 'BRL'}).format(amount);
+const date = (value: string | null | undefined) => value == null ? ui.notRecorded : new Intl.DateTimeFormat('pt-BR', {timeZone: 'UTC'}).format(new Date(`${value}T00:00:00Z`));
+const applied = (value: string) => value === 'aplicavel' ? ui.applicable : ui.notApplicable;
+const accountStatuses: Record<string,string> = {
+  'nao-iniciada': ui.accountabilityNotStarted, 'em-elaboracao': ui.accountabilityInPreparation,
+  apresentada: ui.accountabilitySubmitted, 'em-analise': ui.accountabilityInAnalysis,
+  aprovada: ui.accountabilityApproved, rejeitada: ui.accountabilityRejected,
+  'nao-aplicavel': ui.notApplicable,
+};
+const sourceIsWeb = d.sourceUrl?.startsWith('https://') || d.sourceUrl?.startsWith('http://');
+---
+<BaseLayout title={d.title} description={d.description} type={ui.partnerships}>
+  <PageIntro title={d.title} description={d.description} eyebrow={ui.partnerships} />
+  <div class="container content-section"><div class="partnership-data">
+    <div class="prose"><Content /></div>
+    <section><h2>{ui.instrument}</h2><dl>
+      <dt>{ui.instrument}</dt><dd>{d.instrumentType} · {d.instrumentNumber}</dd>
+      <dt>{ui.governmentBody}</dt><dd>{d.governmentBody}</dd>
+      <dt>{ui.signedAt}</dt><dd><time datetime={d.signedAt ?? undefined}>{date(d.signedAt)}</time></dd>
+      <dt>{ui.organization}</dt><dd>{institute.title}</dd>
+      <dt>{ui.cnpj}</dt><dd>{institute.cnpj ?? ui.notRecorded}</dd>
+      {(d.dateStart || d.dateEnd) && <><dt>{ui.startDate}</dt><dd>{date(d.dateStart)}</dd><dt>{ui.endDate}</dt><dd>{date(d.dateEnd)}</dd></>}
+      <dt>{ui.officialObject}</dt><dd>{d.officialObject}</dd>
+    </dl></section>
+    <section><h2>{ui.totalAmount}</h2><p class="lede">{money(d.financial.totalAmount)}</p><h3>{ui.releases}</h3><p>{d.financial.notes}</p>
+      {d.financial.releases.length > 0 && <ul class="release-list">{d.financial.releases.map(release => <li><dl><dt>{ui.releaseDate}</dt><dd><time datetime={release.date}>{date(release.date)}</time></dd><dt>{ui.amount}</dt><dd>{money(release.amount)}</dd><dt>{ui.source}</dt><dd>{release.source}</dd></dl></li>)}</ul>}
+    </section>
+    <section><h2>{ui.accountability}</h2><dl>
+      <dt>{ui.applicability}</dt><dd>{applied(d.accountability.applicability)}</dd>
+      <dt>{ui.accountability}</dt><dd>{accountStatuses[d.accountability.status] ?? ui.notRecorded}</dd>
+      {d.accountability.applicability === 'aplicavel' && <>
+        <dt>{ui.expectedSubmissionDate}</dt><dd>{date(d.accountability.expectedSubmissionDate)}</dd>
+        <dt>{ui.submittedAt}</dt><dd>{date(d.accountability.submittedAt)}</dd>
+        <dt>{ui.analysisDeadline}</dt><dd>{date(d.accountability.analysisDeadline)}</dd>
+        <dt>{ui.conclusion}</dt><dd>{d.accountability.conclusion ?? ui.notRecorded}</dd>
+      </>}
+    </dl>{d.accountability.notes && <p>{d.accountability.notes}</p>}</section>
+    <section><h2>{ui.team}</h2><dl><dt>{ui.applicability}</dt><dd>{applied(d.teamCompensation.applicability)}</dd>
+      {d.teamCompensation.applicability === 'aplicavel' && <><dt>{ui.fiscalYear}</dt><dd>{d.teamCompensation.fiscalYear}</dd><dt>{ui.teamTotal}</dt><dd>{money(d.teamCompensation.totalAmount)}</dd></>}
+    </dl>{d.teamCompensation.notes && <p>{d.teamCompensation.notes}</p>}
+      {d.teamCompensation.applicability === 'aplicavel' && <ul class="team-list">{d.teamCompensation.roles.map(role => <li><dl><dt>{ui.role}</dt><dd>{role.role}</dd><dt>{ui.amount}</dt><dd>{money(role.amount)}</dd></dl></li>)}</ul>}
+    </section>
+    <section><h2>{ui.source}</h2><p class="source-link">{d.verificationSource}</p>{sourceIsWeb && <p><a class="source-link" href={d.sourceUrl}>{d.sourceUrl}</a></p>}<p>{ui.updated}: <time datetime={d.verifiedAt ?? undefined}>{date(d.verifiedAt)}</time></p></section>
+    <RelatedLinks title={ui.relatedProjects} links={projects.map(item => ({title: item.data.title, href: `/projetos/${item.id}/`}))} />
+    <RelatedLinks title={ui.relatedDocuments} links={documents.map(item => ({title: item.data.title, href: `/documentos/${item.id}/`}))} />
+  </div></div>
+</BaseLayout>

@@ -1,9 +1,9 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
-import { getInstitute } from '../../lib/content';
-const page = (await getEntry('paginas', 'noticias'))!;
+import { getInstitute, getPublicPage } from '../../lib/content';
+const page = await getPublicPage('noticias');
 const news = (await getCollection('noticias', ({data}) => !data.draft)).sort((a,b) => (b.data.date ?? '').localeCompare(a.data.date ?? ''));
 const { ui } = await getInstitute();
 ---

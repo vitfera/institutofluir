@@ -44,3 +44,21 @@ Verificação: 16 testes Python passaram; check terminou sem erros/avisos de
 diagnóstico; build estático passou. Conferência confirmou os 37 drafts, ausência
 de revisão local, PDFs e arquivos brutos em dist/. Nenhum documento foi aprovado
 por esta conversão. As rotas de projetos/transparência são registradas na etapa 4.
+
+## Etapa 4 — projetos e transparência
+
+Duas apresentações institucionais neutras de projetos, cards na home, filtro
+por área, detalhes e relações N:N. Transparência tem portas institucionais e
+de parcerias, listagens de documentos e relatórios e templates individuais.
+As 27 fichas documentais permanecem em rascunho; nenhum PDF foi copiado.
+Não foi criada parceria pública fictícia para preencher estados vazios.
+
+Validação global executada pelos layouts confere relações, arquivos públicos e
+alternativas HTML. Bloqueia arquivos de servidor, PDFs não aprovados, symlinks e
+referências públicas a rascunhos. Parcerias exigem campos MROSC aplicáveis.
+
+Revisão independente encontrou e confirmou correções para raiz public por
+symlink, páginas fixas em rascunho e remuneração não aplicável contraditória.
+Verificação final: 18 testes Node passaram, check sem erros/avisos de diagnóstico
+e build estático de 20 páginas. O revisor reconferiu os três pontos sem bloqueio
+adicional. A coleção de parcerias vazia gera avisos informativos do Astro.

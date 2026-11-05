@@ -1,0 +1,18 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getInstitute } from '../lib/content';
+interface Props { title: string; description: string; type?: string; noindex?: boolean }
+const { title, description, type = 'Institucional', noindex = false } = Astro.props;
+const institute = await getInstitute();
+---
+<!doctype html><html lang="pt-BR"><head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title === institute.title ? title : `${title} · ${institute.title}`}</title>
+  <meta name="description" content={description} /><meta name="theme-color" content="#284460" />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
+</head><body>
+  <a class="skip-link" href="#conteudo">{institute.ui.skip}</a><Header />
+  <main id="conteudo" tabindex="-1" data-pagefind-body={noindex ? undefined : ''} data-pagefind-filter={`tipo:${type}`}><slot /></main><Footer />
+</body></html>

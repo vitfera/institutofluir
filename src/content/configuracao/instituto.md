@@ -4,4 +4,102 @@ description: Conheça o Instituto Fluir, seus projetos e suas informações inst
 draft: false
 telefoneE164: '+5562996440254'
 siteUrl: https://institutofluir.org.br
+cnpj: 45.574.799/0001-68
+navigation:
+  - { label: Início, href: / }
+  - { label: Projetos, href: /projetos/ }
+  - { label: Notícias, href: /noticias/ }
+  - { label: Transparência, href: /transparencia/ }
+  - { label: Contato, href: /contato/ }
+institutionalLinks:
+  - { label: O Instituto, href: /institucional/ }
+  - { label: História, href: /institucional/historia/ }
+  - { label: Cultura, href: /institucional/cultura/ }
+  - { label: Equipe, href: /institucional/equipe/ }
+  - { label: Governança, href: /institucional/governanca/ }
+areas:
+  - { title: Cultura, description: Expressões artísticas, memória e identidade cultural. }
+  - { title: Esporte, description: Práticas esportivas e inclusão social. }
+  - { title: Meio ambiente, description: Educação ambiental e sustentabilidade. }
+  - { title: Formação, description: Capacitação profissional e desenvolvimento comunitário. }
+ui:
+  skip: Pular para o conteúdo
+  menu: Menu
+  close: Fechar
+  navigation: Navegação principal
+  institutional: O Instituto
+  search: Pesquisar no site
+  searchLabel: O que você procura?
+  searchDescription: Encontre projetos, notícias e informações institucionais.
+  heroEyebrow: Instituto Fluir · Goiânia, GO
+  heroTitle: Fluir é abrir caminhos.
+  heroDescription: Cultura, esporte e desenvolvimento comunitário. Conheça nossas iniciativas e acompanhe as informações do Instituto.
+  projectsCta: Conheça os projetos
+  transparencyCta: Acesse a transparência
+  instituteCta: Conheça o Instituto
+  purposeEyebrow: Possibilidades que se conectam
+  purposeTitle: Diferentes áreas. Um olhar para a comunidade.
+  purposeDescription: Conheça as áreas de atuação do Instituto Fluir e os projetos que fazem parte de sua trajetória.
+  projectsEyebrow: Nossas iniciativas
+  projectsTitle: Projetos que dão forma à atuação.
+  projectsDescription: Descubra cada iniciativa, seu contexto e as informações disponíveis sobre sua realização.
+  allProjects: Ver todos os projetos
+  transparencyEyebrow: Informação com clareza
+  transparencyTitle: Conhecer também é acompanhar.
+  transparencyDescription: Acesse informações institucionais, documentos e a área dedicada às parcerias públicas.
+  transparencyInstitutional: Transparência institucional
+  partnerships: Parcerias públicas
+  documents: Documentos
+  document: Documento
+  project: Projeto
+  news: Notícia
+  page: Institucional
+  relatedProjects: Projetos relacionados
+  relatedPartnerships: Parcerias relacionadas
+  relatedDocuments: Documentos relacionados
+  footerTitle: Vamos conversar?
+  footerDescription: Entre em contato com o Instituto Fluir.
+  call: Ligar para o Instituto
+  whatsapp: Conversar pelo WhatsApp
+  footerLegal: Instituto Fluir
+  privacy: Privacidade
+  accessibility: Acessibilidade
+  faq: Perguntas frequentes
+  cnpj: CNPJ
+  back: Voltar
+  readMore: Conheça o projeto
+  emptyNews: Nenhuma notícia publicada nesta versão.
+  emptyFaq: As respostas serão disponibilizadas após revisão editorial.
+  emptyDocuments: Os documentos serão disponibilizados após revisão e aprovação para publicação.
+  emptyPartnerships: As informações de parcerias serão disponibilizadas após conferência documental.
+  notFoundTitle: Página não encontrada
+  notFoundDescription: O endereço pode ter mudado. Explore os projetos ou use a busca para encontrar o que procura.
+  home: Voltar ao início
+  filterAll: Todas as áreas
+  filterLabel: Filtrar projetos por área
+  noProjects: Nenhum projeto nesta área.
+  source: Fonte
+  updated: Última conferência
+  publicFile: Abrir documento PDF
+  alternative: Versão HTML acessível
+  officialObject: Objeto da parceria
+  signedAt: Data de assinatura
+  governmentBody: Órgão público
+  instrument: Instrumento
+  totalAmount: Valor global
+  releases: Valores efetivamente liberados
+  accountability: Prestação de contas
+  team: Remuneração de equipe
+  applicability: Aplicabilidade
+  expectedSubmissionDate: Apresentação prevista
+  submittedAt: Apresentação efetiva
+  analysisDeadline: Prazo de análise
+  conclusion: Resultado conclusivo
+  role: Função
+  amount: Valor
+  fiscalYear: Exercício
+  notApplicable: Não aplicável
+  notRecorded: Não registrado
+  financialNotes: Situação financeira verificada
+  statusInstitutional: Apresentação institucional
 ---

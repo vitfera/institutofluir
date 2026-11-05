@@ -1,0 +1,5 @@
+---
+interface Props { title: string; description: string; eyebrow?: string }
+const { title, description, eyebrow } = Astro.props;
+---
+<div class="page-intro container">{eyebrow && <p class="eyebrow">{eyebrow}</p>}<h1 data-pagefind-meta="title">{title}</h1><p class="lede" data-pagefind-meta="description">{description}</p></div>

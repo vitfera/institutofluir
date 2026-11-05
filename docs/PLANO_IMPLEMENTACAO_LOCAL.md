@@ -25,14 +25,14 @@ Os rascunhos nunca geram rotas, arquivos públicos, sitemap ou resultados de bus
 
 ## Etapa 2 — visual e navegação
 
-- [ ] Criar src/styles/global.css, src/layouts/BaseLayout.astro e componentes
+- [x] Criar src/styles/global.css, src/layouts/BaseLayout.astro e componentes
   Header, Footer, PageIntro e ícones locais SVG.
-- [ ] Reaproveitar somente a logomarca original, sem fotos de pessoas ainda não aprovadas.
-- [ ] Criar home editorial com apresentação e acessos a Projetos/Transparência,
+- [x] Reaproveitar somente a logomarca original, sem fotos de pessoas ainda não aprovadas.
+- [x] Criar home editorial com apresentação e acessos a Projetos/Transparência,
   hierarquia mobile-first, foco visível e menu com teclado/Escape.
-- [ ] Publicar apenas textos institucionais neutros e confirmados, sem indicadores inventados.
-- [ ] Executar check e build; conferir HTML e tamanhos de assets.
-- [ ] Commit: feat: implementa identidade visual e navegação responsiva.
+- [x] Publicar apenas textos institucionais neutros e confirmados, sem indicadores inventados.
+- [x] Executar check e build; conferir HTML e tamanhos de assets.
+- [x] Commit: feat: implementa identidade visual e navegação responsiva.
 
 ## Etapa 3 — conteúdo
 

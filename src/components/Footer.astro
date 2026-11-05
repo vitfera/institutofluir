@@ -1,0 +1,10 @@
+---
+import { getInstitute, contactLinks } from '../lib/content';
+import Icon from './Icon.astro';
+const institute = await getInstitute(); const { ui } = institute;
+const contact = contactLinks(institute.telefoneE164);
+---
+<footer class="site-footer" data-pagefind-ignore><div class="container">
+  <div class="footer-top"><div><p class="eyebrow">{institute.title}</p><h2>{ui.footerTitle}</h2><p>{ui.footerDescription}</p></div><a class="footer-phone" href={contact.telephone} aria-label={`${ui.call}: ${contact.display}`}>{contact.display}<Icon name="external" size={30} /></a></div>
+  <div class="footer-bottom"><p>© {new Date().getFullYear()} {ui.footerLegal}{institute.cnpj && <span class="cnpj">{ui.cnpj} {institute.cnpj}</span>}</p><nav aria-label={ui.footerLegal}><a href="/faq/">{ui.faq}</a><a href="/politica-de-privacidade/">{ui.privacy}</a><a href="/acessibilidade/">{ui.accessibility}</a></nav></div>
+</div></footer>

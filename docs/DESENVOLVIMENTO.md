@@ -12,9 +12,10 @@ banco de dados ou servidor Node em produção. O artefato de publicação é dis
 - `npm run build`: geração estática; a etapa 5 acrescenta Pagefind.
 - `npm run preview`: conferência local do artefato dist/.
 
-O Astro instalado requer Node 22.23.4 ou superior. O pacote node fornece esse
-runtime localmente; scripts npm o encontram em node_modules/.bin, sem alteração
-da instalação global. A versão também está em .node-version.
+O Astro instalado requer Node 22.23.4 ou superior. O responsável atualizou o
+Node local para 26.13.0 via nvm; essa versão está em .node-version. Em um terminal
+com nvm carregado, selecione essa versão antes de executar os scripts. O runtime
+auxiliar inicialmente usado na fundação foi removido após essa atualização.
 
 Documentação fica em docs/. Conteúdo editorial e configuração ficam em
 src/content/, em Markdown com frontmatter validado. AGENTS.md permanece na raiz.

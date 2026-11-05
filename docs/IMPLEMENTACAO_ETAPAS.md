@@ -15,3 +15,16 @@ após diagnóstico TypeScript. As verificações foram repetidas com sucesso.
 
 O runtime Node 22.23.4 é local ao projeto. Nada foi alterado no Node global,
 no WordPress, no remoto ou no cPanel.
+
+## Etapa 2 — visual e navegação
+
+Home editorial, componentes de cabeçalho/rodapé, menu responsivo com submenu
+nativo e Escape, link pular para conteúdo, estilos e foco visível. A paleta foi
+extraída da logomarca PNG original. A interface não inclui fotos de pessoas sem
+autorização nem indicadores inventados. Textos de interface vêm do Markdown.
+
+O responsável atualizou Node para 26.13.0 via nvm. O runtime auxiliar da etapa 1
+foi removido; a versão está em .node-version. npm run check terminou com zero
+erros/avisos de diagnóstico e npm run build gerou a home. Os cinco testes de
+publicação continuaram passando. QA de navegador será registrado na integração
+da busca e não representa homologação WCAG completa.

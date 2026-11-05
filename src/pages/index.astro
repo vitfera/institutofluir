@@ -1,0 +1,10 @@
+---
+import { getEntry, render } from 'astro:content';
+const page = (await getEntry('paginas', 'inicio'))!;
+const { Content } = await render(page);
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>{page.data.title}</title><meta name="description" content={page.data.description} /></head>
+  <body><main><h1>{page.data.title}</h1><Content /></main></body>
+</html>

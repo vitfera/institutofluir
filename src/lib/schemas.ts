@@ -1,0 +1,114 @@
+import { z } from 'zod';
+
+const text = z.string().trim().min(1);
+const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use AAAA-MM-DD').refine((v) => Number.isFinite(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v, 'Data inválida');
+const maybeDate = date.nullish();
+const ids = z.array(text).default([]);
+const applicability = z.enum(['a-verificar', 'aplicavel', 'nao-aplicavel']);
+const base = z.object({
+  title: text, description: text, draft: z.boolean().default(true),
+  sourceUrl: z.url().optional(), wordpressId: z.string().optional(),
+  date: z.string().nullish(), sourceDate: z.string().nullish(), updatedAt: maybeDate,
+});
+
+export const pageSchema = base.extend({ route: z.string().optional(), eyebrow: z.string().optional() });
+export const instituteSchema = base.extend({
+  telefoneE164: z.literal('+5562996440254'), email: z.email().optional(),
+  cnpj: z.literal('45.574.799/0001-68').optional(),
+  siteUrl: z.url().default('https://institutofluir.org.br'),
+  ui: z.record(z.string(), z.string()).default({}),
+  navigation: z.array(z.object({ label: text, href: text })).default([]),
+  institutionalLinks: z.array(z.object({ label: text, href: text })).default([]),
+  areas: z.array(z.object({ title: text, description: text })).default([]),
+});
+export const projectSchema = base.extend({
+  area: text, status: z.enum(['institucional', 'em-planejamento', 'em-execucao', 'concluido']).default('institucional'),
+  city: text.optional(), dateStart: maybeDate, dateEnd: maybeDate,
+  featured: z.boolean().default(false), partnerships: ids, indicators: ids,
+  cover: z.string().nullable().optional(), coverAlt: z.string().optional(),
+  gallery: z.array(z.object({ src: text, alt: text })).default([]),
+});
+export const newsSchema = base.extend({
+  categories: ids, category: z.string().optional(), summary: z.string().optional(),
+  relatedProjects: ids, relatedPartnerships: ids, cover: z.string().nullable().optional(),
+});
+export const faqSchema = base;
+
+export const documentSchema = base.extend({
+  kind: z.string().default('institucional'), referenceYear: z.number().int().nullish(),
+  file: z.string().nullable().optional(), publicationDate: maybeDate,
+  relatedProjects: ids, relatedPartnerships: ids, keywords: ids,
+  approved: z.boolean().default(false), privacyReviewedAt: maybeDate,
+  accessibilityReviewedAt: maybeDate, accessiblePdf: z.boolean().default(false),
+  htmlEquivalentUrl: z.string().nullish(), previousUrl: z.url().optional(),
+}).superRefine((data, ctx) => {
+  if (data.draft) return;
+  if (!data.file?.match(/^\/documentos-publicos\/[a-z0-9/-]+\.pdf$/) || data.file.includes('..'))
+    ctx.addIssue({ code: 'custom', message: 'Documento publicado exige PDF público com caminho seguro', path: ['file'] });
+  if (!data.approved || !data.privacyReviewedAt || !data.accessibilityReviewedAt)
+    ctx.addIssue({ code: 'custom', message: 'Documento publicado exige aprovação e revisões de privacidade e acessibilidade' });
+  if (!data.accessiblePdf && !data.htmlEquivalentUrl?.startsWith('/'))
+    ctx.addIssue({ code: 'custom', message: 'PDF sem acessibilidade confirmada exige alternativa HTML' });
+});
+
+export const partnershipSchema = base.extend({
+  signedAt: maybeDate, dateStart: maybeDate, dateEnd: maybeDate,
+  instrumentType: text.nullish(), instrumentNumber: text.nullish(),
+  governmentBody: text.nullish(), officialObject: text.nullish(),
+  financial: z.object({
+    totalAmount: z.number().nonnegative().nullish(),
+    releasedStatus: z.enum(['a-verificar', 'sem-liberacao-confirmada', 'com-liberacoes']).default('a-verificar'),
+    releases: z.array(z.object({ date, amount: z.number().nonnegative(), source: text })).default([]),
+    notes: z.string().optional(),
+  }).default({ releasedStatus: 'a-verificar', releases: [] }),
+  accountability: z.object({
+    applicability: applicability.default('a-verificar'),
+    status: z.enum(['a-verificar', 'nao-iniciada', 'em-elaboracao', 'apresentada', 'em-analise', 'aprovada', 'rejeitada', 'nao-aplicavel']).default('a-verificar'),
+    expectedSubmissionDate: maybeDate, submittedAt: maybeDate,
+    analysisDeadline: maybeDate, conclusion: z.string().nullish(), notes: z.string().optional(),
+  }).default({ applicability: 'a-verificar', status: 'a-verificar' }),
+  teamCompensation: z.object({
+    applicability: applicability.default('a-verificar'), fiscalYear: z.number().int().nullish(),
+    totalAmount: z.number().nonnegative().nullish(),
+    roles: z.array(z.object({ role: text, amount: z.number().nonnegative() })).default([]),
+    notes: z.string().optional(),
+  }).default({ applicability: 'a-verificar', roles: [] }),
+  relatedProjects: ids, publicDocumentIds: ids,
+  verifiedAt: maybeDate, verificationSource: text.nullish(),
+}).superRefine((d, ctx) => {
+  if (d.draft) return;
+  const issue = (message: string) => ctx.addIssue({ code: 'custom', message });
+  if (!d.signedAt || !d.instrumentType || !d.instrumentNumber || !d.governmentBody || !d.officialObject || !d.verifiedAt || !d.verificationSource)
+    issue('Parceria publicada exige instrumento, órgão, assinatura, objeto e verificação documental');
+  if (d.financial.totalAmount == null || d.financial.releasedStatus === 'a-verificar' || !d.financial.notes)
+    issue('Parceria publicada exige situação financeira verificada, valor global e fonte/contexto');
+  if (d.financial.releasedStatus === 'com-liberacoes' && !d.financial.releases.length)
+    issue('Liberações declaradas exigem lançamentos com data, valor e fonte');
+  if (d.financial.releasedStatus === 'sem-liberacao-confirmada' && d.financial.releases.length)
+    issue('Situação financeira incompatível com liberações registradas');
+  const a = d.accountability;
+  if (a.applicability === 'a-verificar' || a.status === 'a-verificar') issue('Prestação de contas exige aplicabilidade e situação verificadas');
+  if (a.applicability === 'nao-aplicavel' && (!a.notes || a.status !== 'nao-aplicavel')) issue('Não aplicabilidade das contas exige justificativa');
+  if (a.applicability === 'aplicavel' && (!a.expectedSubmissionDate || a.status === 'nao-aplicavel')) issue('Prestação de contas aplicável exige data prevista');
+  if (['apresentada', 'em-analise', 'aprovada', 'rejeitada'].includes(a.status) && (!a.submittedAt || !a.analysisDeadline)) issue('Contas apresentadas exigem data efetiva e prazo de análise');
+  if (['aprovada', 'rejeitada'].includes(a.status) && !a.conclusion) issue('Contas concluídas exigem resultado conclusivo');
+  const t = d.teamCompensation;
+  if (t.applicability === 'a-verificar') issue('Remuneração de equipe exige aplicabilidade verificada');
+  if (t.applicability === 'nao-aplicavel' && !t.notes) issue('Não aplicabilidade da remuneração exige justificativa');
+  if (t.applicability === 'aplicavel' && (!t.fiscalYear || t.totalAmount == null || !t.roles.length)) issue('Equipe remunerada exige exercício, total, funções e remunerações');
+  if (d.dateStart && d.dateEnd && d.dateEnd < d.dateStart) issue('Vigência final anterior à inicial');
+});
+
+type RelationEntry = { id: string; data: { draft: boolean; partnerships?: string[]; relatedProjects?: string[]; relatedPartnerships?: string[]; publicDocumentIds?: string[] } };
+type Relations = { projetos: RelationEntry[]; parcerias: RelationEntry[]; noticias: RelationEntry[]; documentos: RelationEntry[] };
+export function validateRelations(collections: Relations): void {
+  const maps = Object.fromEntries(Object.entries(collections).map(([key, entries]) => [key, new Map(entries.map((e) => [e.id, e]))]));
+  const fields = { partnerships: 'parcerias', relatedPartnerships: 'parcerias', relatedProjects: 'projetos', publicDocumentIds: 'documentos' } as const;
+  for (const entries of Object.values(collections)) for (const entry of entries)
+    for (const [field, collection] of Object.entries(fields))
+      for (const id of entry.data[field as keyof typeof fields] ?? []) {
+        const target = maps[collection].get(id);
+        if (!target) throw new Error(`${entry.id}: relação ausente ${collection}/${id}`);
+        if (!entry.data.draft && target.data.draft) throw new Error(`${entry.id}: referência pública a rascunho ${collection}/${id}`);
+      }
+}

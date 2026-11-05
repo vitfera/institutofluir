@@ -1,0 +1,32 @@
+# Dependências e saída local do Astro
+node_modules/
+dist/
+.astro/
+.cache/
+coverage/
+playwright-report/
+test-results/
+
+# Configurações e credenciais locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Exportações e backups brutos: análise local, fora do Git e do site
+/*.WordPress.*.xml
+/*.wordpress.*.xml
+*.sql
+*.sql.gz
+/migracao-local/
+/backups/
+/public_html/
+/wp-content/
+wp-config.php
+
+# Arquivos do sistema
+.DS_Store
+*.log
+__pycache__/
+*.py[cod]

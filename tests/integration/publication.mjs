@@ -88,6 +88,7 @@ async function addFixtures(tempRoot) {
       status: 'concluido', dateStart: '2026-01-10', dateEnd: '2026-05-30',
       partnerships: ['parceria-sintetica', 'parceria-sintetica-b'], featured: false,
       indicators:['indicador-sintetico'],
+      cover:'/imagens/noticias/fixture-projeto.webp',coverAlt:'Capa sintética exclusiva de teste',coverWidth:1200,coverHeight:800,
     });
   }
   await writeFixture(tempRoot,'indicadores','indicador-sintetico',{
@@ -148,7 +149,7 @@ async function addFixtures(tempRoot) {
   await writeFile(join(tempRoot, 'public', routes.pdf.slice(1)), minimalPdf(), { flag: 'wx' });
   const imageRoot = join(tempRoot, 'src/assets/noticias');
   await mkdir(imageRoot, {recursive:true});
-  for (const [key, color] of [['fixture-capa','#284460'],['fixture-galeria','#00a6a2']]) {
+  for (const [key, color] of [['fixture-capa','#284460'],['fixture-galeria','#00a6a2'],['fixture-projeto','#f6a42b']]) {
     const image = sharp({create:{width:1200,height:800,channels:3,background:color}});
     await image.clone().webp().toFile(join(imageRoot, `${key}.webp`));
     await image.clone().resize({width:640}).webp().toFile(join(imageRoot, `${key}-640.webp`));
@@ -231,7 +232,7 @@ async function assertRoutes(dist) {
   }
   const pdf = await readFile(join(dist, routes.pdf.slice(1)));
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
-  for (const name of ['fixture-capa','fixture-capa-640','fixture-galeria','fixture-galeria-640']) {
+  for (const name of ['fixture-capa','fixture-capa-640','fixture-galeria','fixture-galeria-640','fixture-projeto','fixture-projeto-640']) {
     const image=await readFile(join(dist, 'imagens/noticias', `${name}.webp`));
     assert.equal(image.subarray(8,12).toString(),'WEBP','WebP estático ausente ou inválido');
   }
@@ -305,7 +306,7 @@ try {
   assert.ok(searchResults.find(entry => entry.term === 'parceriasintetica')?.paths.includes(routes.partnership), 'Busca não encontrou a parceria sintética');
   console.log(JSON.stringify({
     ok: true, syntheticOnly: true, publishedProjects: 2, publishedPartnerships: 2,
-    reviewedDocumentFixtures: 1, htmlAlternativeFixtures: 1, publishedNewsFixture:1, staticImageFixtures:4, checkedHtmlRoutes: routeCount, accessibility,
+    reviewedDocumentFixtures: 1, htmlAlternativeFixtures: 1, publishedNewsFixture:1, staticImageFixtures:6, checkedHtmlRoutes: routeCount, accessibility,
     globalAmountFixture: 100, releasedAmountFixture: 50,
     searchAssertions: searchResults.map(entry => ({ term: entry.term, results: entry.paths.length })),
   }));

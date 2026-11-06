@@ -5,6 +5,7 @@ import PageIntro from '../../components/PageIntro.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import { getInstitute, getNewsForView, getDocumentsForView, getPartnershipsForView } from '../../lib/content';
 import IndicatorList from '../../components/IndicatorList.astro';
+import NewsMedia from '../../components/NewsMedia.astro';
 import '../../styles/projects.css';
 export async function getStaticPaths() {
   return (await getCollection('projetos', ({ data }) => !data.draft)).map(project => ({ params: { slug: project.id }, props: { project } }));
@@ -16,11 +17,15 @@ const { ui, navigation } = await getInstitute();
 const partnerships = (await getPartnershipsForView()).filter(({id,data}) => project.data.partnerships.includes(id) || data.relatedProjects.includes(project.id));
 const documents = (await getDocumentsForView()).filter(document => document.data.relatedProjects.includes(project.id));
 const news = (await getNewsForView()).filter(entry => entry.data.relatedProjects.includes(project.id));
+const review=import.meta.env.DEV ? news.find(entry => entry.data.cover) : undefined;
+const media={data:{cover:project.data.cover ?? review?.data.cover,coverAlt:project.data.coverAlt ?? review?.data.coverAlt,coverWidth:project.data.coverWidth ?? review?.data.coverWidth,coverHeight:project.data.coverHeight ?? review?.data.coverHeight,gallery:project.data.gallery}};
 const indicators = await getCollection('indicadores',({id,data}) => !data.draft && (project.data.indicators.includes(id) || data.relatedProjects.includes(project.id)));
+const statuses={institucional:ui.statusInstitutional,'em-planejamento':ui.statusPlanning,'em-execucao':ui.statusExecution,concluido:ui.statusCompleted};
+const formatDate=(date:string) => new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
 ---
 <BaseLayout title={project.data.title} description={project.data.description} type={ui.project}>
   <PageIntro title={project.data.title} description={project.data.description} eyebrow={project.data.area} />
-  <section class="container content-section"><div class="prose"><Content /></div>
+  <section class="container content-section"><NewsMedia entry={media} /><dl class="project-facts"><dt>{ui.projectStatus}</dt><dd>{statuses[project.data.status]}</dd>{project.data.city && <><dt>{ui.projectCity}</dt><dd>{project.data.city}</dd></>}{project.data.dateStart && <><dt>{ui.startDate}</dt><dd><time datetime={project.data.dateStart}>{formatDate(project.data.dateStart)}</time></dd></>}{project.data.dateEnd && <><dt>{ui.endDate}</dt><dd><time datetime={project.data.dateEnd}>{formatDate(project.data.dateEnd)}</time></dd></>}</dl><div class="prose"><Content /></div><NewsMedia entry={media} gallery />
     <IndicatorList indicators={indicators} />
     <RelatedLinks title={ui.relatedPartnerships} links={partnerships.map(item => ({ title: item.data.title, href: `/transparencia/parcerias/${item.id}/` }))} />
     <RelatedLinks title={ui.relatedDocuments} links={documents.map(item => ({ title: item.data.title, href: `/documentos/${item.id}/` }))} />

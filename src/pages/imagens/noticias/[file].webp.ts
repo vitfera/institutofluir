@@ -3,7 +3,8 @@ import { getCollection } from 'astro:content';
 import { newsImageFiles, readNewsImage } from '../../../lib/migrated-assets';
 
 export async function getStaticPaths() {
-  return newsImageFiles(await getCollection('noticias'), import.meta.env.DEV)
+  const entries=[...await getCollection('noticias'),...await getCollection('projetos')];
+  return newsImageFiles(entries, import.meta.env.DEV)
     .map(file => ({params: {file: file.slice(0, -5)}}));
 }
 

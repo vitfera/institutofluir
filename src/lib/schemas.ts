@@ -31,7 +31,11 @@ export const projectSchema = base.extend({
   city: text.optional(), dateStart: maybeDate, dateEnd: maybeDate,
   featured: z.boolean().default(false), partnerships: ids, indicators: ids,
   cover: z.string().nullable().optional(), coverAlt: z.string().optional(),
-  gallery: z.array(z.object({ src: text, alt: text })).default([]),
+  coverWidth: z.number().int().positive().optional(), coverHeight: z.number().int().positive().optional(),
+  gallery: z.array(z.object({ src: z.string().regex(/^\/imagens\/noticias\/[a-z0-9-]+\.webp$/), alt: text, width:z.number().int().positive(), height:z.number().int().positive() })).default([]),
+}).superRefine((data,ctx) => {
+  if (data.cover && (!/^\/imagens\/noticias\/[a-z0-9-]+\.webp$/.test(data.cover) || !data.coverAlt || !data.coverWidth || !data.coverHeight))
+    ctx.addIssue({code:'custom',message:'Capa do projeto exige imagem local, descrição e dimensões',path:['cover']});
 });
 export const newsSchema = base.extend({
   publishedAt: z.iso.datetime().optional(),

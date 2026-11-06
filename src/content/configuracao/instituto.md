@@ -79,6 +79,7 @@ ui:
   partnerPublicBody: Órgão público
   partnerWebsite: Site da organização
   indicators: Indicadores do projeto
+  homeIndicatorsTitle: Metas e resultados com fonte
   indicatorTarget: Meta
   indicatorResult: Resultado realizado
   indicatorPeriod: Período de referência
@@ -132,6 +133,11 @@ ui:
   pendingVerification: Em conferência
   financialNotes: Situação financeira verificada
   statusInstitutional: Apresentação institucional
+  statusPlanning: Em planejamento
+  statusExecution: Em execução
+  statusCompleted: Concluído
+  projectStatus: Situação do projeto
+  projectCity: Localidade
   organization: Organização da sociedade civil
   period: Vigência
   startDate: Início

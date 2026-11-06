@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildNewsRss, newsPageCount } from '../src/lib/news.ts';
-import { indicatorSchema, partnerSchema, validateRelations } from '../src/lib/schemas.ts';
+import { indicatorSchema, partnerSchema, projectSchema, validateRelations } from '../src/lib/schemas.ts';
 
 test('RSS excludes drafts, escapes XML and uses verified publication timestamps', () => {
   const rss=buildNewsRss({title:'Fluir & notícias',description:'Atualizações',siteUrl:'https://institutofluir.org.br'},[
@@ -33,4 +33,12 @@ test('partner publication requires a source; project indicators cannot refer to 
   const collections={projetos:[{id:'projeto',data:{draft:false,indicators:['indicador']}}],parcerias:[],noticias:[],documentos:[],indicadores:[{id:'indicador',data:{draft:true,relatedProjects:['projeto']}}],parceiros:[]};
   assert.throws(() => validateRelations(collections),/rascunho/);
   assert.throws(() => validateRelations({...collections,indicadores:[]}),/ausente/);
+});
+
+test('project photos require local paths, descriptions and intrinsic dimensions', () => {
+  const base={title:'Projeto sintético',description:'Fixture',draft:false,area:'Teste',cover:'/imagens/noticias/fixture-projeto.webp'};
+  assert(!projectSchema.safeParse(base).success);
+  const data={...base,coverAlt:'Imagem sintética',coverWidth:1200,coverHeight:800};
+  assert(projectSchema.safeParse(data).success);
+  assert(!projectSchema.safeParse({...data,cover:'https://externo.test/imagem.webp'}).success);
 });

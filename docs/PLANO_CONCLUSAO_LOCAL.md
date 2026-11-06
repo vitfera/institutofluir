@@ -1,8 +1,10 @@
 # Conclusão e validação local
 
-Escopo de 06/11/2026: concluir os itens técnicos do plano geral antes da
-validação local final. O responsável confirmou que staging e hospedagem serão
-configurados somente depois. Manter commits locais por etapa.
+Registro complementar das atividades de 06/11/2026. O plano de referência
+aprovado é [PLANO_IMPLEMENTACAO_LOCAL.md](PLANO_IMPLEMENTACAO_LOCAL.md), com
+suas cinco etapas. Esta lista de fechamento não o substitui nem comprova o
+aceite do responsável. Staging e hospedagem serão configurados somente depois
+da validação local final. Os commits permanecem locais e organizados por etapa.
 
 ## Conteúdo e experiência
 

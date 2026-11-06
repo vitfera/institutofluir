@@ -3,6 +3,10 @@
 Estado em 06/11/2026. O responsável definiu staging e hospedagem somente depois
 da validação local. Não houve push, publicação, alteração de DNS ou do WordPress.
 
+Este guia acompanha o [plano de implementação local](PLANO_IMPLEMENTACAO_LOCAL.md),
+que permanece a referência das cinco etapas aprovadas. O aceite pelo responsável
+e as verificações humanas listadas abaixo continuam pendentes.
+
 ## O que está disponível para conferir
 
 - http://127.0.0.1:4321/ — home com projetos, notícias e parceiros em revisão.

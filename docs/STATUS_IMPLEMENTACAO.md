@@ -1,7 +1,12 @@
 # Estado do projeto — Instituto Fluir
 
-Atualizado em 06/11/2026, na conclusão técnica e validação local.
+Atualizado em 06/11/2026, após a conferência técnica local. O aceite final pelo
+responsável continua pendente.
 Staging e hospedagem ficam para depois da validação local, por decisão do responsável.
+
+Plano de referência: [PLANO_IMPLEMENTACAO_LOCAL.md](PLANO_IMPLEMENTACAO_LOCAL.md),
+com as cinco etapas aprovadas e a conferência de arquivos/commits por etapa.
+Os demais checklists e relatórios registram atividades e evidências complementares.
 
 ## Aplicativo e conteúdo
 

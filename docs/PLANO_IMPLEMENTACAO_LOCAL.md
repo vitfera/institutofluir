@@ -4,13 +4,18 @@ Data: 05/11/2026. Escopo aprovado pelo responsável: executar as etapas 1–5,
 com um commit local por etapa, na pasta e branch main já configuradas.
 Sem push, deploy ou substituição do WordPress.
 
+Este é o plano de referência da implementação local aprovada. Relatórios de
+fechamento, QA e atividades complementares não substituem as cinco etapas abaixo.
+
 ## Arquitetura e organização
 
 Astro estático, Tailwind e TypeScript; coleções Markdown validadas por Zod.
 Configuração editorial, contatos e mensagens de interface têm fonte Markdown.
 Documentação fica em docs/; conteúdo do site em src/content/.
 Backup public_html/ e XML são apenas fontes locais ignoradas pelo Git.
-Os rascunhos nunca geram rotas, arquivos públicos, sitemap ou resultados de busca.
+No build estático, os rascunhos nunca geram rotas, arquivos públicos, sitemap
+ou resultados de busca. A prévia de rascunhos em dev foi acrescentada na
+[recuperação de mídias](PLANO_RECUPERACAO_MIDIAS.md), solicitada posteriormente.
 
 ## Etapa 1 — fundação
 
@@ -73,3 +78,27 @@ Os testes necessários para cada commit serão executados durante a implementaç
 A homologação completa de WCAG, leitor de tela, zoom e aprovação editorial faz
 parte da etapa 6 e não será presumida. Redirecionamentos permanecem para revisão
 posterior. Nenhum dado financeiro ou resultado será inferido pela presença de PDF.
+
+## Conferência de aderência — 06/11/2026
+
+As cinco etapas foram confrontadas com os arquivos e o histórico local. Os
+commits abaixo existem na main e mantêm os IDs da implementação inicial.
+
+| Etapa | Evidência no projeto | Commit |
+| --- | --- | --- |
+| 1 — fundação | [Coleções](../src/content.config.ts), [schemas](../src/lib/schemas.ts), [barreiras de publicação](../tests/publication.test.ts), [scripts e dependências](../package.json) | `2841beb` |
+| 2 — visual e navegação | [Layout](../src/layouts/BaseLayout.astro), [cabeçalho](../src/components/Header.astro), [estilos](../src/styles/global.css), [configuração editorial e contato](../src/content/configuracao/instituto.md) | `c54c58b` |
+| 3 — conteúdo | [Conversor offline](../scripts/migrate_wordpress.py), [testes da conversão](../tests/migration/test_migrate_wordpress.py), [notícias](../src/pages/noticias/index.astro), [FAQ](../src/pages/faq.astro), [revisão editorial](REVISAO_EDITORIAL.md) | `39aa55b` |
+| 4 — projetos e transparência | [Projetos](../src/pages/projetos/index.astro), [transparência](../src/pages/transparencia/index.astro), [validação de relações](../src/lib/content.ts), [arquivos públicos](../src/lib/public-files.ts), [testes MROSC](../tests/mrosc.test.ts) | `19eaf1b` |
+| 5 — busca e SEO | [Lupa](../src/components/SearchControl.astro), [metadados](../src/layouts/BaseLayout.astro), [configuração Astro/sitemap](../astro.config.mjs), [verificador do build](../scripts/verify-build.mjs), [testes de navegador](../tests/browser/site.spec.ts) | `3b59564` |
+
+Resultados efetivos e limites estão em [VERIFICACAO_LOCAL.md](VERIFICACAO_LOCAL.md).
+A conferência atual do artefato passou: 23 HTMLs, links locais, contato único,
+sitemap, Pagefind e exclusão de rascunhos. Os resultados iniciais por etapa
+continuam preservados em [IMPLEMENTACAO_ETAPAS.md](IMPLEMENTACAO_ETAPAS.md).
+
+A recuperação posterior de mídias, os 29 documentos atuais, o saneamento e os
+recursos complementares constam em [STATUS_IMPLEMENTACAO.md](STATUS_IMPLEMENTACAO.md).
+Eles não alteram os critérios de aprovação editorial ou homologação manual.
+O aceite local do responsável continua pendente; staging e hospedagem serão
+tratados depois desse aceite. Não houve push, deploy ou substituição do WordPress.

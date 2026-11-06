@@ -36,6 +36,10 @@ A documentação de referência, os planos, os diagnósticos e os catálogos fic
 `docs/`. Manter este `AGENTS.md` na raiz para orientar o repositório. O Markdown
 editorial do site seguirá a arquitetura aprovada em `src/content/`.
 
+Para conferir a execução local, começar por `docs/PLANO_IMPLEMENTACAO_LOCAL.md`:
+é a referência das cinco etapas aprovadas. Relatórios e checklists complementares
+não o substituem; conferir cada requisito contra arquivos e evidências reais.
+
 `docs/01_INVENTARIO_E_DIAGNOSTICO.md`, `docs/02_ESPECIFICACAO_SITE_MROSC.md`, `docs/03_PROMPT_INICIAL_PARA_CODEX.md`, `docs/04_MIGRACAO_WORDPRESS_CPANEL.md`, `docs/05_CI_CD_CPANEL.md`, `docs/06_MODELOS_MARKDOWN.md`, `docs/07_RESPONSIVO_ACESSIBILIDADE_BUSCA.md`, `docs/08_CATALOGO_DOCUMENTOS_README.md`, `docs/09_AUDITORIA_CAPTURAS_WORDPRESS.md`, `docs/10_URLS_EXTRAIDAS_CAPTURAS.csv`, `docs/11_REDIRECIONAMENTOS_PRIORITARIOS.csv`, `docs/12_NOTICIAS_IDENTIFICADAS.csv`, `docs/13_DIRETRIZES_VISUAIS_E_UX.md`, `docs/14_CONTATO_UNICO.md`, `sementes_conteudo/`.
 
 ## Comandos esperados

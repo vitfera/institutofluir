@@ -1,0 +1,13 @@
+# Modelo para docroot estático SEPARADO. Não substituir o .htaccess do WordPress.
+# Validar suporte do Apache e isolamento antes de copiar qualquer configuração.
+# Regras 301 somente após revisão: .cache/migracao/.htaccess
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Nenhum redirecionamento aprovado nesta versão.
+</IfModule>

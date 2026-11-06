@@ -1,0 +1,65 @@
+{
+  "motivo": "Originais com identificadores ou qualificação pessoal: não enviar ao GitHub. Hashes para prevenir reintrodução acidental.",
+  "arquivos": [
+    {
+      "arquivo": "src/assets/documentos/ata-de-apreciacao-de-contas-2025.pdf",
+      "sha256_original": "179a06a9196f9d653b59034f55e2899674e0fa7baea8cafd9fdb8065bfb260d2"
+    },
+    {
+      "arquivo": "src/assets/documentos/ata-eletiva-2021.pdf",
+      "sha256_original": "8cc79790026262f9b09e07300dfac2f1be9072bf16efd288f2cc2c770f158709"
+    },
+    {
+      "arquivo": "src/assets/documentos/ata-eletiva-2024.pdf",
+      "sha256_original": "046c7fe35c5a0a083e437dc7eb27c439c4cfe82fcdb3e5fd0defd63d44aef30d"
+    },
+    {
+      "arquivo": "src/assets/documentos/ata-exame-dos-documentos-contabeis-2025.pdf",
+      "sha256_original": "9b8905ebdfcb4afe05caa477576279d7bb104289705d269c7b6c6ecf1e592591"
+    },
+    {
+      "arquivo": "src/assets/documentos/balanco-patrimonial-2022.pdf",
+      "sha256_original": "6b9fae8236beab8df5a919940ca9dc8b34e34adad2c30c7a5cda6535cd6c46e3"
+    },
+    {
+      "arquivo": "src/assets/documentos/balanco-patrimonial-2023.pdf",
+      "sha256_original": "25d8915180700d5f37407579d825e8575f2caa557ffb148c10c6d15aec2a676a"
+    },
+    {
+      "arquivo": "src/assets/documentos/balanco-patrimonial-2024.pdf",
+      "sha256_original": "6ba2f1cfb27ab96673906cc5c8ddffb4657f7d66e38ddb304d5481985ff5e720"
+    },
+    {
+      "arquivo": "src/assets/documentos/dre-2022.pdf",
+      "sha256_original": "63e2748bb1cc99d1aaee1ed2d3bf5dd11adeb42585c1e195031dd6c2ad67385b"
+    },
+    {
+      "arquivo": "src/assets/documentos/dre-2023.pdf",
+      "sha256_original": "d840c70012eadf240e0ba1da8a21fee51b1feea015b691ca5c196b8855d0fa83"
+    },
+    {
+      "arquivo": "src/assets/documentos/parecer-do-conselho-fiscal-2025.pdf",
+      "sha256_original": "d362d590505c01ae60db2290023df86bdae484642f5c69328b06af296f8f6443"
+    },
+    {
+      "arquivo": "src/assets/documentos/recibo-de-entrega-de-escrituracao-contabil-digital-2025.pdf",
+      "sha256_original": "927ac67d3d5eaa63aa11cc3d8e87f1320c21e35e29003311920eb3621adadaf2"
+    },
+    {
+      "arquivo": "src/assets/documentos/relatorio-financeiro-2025.pdf",
+      "sha256_original": "4c3ee3153a651bc62c68a7014d39d44866cd2de45017801402f20f6af980f348"
+    },
+    {
+      "arquivo": "src/assets/documentos/relatorio-tecnico-2024.pdf",
+      "sha256_original": "d16565359cd30253c72d83035cb5e5caa4090b9f26fd8c3f7b706a4b1e4587ae"
+    },
+    {
+      "arquivo": "src/assets/documentos/festival-das-minas-plano-de-trabalho-2026.pdf",
+      "sha256_original": "90ee1cba03d66d41ffbaf9cf0f2554aa3b869d9e1eeb4dd962c09d55715e043a"
+    },
+    {
+      "arquivo": "src/assets/documentos/festival-das-minas-termo-de-fomento-986985-2025.pdf",
+      "sha256_original": "1f469d28aca1877578e8fc6ca113db34b03dfab50d48b4f87a444790f55d24fb"
+    }
+  ]
+}

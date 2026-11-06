@@ -15,6 +15,16 @@ assert(blocked || (robots.includes('Allow: /') && robots.includes('https://insti
 assert(!await exists(join(root,'revisao')), 'Revisão local não pode entrar em dist');
 assert(!all.some(file => /(?:public_html|formidable|wp-config|\.WordPress\.)/i.test(file)), 'Origem privada em dist');
 assert(!all.some(file => ['.php','.sql','.zip','.csv'].includes(extname(file).toLowerCase())), 'Arquivo bruto em dist');
+const allowedPdfs = new Set();
+for (const name of await readdir('src/content/documentos')) {
+  if (!name.endsWith('.md')) continue;
+  const source = await readFile(`src/content/documentos/${name}`,'utf8');
+  if (/^draft:\s*true\s*$/m.test(source)) continue;
+  const path=source.match(/^file:\s*["']?(\/documentos-publicos\/[a-z0-9/-]+\.pdf)["']?\s*$/m)?.[1];
+  if (path) allowedPdfs.add(join(root,path));
+}
+for (const file of all.filter(file => extname(file).toLowerCase() === '.pdf'))
+  assert(allowedPdfs.has(file), `PDF sem ficha publicada em dist: ${file}`);
 for (const [collection,route] of [['noticias','noticias'],['documentos','documentos'],['parcerias','transparencia/parcerias'],['projetos','projetos']]) {
   for (const name of await readdir(`src/content/${collection}`)) {
     if (!name.endsWith('.md')) continue;

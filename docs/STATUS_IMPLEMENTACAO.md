@@ -1,6 +1,6 @@
 # Estado do projeto — Instituto Fluir
 
-Atualizado em 05/11/2026, após implementação local das etapas 1–5.
+Atualizado em 06/11/2026, após recuperação das mídias das notícias e transparência.
 
 ## Implementado
 
@@ -28,14 +28,21 @@ registros de downloads e 921 referências a anexos, além de rascunhos e plugins
 Foram preparados 37 rascunhos editoriais: 27 posts, seis respostas e quatro
 páginas institucionais. Todos preservam origem e data histórica.
 
-O backup local public_html/ contém a mídia. As 27 referências de downloads
-possuem arquivos locais, ainda sem revisão de conteúdo/privacidade/acessibilidade.
-Foram preparadas 27 fichas em rascunho. Nenhum PDF foi copiado para publicação.
+Foram copiadas 35 imagens editoriais e suas 35 miniaturas para
+src/assets/noticias/, vinculadas às 27 notícias: 24 capas e 11 imagens de
+galeria. Os textos alternativos foram inspecionados visualmente.
+Os 27 PDFs de transparência estão em src/assets/documentos/, com hash e tamanho
+conferidos e vinculados às fichas Markdown. O acervo selecionado soma 97 arquivos
+e 43.670.281 bytes versionados. Não depende mais do backup para funcionar.
+Conteúdo/privacidade/acessibilidade documental continuam em revisão; nenhum PDF
+pendente foi colocado em public/ ou dist/.
 Das 921 referências a anexos, 849 têm correspondência direta; as 72 restantes
 são da pasta de formulários e não impedem o reaproveitamento editorial conferido.
 
-Os 64 rascunhos podem ser avaliados em /revisao/ somente com npm run dev.
-Eles não geram páginas, sitemap nem índice no build. Não há parceria pública
+Com npm run dev, os rascunhos de notícias e documentos aparecem nas rotas
+/noticias/, /transparencia/ e /documentos/, com imagens, galerias e PDFs para
+conferência local. Os 64 rascunhos também estão em /revisao/.
+Eles não geram páginas, arquivos, sitemap nem índice no build. Não há parceria pública
 real liberada para publicação. Fixtures de teste ficam exclusivamente em testes
 ou em cópia temporária, nunca no conteúdo publicado do Instituto.
 
@@ -63,6 +70,7 @@ O WordPress original não foi executado nem alterado.
 - docs/DESIGN.md: identidade e decisões de apresentação.
 - docs/PROJETOS_TRANSPARENCIA.md: modelos e barreiras documentais.
 - docs/migracao/CONVERSAO_MARKDOWN.md: seleção e tratamento do WXR.
+- docs/migracao/RECUPERACAO_MIDIAS.md: arquivos selecionados, vínculos e catálogos.
 - docs/migracao/ARQUIVOS_WORDPRESS.md e documentos-recuperados.csv: conferência
   do backup e catálogo físico.
 

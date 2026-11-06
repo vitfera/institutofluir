@@ -14,10 +14,14 @@ htmlEquivalentUrl: null
 relatedProjects: []
 relatedPartnerships: []
 keywords: []
+sourceFile: "src/assets/documentos/cartao-cnpj.pdf"
+sourceSha256: "1bb150e48bf384cedfa6900adaf9e5195d1ef16e8e0a139be68259979e3be90b"
+sourceBytes: 84741
 ---
 
-Documento identificado no catálogo de origem. O arquivo permanece no acervo
-local enquanto seu conteúdo, sua privacidade e sua acessibilidade são revisados.
+Arquivo original recuperado do catálogo de downloads do Instituto Fluir e
+copiado para o acervo versionado deste projeto. O botão abaixo abre o PDF
+para conferência local.
 
-A preparação desta ficha não autoriza publicação do arquivo nem confirma sua
-atualidade ou associação a um projeto ou parceria.
+O conteúdo e a acessibilidade do documento estão em revisão. Esta ficha não
+confirma sua atualidade nem atribui vínculo com projeto ou parceria.

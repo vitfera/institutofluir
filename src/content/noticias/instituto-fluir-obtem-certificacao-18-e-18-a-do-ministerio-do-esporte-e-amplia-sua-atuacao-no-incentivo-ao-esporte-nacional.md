@@ -8,6 +8,7 @@ date: "2025-02-20T15:54:20"
 categories: ["Esporte"]
 relatedProjects: []
 relatedPartnerships: []
+gallery: []
 ---
 
 **Mais um passo importante na consolidação da atuação do Instituto Fluir em projetos esportivos foi dado: a instituição acaba de obter a Certidão de Registro Cadastral (CRC), com habilitação nos artigos 18 e 18-A da Lei nº 9.615/98 — conhecida como Lei de Incentivo ao Esporte.**

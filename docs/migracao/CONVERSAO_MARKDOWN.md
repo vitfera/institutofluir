@@ -3,6 +3,11 @@
 Data: 05/11/2026. Fonte: `institutofluir.WordPress.2026-11-05.xml`, preservado
 localmente e excluído do Git. Os caminhos abaixo são relativos à raiz do projeto.
 
+Complemento de 06/11/2026: a recuperação separada de capas, galerias e PDFs
+está documentada em [RECUPERACAO_MIDIAS.md](RECUPERACAO_MIDIAS.md). A remoção de
+imagens descrita abaixo corresponde à primeira conversão textual, não ao
+estado atual das notícias completas na prévia local.
+
 ## Resultado
 
 O conversor `scripts/migrate_wordpress.py` gerou 37 rascunhos Markdown:

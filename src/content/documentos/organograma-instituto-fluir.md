@@ -14,10 +14,14 @@ htmlEquivalentUrl: null
 relatedProjects: []
 relatedPartnerships: []
 keywords: []
+sourceFile: "src/assets/documentos/organograma-instituto-fluir.pdf"
+sourceSha256: "a6727c2dea35ecbf141424dba88875c849e208d79552e36e5715f2ce7004282f"
+sourceBytes: 92279
 ---
 
-Documento identificado no catálogo de origem. O arquivo permanece no acervo
-local enquanto seu conteúdo, sua privacidade e sua acessibilidade são revisados.
+Arquivo original recuperado do catálogo de downloads do Instituto Fluir e
+copiado para o acervo versionado deste projeto. O botão abaixo abre o PDF
+para conferência local.
 
-A preparação desta ficha não autoriza publicação do arquivo nem confirma sua
-atualidade ou associação a um projeto ou parceria.
+O conteúdo e a acessibilidade do documento estão em revisão. Esta ficha não
+confirma sua atualidade nem atribui vínculo com projeto ou parceria.

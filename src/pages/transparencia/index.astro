@@ -2,13 +2,15 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import Icon from '../../components/Icon.astro';
-import { getInstitute } from '../../lib/content';
+import DocumentCatalog from '../../components/DocumentCatalog.astro';
+import { getInstitute, getDocumentsForView } from '../../lib/content';
 import '../../styles/projects.css';
 const { ui, navigation } = await getInstitute();
+const documents = await getDocumentsForView();
 const title = navigation.find(link => link.href === '/transparencia/')!.label;
 const doors = [{ title: ui.transparencyInstitutional, href: '/transparencia/institucional/', description: ui.documents }, { title: ui.partnerships, href: '/transparencia/parcerias/', description: ui.accountability }];
 ---
 <BaseLayout title={title} description={ui.transparencyDescription}>
   <PageIntro title={title} description={ui.transparencyDescription} eyebrow={ui.transparencyEyebrow} />
-  <section class="container content-section"><div class="transparency-doors">{doors.map(door => <a class="transparency-door" href={door.href}><p class="eyebrow">{door.description}</p><h2>{door.title}</h2><Icon name="arrow" /></a>)}</div><div class="link-list"><a href="/documentos/">{ui.documents}<Icon name="arrow" /></a><a href="/transparencia/relatorios/">{ui.reports}<Icon name="arrow" /></a></div></section>
+  <section class="container content-section"><div class="transparency-doors">{doors.map(door => <a class="transparency-door" href={door.href}><p class="eyebrow">{door.description}</p><h2>{door.title}</h2><Icon name="arrow" /></a>)}</div><div class="link-list"><a href="/documentos/">{ui.documents}<Icon name="arrow" /></a><a href="/transparencia/relatorios/">{ui.reports}<Icon name="arrow" /></a></div>{documents.length > 0 && <DocumentCatalog documents={documents} />}</section>
 </BaseLayout>

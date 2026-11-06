@@ -8,6 +8,7 @@ date: "2026-09-03T11:02:20"
 categories: ["Projetos"]
 relatedProjects: []
 relatedPartnerships: []
+gallery: []
 ---
 
 **Tipo de Recurso**: Patrocínio privado **Origem do Recurso:** Doações **Situação de Execução**: Em Execução **Documentos Fiscais:**

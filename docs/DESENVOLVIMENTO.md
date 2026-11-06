@@ -11,6 +11,8 @@ banco de dados ou servidor Node em produção. O artefato de publicação é dis
 - `npm test`: testes de validação e publicação.
 - `npm run build`: geração estática seguida do índice Pagefind.
 - `npm run preview`: conferência local do artefato dist/.
+- `npm run test:review`: testes das notícias com imagens e dos PDFs no modo dev.
+- `npm run migrate:assets`: ajuda do importador seletivo de imagens/documentos.
 
 O Astro instalado requer Node 22.23.4 ou superior. O responsável atualizou o
 Node local para 26.13.0 via nvm; essa versão está em .node-version. Em um terminal
@@ -31,9 +33,14 @@ em ciclos posteriores; o WordPress atual permanece preservado.
 
 ## Revisão local dos rascunhos
 
-Com npm run dev, abra http://127.0.0.1:4321/revisao/. A área lista rascunhos
-para avaliação editorial e preserva a origem. Ela existe somente no modo dev: o
-build de produção não gera suas rotas e Pagefind não indexa seus conteúdos.
+Com npm run dev, notícias e documentos recuperados aparecem também em
+http://127.0.0.1:4321/noticias/ e http://127.0.0.1:4321/transparencia/.
+O aviso de prévia local e os selos de revisão identificam esse ambiente.
+Capas, galerias, fichas e os 27 PDFs podem ser conferidos nessas páginas.
+http://127.0.0.1:4321/revisao/ continua listando os 64 rascunhos editoriais.
+Essa inclusão de rascunhos existe somente no modo dev: o build não gera suas
+rotas, arquivos ou índice. Os PDFs são lidos do acervo versionado em src/assets/,
+sem copiar arquivos pendentes para public/.
 Não use a aprovação do build como aprovação institucional de um texto.
 
 ## Busca e preview do build
@@ -45,8 +52,11 @@ npm run build
 npm run preview
 ```
 
-Abra http://127.0.0.1:4321. O servidor dev é voltado à edição e à revisão de
-rascunhos; não fornece o índice Pagefind. O preview é a versão estática completa.
+Abra http://127.0.0.1:4321. O preview mostra o artefato estático publicado.
+O servidor dev mostra também rascunhos para revisão e serve os arquivos
+Pagefind do último build, por uma leitura restrita a dist/pagefind/.
+Assim a lupa funciona na revisão local sem indexar rascunhos. Depois de uma
+instalação nova, execute npm run build uma vez para gerar esse índice.
 
 Verificações adicionais: npm run verify:build confere o artefato local;
 npm run test:migration executa testes Python; npm run test:browser executa

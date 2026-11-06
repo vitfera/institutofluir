@@ -8,6 +8,11 @@ date: "2025-04-30T01:01:50"
 categories: ["Esporte"]
 relatedProjects: []
 relatedPartnerships: []
+gallery: []
+cover: "/imagens/noticias/wp-5416.webp"
+coverWidth: 1067
+coverHeight: 1600
+coverAlt: "Participantes cruzam a linha de chegada da Food Run."
 ---
 
 O Instituto Fluir está em fase de desenvolvimento do projeto Circuito Food Run 2026, uma proposta que prevê a realização de cinco corridas de rua em Goiânia e Brasília, com o objetivo de ser inscrita na Lei de Incentivo ao Esporte (Lei nº 11.438/06). Com mais de 16 edições já realizadas, a Food Run se consolida como um evento esportivo inovador que vai além da competição: ela promove saúde, bem-estar, gastronomia e cultura em um ambiente acessível, acolhedor e profissional. Com a submissão do projeto ao Ministério do Esporte, o Instituto busca ampliar a estrutura do circuito e potencializar seu impacto social e técnico por meio de recursos incentivados. A proposta tem como **objetivo principal democratizar o acesso à prática esportiva e estimular hábitos de vida mais saudáveis**, estimando beneficiar mais de **7.500 participantes diretos** ao longo das cinco etapas temáticas, programadas entre maio e dezembro de 2026.

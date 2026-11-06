@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/editorial.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchResults from '../components/SearchResults.astro';
@@ -33,6 +34,7 @@ const structuredData = {
   <script is:inline type="module" src="/pagefind/pagefind-component-ui.js"></script>
 </head><body>
   <a class="skip-link" href="#conteudo">{institute.ui.skip}</a><Header />
+  {import.meta.env.DEV && <aside class="review-banner" aria-label={institute.ui.reviewTitle}>{institute.ui.localReviewNotice} <a href="/revisao/">{institute.ui.reviewTitle}</a></aside>}
   <main id="conteudo" tabindex="-1" data-pagefind-body={noindex ? undefined : ''} data-pagefind-filter={`tipo:${type}`} data-pagefind-meta={`tipo:${type}`}><slot /></main><Footer />
   <pagefind-config bundle-path="/pagefind/" lang="pt"></pagefind-config>
   <pagefind-modal><pagefind-modal-header><pagefind-input placeholder={institute.ui.searchLabel}></pagefind-input></pagefind-modal-header><pagefind-modal-body><pagefind-summary></pagefind-summary><SearchResults /></pagefind-modal-body><pagefind-modal-footer><pagefind-keyboard-hints></pagefind-keyboard-hints></pagefind-modal-footer></pagefind-modal>

@@ -1,5 +1,8 @@
 # Verificação local das etapas 1–5
 
+Atualização em 06/11/2026: a recuperação de mídia foi verificada conforme a
+seção ao final deste documento. Os resultados de 05/11 abaixo são históricos.
+
 Data: 05/11/2026. Ambiente: macOS, Node 26.13.0 via nvm, npm 11.20.0 e Chrome
 instalado. Escopo: verificações da implementação local, sem deploy ou aprovação
 institucional de documentos. Não substitui a homologação completa da etapa 6.
@@ -89,3 +92,36 @@ A busca completa é conferida com npm run build seguido de npm run preview.
 A área /revisao/ só existe com npm run dev e não integra o build.
 
 Nenhum push, deploy, redirect ou alteração do WordPress foi realizado.
+
+## Recuperação de mídia — 06/11/2026
+
+- 97 arquivos selecionados conferidos novamente por tamanho e SHA-256:
+  70 WebP (35 principais e 35 miniaturas) e 27 PDFs; 43.670.281 bytes.
+- Os 70 WebP foram inspecionados com sharp.metadata: sem EXIF, XMP, IPTC,
+  ICC ou orientação residual. Os 35 textos alternativos foram revisados
+  visualmente e as dimensões estão nos Markdown.
+- npm test: 23 testes passaram; npm run test:migration: 25 testes passaram.
+- npm run check: zero erros, avisos ou sugestões de diagnóstico.
+- npm run build e npm run verify:build: 22 HTMLs, 20 páginas Pagefind;
+  exclusão de rascunhos, imagens pendentes, PDFs e rotas de revisão confirmada.
+- npm run test:browser: os seis testes do site estático passaram.
+- npm run test:review: quatro testes passaram, incluindo a lupa no modo dev,
+  70 imagens e 27 PDFs com hash original, galerias e apresentação responsiva.
+- npm run test:publication: cópia temporária com notícia aprovada sintética,
+  capa, galeria e quatro WebP estáticos; sete rotas HTML conferidas e busca
+  documental/parceria preservada. Os arquivos reais pendentes responderam 404.
+
+O QA das rotas de desenvolvimento confere 27 notícias/24 capas, galeria,
+carregamento dos 70 WebP, 27 fichas e PDFs com hash original. Também verifica
+320/375/768/1440 px e regras axe A/AA selecionadas para notícias, galeria,
+transparência e ficha documental. Esse acesso a rascunhos nas rotas habituais
+é novo; o relato anterior de 404 em dev foi substituído por essa revisão local.
+
+O teste inicial encontrou 404 nas imagens porque um endpoint sem extensão
+explícita recebia barra final com trailingSlash: always. O endpoint agora é
+[file].webp.ts. A repetição confirmou imagens sem erro e o teste de publicação
+sintética confirmou sua emissão como arquivos estáticos.
+
+O aviso de revisão local identifica o ambiente; os documentos continuam sem
+aprovação editorial/de acessibilidade. Axe não representa conformidade completa
+WCAG e os PDFs ainda não foram certificados como acessíveis.

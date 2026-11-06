@@ -8,6 +8,11 @@ date: "2025-05-25T15:10:14"
 categories: ["Esporte"]
 relatedProjects: []
 relatedPartnerships: []
+gallery: []
+cover: "/imagens/noticias/wp-5438.webp"
+coverWidth: 1600
+coverHeight: 1067
+coverAlt: "Crianças seguram pranchas de natação à beira de uma piscina, ao lado de uma instrutora."
 ---
 
 Quando falamos de esporte, muitas vezes pensamos em competição, alto rendimento ou superação física. Mas o esporte também pode — e deve — ser compreendido como ferramenta de desenvolvimento desde o primeiro momento da vida. É por isso que cada vez mais estudiosos, organizações sociais e políticas públicas voltam seus olhos para uma pauta urgente e poderosa: **a prática esportiva na primeira infância**.

@@ -15,10 +15,14 @@ relatedProjects: []
 relatedPartnerships: []
 keywords: []
 referenceYear: 2024
+sourceFile: "src/assets/documentos/ata-exame-dos-documentos-contabeis-2024.pdf"
+sourceSha256: "b6ffe70d5c2002a7a945f748e741c53dafd83b7ffa5f2f35ea3c5687d0559dc9"
+sourceBytes: 811824
 ---
 
-Documento identificado no catálogo de origem. O arquivo permanece no acervo
-local enquanto seu conteúdo, sua privacidade e sua acessibilidade são revisados.
+Arquivo original recuperado do catálogo de downloads do Instituto Fluir e
+copiado para o acervo versionado deste projeto. O botão abaixo abre o PDF
+para conferência local.
 
-A preparação desta ficha não autoriza publicação do arquivo nem confirma sua
-atualidade ou associação a um projeto ou parceria.
+O conteúdo e a acessibilidade do documento estão em revisão. Esta ficha não
+confirma sua atualidade nem atribui vínculo com projeto ou parceria.

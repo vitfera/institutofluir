@@ -15,10 +15,14 @@ relatedProjects: []
 relatedPartnerships: []
 keywords: []
 referenceYear: 2021
+sourceFile: "src/assets/documentos/ata-eletiva-2021.pdf"
+sourceSha256: "8cc79790026262f9b09e07300dfac2f1be9072bf16efd288f2cc2c770f158709"
+sourceBytes: 2697799
 ---
 
-Documento identificado no catálogo de origem. O arquivo permanece no acervo
-local enquanto seu conteúdo, sua privacidade e sua acessibilidade são revisados.
+Arquivo original recuperado do catálogo de downloads do Instituto Fluir e
+copiado para o acervo versionado deste projeto. O botão abaixo abre o PDF
+para conferência local.
 
-A preparação desta ficha não autoriza publicação do arquivo nem confirma sua
-atualidade ou associação a um projeto ou parceria.
+O conteúdo e a acessibilidade do documento estão em revisão. Esta ficha não
+confirma sua atualidade nem atribui vínculo com projeto ou parceria.

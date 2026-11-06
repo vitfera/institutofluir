@@ -8,6 +8,11 @@ date: "2025-09-26T12:47:26"
 categories: ["Esporte", "Social"]
 relatedProjects: []
 relatedPartnerships: []
+cover: "/imagens/noticias/wp-5496.webp"
+coverWidth: 1600
+coverHeight: 900
+coverAlt: "Criança ajusta os óculos de natação dentro da piscina."
+gallery: [{"src": "/imagens/noticias/wp-5497.webp", "alt": "Criança sorri na água durante uma atividade na piscina.", "width": 1600, "height": 1067}]
 ---
 
 O Instituto Fluir anuncia a abertura das inscrições para o Programa Raias do Amanhã, iniciativa gratuita que visa promover saúde física e mental, inclusão social e desenvolvimento de habilidades esportivas por meio da natação. A primeira fase do projeto contemplará 40 crianças de 6 a 10 anos matriculadas na rede pública de ensino de Goiânia, entre os meses de outubro e dezembro de 2025. Como será o programa As aulas acontecerão às terças e quintas-feiras, no período matutino, com duração total de 40 minutos cada, em três horários diferentes. Cada criança selecionada receberá gratuitamente:

@@ -1,0 +1,10 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { thumbnailUrl } from '../lib/migrated-assets';
+import { getInstitute } from '../lib/content';
+interface Props { entry: CollectionEntry<'noticias'>; gallery?: boolean }
+const { entry, gallery = false } = Astro.props;
+const { ui } = await getInstitute();
+---
+{!gallery && entry.data.cover && <figure class="news-cover"><img src={entry.data.cover} srcset={entry.data.coverWidth! > 640 ? `${thumbnailUrl(entry.data.cover)} 640w, ${entry.data.cover} ${entry.data.coverWidth}w` : undefined} sizes="(max-width: 800px) calc(100vw - 32px), 1000px" width={entry.data.coverWidth} height={entry.data.coverHeight} alt={entry.data.coverAlt!} fetchpriority="high" decoding="async" /></figure>}
+{gallery && entry.data.gallery.length > 0 && <section class="news-gallery" aria-labelledby="galeria"><h2 id="galeria">{ui.gallery}</h2><div class="gallery-grid">{entry.data.gallery.map(image => <figure><a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`${ui.openImage}: ${image.alt}`}><img src={image.src} srcset={image.width > 640 ? `${thumbnailUrl(image.src)} 640w, ${image.src} ${image.width}w` : undefined} sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1000px) 45vw, 380px" width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async" /></a></figure>)}</div></section>}

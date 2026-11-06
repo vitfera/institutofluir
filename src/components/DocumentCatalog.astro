@@ -1,0 +1,10 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getInstitute } from '../lib/content';
+interface Props { documents: CollectionEntry<'documentos'>[] }
+const { documents } = Astro.props;
+const { ui } = await getInstitute();
+const years = [...new Set(documents.map(document => document.data.referenceYear ?? 0))].sort((a,b) => b-a);
+const formatSize = (bytes: number) => `${new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1}).format(bytes / (bytes < 1024 * 1024 ? 1024 : 1024 * 1024))} ${bytes < 1024 * 1024 ? 'KB' : 'MB'}`;
+---
+{documents.length ? <div class="document-catalog">{years.map(year => <section class="document-group" aria-labelledby={`documentos-${year}`}><h2 id={`documentos-${year}`}>{year || ui.institutionalDocuments}</h2><ul class="document-list">{documents.filter(document => (document.data.referenceYear ?? 0) === year).map(document => <li><a href={`/documentos/${document.id}/`}><span>{document.data.title}</span><small>PDF{document.data.sourceBytes ? ` · ${formatSize(document.data.sourceBytes)}` : ''}{document.data.draft && <span class="review-badge">{ui.reviewBadge}</span>}</small></a></li>)}</ul></section>)}</div> : <p class="empty-state">{ui.emptyDocuments}</p>}

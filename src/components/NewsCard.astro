@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { thumbnailUrl } from '../lib/migrated-assets';
+import { getInstitute } from '../lib/content';
+interface Props { entry: CollectionEntry<'noticias'> }
+const { entry } = Astro.props;
+const { ui } = await getInstitute();
+const date = entry.data.date?.slice(0, 10);
+const formattedDate = date ? new Intl.DateTimeFormat('pt-BR',{dateStyle:'long',timeZone:'UTC'}).format(new Date(`${date}T12:00:00Z`)) : null;
+---
+<article class="news-card">
+  {entry.data.cover && <a href={`/noticias/${entry.id}/`} tabindex="-1" aria-hidden="true" class="news-card-image"><img src={thumbnailUrl(entry.data.cover)} width={entry.data.coverWidth} height={entry.data.coverHeight} alt="" loading="lazy" decoding="async" /></a>}
+  <div class="news-card-copy">
+    <div class="news-meta">{date && <time datetime={date}>{formattedDate}</time>}{entry.data.draft && <span class="review-badge">{ui.reviewBadge}</span>}</div>
+    <h2><a href={`/noticias/${entry.id}/`}>{entry.data.title}</a></h2>
+    <p>{entry.data.description}</p>
+  </div>
+</article>

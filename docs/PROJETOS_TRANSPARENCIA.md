@@ -2,6 +2,13 @@
 
 Data: 05/11/2026. Escopo: etapa 4 do plano local, sem publicação ou deploy.
 
+Atualização de 06/11/2026: os 27 PDFs foram copiados para
+src/assets/documentos/ e vinculados às fichas por hash/tamanho. Com npm run dev,
+as listagens de transparência e documentos incluem esses rascunhos para revisão
+e os PDFs podem ser abertos localmente. O build mantém a exclusão dos pendentes.
+O relato da etapa 4 abaixo registra a condição anterior à recuperação.
+Ver [recuperação de mídias](migracao/RECUPERACAO_MIDIAS.md).
+
 ## Projetos
 
 As rotas `/projetos/raias-do-amanha/` e `/projetos/festival-das-minas/`

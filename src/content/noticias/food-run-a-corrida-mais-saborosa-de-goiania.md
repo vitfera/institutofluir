@@ -8,6 +8,11 @@ date: "2025-03-09T22:41:52"
 categories: ["Esporte"]
 relatedProjects: []
 relatedPartnerships: []
+gallery: []
+cover: "/imagens/noticias/wp-5418.webp"
+coverWidth: 1600
+coverHeight: 1067
+coverAlt: "Mesa com pequenas porções de alimentos preparadas para degustação."
 ---
 
 Instituto Fluir firma parceria com a Flow Esportes A **Food Run** é um evento que combina esporte, gastronomia e sustentabilidade, tornando-se um dos destaques no calendário esportivo de Goiânia. Desde sua primeira edição, a corrida tem atraído corredores de todas as idades e níveis de experiência, oferecendo uma experiência única que vai além da linha de chegada.

@@ -15,10 +15,14 @@ relatedProjects: []
 relatedPartnerships: []
 keywords: []
 referenceYear: 2025
+sourceFile: "src/assets/documentos/recibo-de-entrega-de-escrituracao-contabil-digital-2025.pdf"
+sourceSha256: "927ac67d3d5eaa63aa11cc3d8e87f1320c21e35e29003311920eb3621adadaf2"
+sourceBytes: 48064
 ---
 
-Documento identificado no catálogo de origem. O arquivo permanece no acervo
-local enquanto seu conteúdo, sua privacidade e sua acessibilidade são revisados.
+Arquivo original recuperado do catálogo de downloads do Instituto Fluir e
+copiado para o acervo versionado deste projeto. O botão abaixo abre o PDF
+para conferência local.
 
-A preparação desta ficha não autoriza publicação do arquivo nem confirma sua
-atualidade ou associação a um projeto ou parceria.
+O conteúdo e a acessibilidade do documento estão em revisão. Esta ficha não
+confirma sua atualidade nem atribui vínculo com projeto ou parceria.

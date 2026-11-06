@@ -2,6 +2,8 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
+import NewsMedia from '../../components/NewsMedia.astro';
+import { documentFileUrl } from '../../lib/migrated-assets';
 import { getInstitute } from '../../lib/content';
 type ReviewCollection = 'paginas' | 'noticias' | 'faq' | 'documentos' | 'parcerias';
 type ReviewEntry = CollectionEntry<ReviewCollection>;
@@ -16,8 +18,11 @@ const { selected, entries } = Astro.props;
 const rendered = selected ? await render(selected.entry) : null;
 const Content = rendered?.Content;
 const { ui } = await getInstitute();
+const news = selected?.collection === 'noticias' ? selected.entry as CollectionEntry<'noticias'> : null;
+const document = selected?.collection === 'documentos' ? selected.entry as CollectionEntry<'documentos'> : null;
+const fileUrl = document && documentFileUrl(document, import.meta.env.DEV);
 ---
 <BaseLayout title={selected?.entry.data.title ?? ui.reviewTitle} description={ui.reviewDescription} noindex>
   <PageIntro title={selected?.entry.data.title ?? ui.reviewTitle} description={ui.reviewNotice} />
-  <section class="container content-section">{selected ? <><div class="prose">{Content && <Content />}</div>{selected.entry.data.sourceUrl && <p><a class="text-link" href={selected.entry.data.sourceUrl} target="_blank" rel="noopener noreferrer">{ui.reviewSource}</a></p>}<a class="text-link" href="/revisao/">{ui.reviewBack}</a></> : <div class="link-list">{entries.map(({collection,entry}) => <a href={`/revisao/${collection}/${entry.id}/`}><span>{entry.data.title}</span><small>{collection}</small></a>)}</div>}</section>
+  <section class="container content-section">{selected ? <>{news && <NewsMedia entry={news} />}<div class="prose">{Content && <Content />}</div>{news && <NewsMedia entry={news} gallery />}{fileUrl && <div class="button-row"><a class="button" href={fileUrl} target="_blank" rel="noopener noreferrer">{ui.publicFile}</a></div>}{selected.entry.data.sourceUrl && <p><a class="text-link" href={selected.entry.data.sourceUrl} target="_blank" rel="noopener noreferrer">{ui.reviewSource}</a></p>}<a class="text-link" href="/revisao/">{ui.reviewBack}</a></> : <div class="link-list">{entries.map(({collection,entry}) => <a href={['noticias','documentos'].includes(collection) ? `/${collection}/${entry.id}/` : `/revisao/${collection}/${entry.id}/`}><span>{entry.data.title}</span><small>{collection}</small></a>)}</div>}</section>
 </BaseLayout>

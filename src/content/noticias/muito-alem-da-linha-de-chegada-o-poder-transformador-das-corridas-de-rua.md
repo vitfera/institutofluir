@@ -8,6 +8,11 @@ date: "2025-05-01T18:47:48"
 categories: ["Esporte"]
 relatedProjects: []
 relatedPartnerships: []
+gallery: []
+cover: "/imagens/noticias/wp-5426.webp"
+coverWidth: 1600
+coverHeight: 1067
+coverAlt: "Pernas de corredores em movimento sobre o asfalto."
 ---
 
 Imagine uma avenida fechada ao trânsito, onde no lugar do barulho dos carros ecoa o som compassado de passos, respirações ritmadas e vozes que se encorajam mutuamente. A cena pode parecer simples, mas carrega consigo um dos movimentos mais potentes da atualidade: o **renascimento da corrida de rua como instrumento de saúde, inclusão e dignidade coletiva**.

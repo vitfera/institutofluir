@@ -11,6 +11,7 @@ import { dirname, extname, isAbsolute, join, relative, resolve } from 'node:path
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { chromium } from '@playwright/test';
+import sharp from 'sharp';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const tempParent = '/private/tmp';
@@ -23,6 +24,7 @@ const routes = {
   document: '/documentos/documento-sintetico/',
   alternative: '/documentos/documento-sintetico/conteudo/',
   pdf: '/documentos-publicos/documento-sintetico.pdf',
+  news: '/noticias/noticia-sintetica/',
 };
 const disclaimer = 'Fixture sintética exclusiva de teste, sem validade documental e sem relação com projetos reais.';
 
@@ -133,6 +135,18 @@ async function addFixtures(tempRoot) {
   }, `${disclaimer}\n\nConteúdo equivalente da fixture de PDF: Synthetic test fixture - no legal validity.`);
   await mkdir(join(tempRoot, 'public', 'documentos-publicos'), { recursive: true });
   await writeFile(join(tempRoot, 'public', routes.pdf.slice(1)), minimalPdf(), { flag: 'wx' });
+  const imageRoot = join(tempRoot, 'src/assets/noticias');
+  await mkdir(imageRoot, {recursive:true});
+  for (const [key, color] of [['fixture-capa','#284460'],['fixture-galeria','#00a6a2']]) {
+    const image = sharp({create:{width:1200,height:800,channels:3,background:color}});
+    await image.clone().webp().toFile(join(imageRoot, `${key}.webp`));
+    await image.clone().resize({width:640}).webp().toFile(join(imageRoot, `${key}-640.webp`));
+  }
+  await writeFixture(tempRoot, 'noticias', 'noticia-sintetica', {
+    title:'Notíciasintetica exclusiva de teste',description:disclaimer,draft:false,
+    cover:'/imagens/noticias/fixture-capa.webp',coverAlt:'Imagem sintética sem pessoas.',coverWidth:1200,coverHeight:800,
+    gallery:[{src:'/imagens/noticias/fixture-galeria.webp',alt:'Segunda imagem sintética sem pessoas.',width:1200,height:800}],
+  });
 }
 
 const mimeTypes = {
@@ -204,6 +218,10 @@ async function assertRoutes(dist) {
   }
   const pdf = await readFile(join(dist, routes.pdf.slice(1)));
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+  for (const name of ['fixture-capa','fixture-capa-640','fixture-galeria','fixture-galeria-640']) {
+    const image=await readFile(join(dist, 'imagens/noticias', `${name}.webp`));
+    assert.equal(image.subarray(8,12).toString(),'WEBP','WebP estático ausente ou inválido');
+  }
   const sitemap = await readFile(join(dist, 'sitemap-0.xml'), 'utf8');
   assert.ok(sitemap.includes(routes.partnership) && sitemap.includes(routes.document), 'Sitemap não contém as fichas sintéticas');
   return Object.keys(pages).length;
@@ -234,6 +252,16 @@ try {
   const text = await page.locator('main').innerText();
   assert.match(text, /R\$\s*100,00/u);
   assert.match(text, /R\$\s*50,00/u);
+  await page.goto(`${serving.baseURL}${routes.news}`);
+  await page.locator('.news-gallery img').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => [...document.querySelectorAll('article img')].every(image => image.complete && image.naturalWidth > 0));
+  assert.equal(await page.locator('article img').count(),2);
+  const imageResponse=await context.request.get(`${serving.baseURL}/imagens/noticias/fixture-capa.webp`);
+  assert.equal(imageResponse.status(),200);
+  assert.equal(imageResponse.headers()['content-type'],'image/webp');
+  for (const path of ['/revisao/arquivos/documentos/dre-2025.pdf','/imagens/noticias/wp-5380.webp','/documentos/dre-2025/']) {
+    assert.equal((await context.request.get(`${serving.baseURL}${path}`)).status(),404,'Mídia ou ficha pendente no build');
+  }
   const searchResults = await page.evaluate(async () => {
     const pagefind = await import('/pagefind/pagefind.js');
     const checks = [];
@@ -248,7 +276,7 @@ try {
   assert.ok(searchResults.find(entry => entry.term === 'parceriasintetica')?.paths.includes(routes.partnership), 'Busca não encontrou a parceria sintética');
   console.log(JSON.stringify({
     ok: true, syntheticOnly: true, publishedProjects: 2, publishedPartnerships: 2,
-    reviewedDocumentFixtures: 1, htmlAlternativeFixtures: 1, checkedHtmlRoutes: routeCount,
+    reviewedDocumentFixtures: 1, htmlAlternativeFixtures: 1, publishedNewsFixture:1, staticImageFixtures:4, checkedHtmlRoutes: routeCount,
     globalAmountFixture: 100, releasedAmountFixture: 50,
     searchAssertions: searchResults.map(entry => ({ term: entry.term, results: entry.paths.length })),
   }));

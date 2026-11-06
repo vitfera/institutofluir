@@ -1,6 +1,11 @@
 # Conferência do backup WordPress
 
 Data: 05/11/2026. Origem: pasta `public_html/` fornecida pelo responsável.
+
+Atualização de 06/11/2026: uma seleção de imagens e os 27 PDFs deste catálogo
+foram copiados para src/assets/ e versionados a pedido do responsável. Os
+vínculos e a conferência estão em [RECUPERACAO_MIDIAS.md](RECUPERACAO_MIDIAS.md).
+O restante deste documento descreve a auditoria inicial de 05/11.
 Conferência offline, sem executar PHP ou os plugins do WordPress e sem alterar
 os arquivos do backup.
 

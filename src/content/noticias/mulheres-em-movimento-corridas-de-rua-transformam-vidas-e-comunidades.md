@@ -8,6 +8,11 @@ date: "2025-05-16T23:06:29"
 categories: ["Esporte"]
 relatedProjects: []
 relatedPartnerships: []
+gallery: []
+cover: "/imagens/noticias/wp-5435.webp"
+coverWidth: 1600
+coverHeight: 900
+coverAlt: "Mulher corre por uma pista ao ar livre."
 ---
 
 Nos últimos anos, as ruas do Brasil têm testemunhado um fenômeno inspirador: a crescente presença de mulheres de todas as idades participando de corridas de rua. Esse movimento não apenas simboliza a busca por saúde e bem-estar, mas também representa uma transformação social significativa.

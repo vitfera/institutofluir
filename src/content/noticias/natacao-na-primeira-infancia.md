@@ -8,6 +8,11 @@ date: "2025-08-05T11:18:49"
 categories: ["Esporte", "Social"]
 relatedProjects: []
 relatedPartnerships: []
+cover: "/imagens/noticias/wp-5456.webp"
+coverWidth: 1600
+coverHeight: 1067
+coverAlt: "Duas adultas acompanham um bebê com óculos de natação dentro da piscina."
+gallery: [{"src": "/imagens/noticias/wp-5457.webp", "alt": "Adulta acompanha uma criança durante uma atividade na piscina.", "width": 1066, "height": 1600}]
 ---
 
 ## **Natação de Sobrevivência: Segurança, Saúde e Desenvolvimento desde os Primeiros Mergulhos**

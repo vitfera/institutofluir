@@ -8,6 +8,11 @@ date: "2025-08-08T15:05:03"
 categories: ["Cultura", "Social"]
 relatedProjects: []
 relatedPartnerships: []
+cover: "/imagens/noticias/wp-5471.webp"
+coverWidth: 1600
+coverHeight: 1200
+coverAlt: "Crianças e adultos reunidos com materiais de atividades artísticas em um salão."
+gallery: [{"src": "/imagens/noticias/wp-5472.webp", "alt": "Crianças sentadas sobre tapetes de exercício em uma atividade coletiva.", "width": 1200, "height": 1600}]
 ---
 
 Durante três meses de intensa dedicação e sensibilidade, o Coletivo Amor Educa realizou com sucesso um projeto gratuito de arte e cultura que atendeu 45 crianças e adolescentes em situação de vulnerabilidade social no bairro Jardim Novo Mundo, em Goiânia (GO). A iniciativa foi viabilizada com recursos da Política Nacional Aldir Blanc (PNAB), por meio do Governo de Goiás e da Secretaria de Estado da Cultura, com parceria do Instituto Fluir na execução.

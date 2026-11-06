@@ -8,6 +8,11 @@ date: "2025-08-05T14:49:37"
 categories: ["Social"]
 relatedProjects: []
 relatedPartnerships: []
+gallery: []
+cover: "/imagens/noticias/wp-5468.webp"
+coverWidth: 1527
+coverHeight: 1080
+coverAlt: "Identidade visual da Política Nacional Aldir Blanc de Fomento à Cultura."
 ---
 
 **Instituto Fluir propõe assessoria completa para execução da Política Nacional Aldir Blanc** O Instituto Fluir, organização sem fins lucrativos com sede em Goiânia (GO) e atuação nacional, apresentou uma proposta de assessoria especializada para o segundo ciclo da Política Nacional Aldir Blanc (PNAB). Reconhecido por sua atuação estratégica nas áreas de cultura, esporte, educação e tecnologia, o Instituto busca fortalecer a gestão cultural por meio de soluções inovadoras, transparentes e alinhadas às diretrizes federais. **A proposta contempla um conjunto de ações técnicas voltadas à otimização dos processos e à ampliação do impacto cultural, incluindo:**

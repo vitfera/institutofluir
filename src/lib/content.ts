@@ -1,6 +1,17 @@
 import { getEntry, getCollection } from 'astro:content';
 import { validateRelations, requirePublicEntry } from './schemas';
 import { validatePublicFiles } from './public-files';
+import { selectEditorial } from './migrated-assets';
+
+export async function getNewsForView() {
+  return selectEditorial(await getCollection('noticias'), import.meta.env.DEV)
+    .sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? ''));
+}
+
+export async function getDocumentsForView() {
+  return selectEditorial(await getCollection('documentos'), import.meta.env.DEV)
+    .sort((a, b) => (b.data.referenceYear ?? 0) - (a.data.referenceYear ?? 0) || a.data.title.localeCompare(b.data.title, 'pt-BR'));
+}
 
 let validation: Promise<void> | undefined;
 export async function validateSiteContent() {

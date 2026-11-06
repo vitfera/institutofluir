@@ -121,6 +121,12 @@ ui:
   reviewNotice: Rascunho pendente de revisão. Este conteúdo não integra o build público nem o índice de busca.
   reviewSource: Abrir página de origem
   reviewBack: Voltar à lista de revisão
+  reviewBadge: Em revisão
+  localReviewNotice: Prévia local com notícias e documentos em revisão.
+  gallery: Galeria de imagens
+  openImage: Abrir imagem completa
+  institutionalDocuments: Documentos institucionais
+  documentReviewNotice: Arquivo recuperado do site anterior para conferência local. A revisão de conteúdo e de acessibilidade está pendente.
   documentsDescription: Área de consulta às fichas de documentos institucionais.
   institutionalTransparencyDescription: Informações de governança e documentos institucionais para consulta.
   partnershipsDescription: Informações por instrumento sobre as parcerias celebradas com o poder público.

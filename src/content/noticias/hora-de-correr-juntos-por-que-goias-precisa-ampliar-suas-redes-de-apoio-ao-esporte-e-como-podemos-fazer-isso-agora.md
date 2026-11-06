@@ -8,6 +8,11 @@ date: "2025-05-10T23:02:53"
 categories: ["Esporte"]
 relatedProjects: []
 relatedPartnerships: []
+gallery: []
+cover: "/imagens/noticias/wp-5432.webp"
+coverWidth: 1600
+coverHeight: 1068
+coverAlt: "Grupo em um campo ao ar livre ergue os braços em comemoração."
 ---
 
 Em um país onde o esporte transforma destinos, movimenta comunidades e inspira sonhos, a pergunta que precisamos fazer é simples: **quem está ao lado de quem faz isso acontecer?** Em 2024, a **Lei de Incentivo ao Esporte** bateu um recorde histórico, com mais de R$1 bilhão em recursos autorizados para projetos em todo o Brasil. No entanto, a maior parte desse montante ainda se concentra nas regiões Sul e Sudeste. Estados como Goiás, com enorme potencial esportivo e social, ainda lutam para acessar com equidade esses mesmos recursos. Esse dado, longe de ser motivo de desânimo, **é um chamado à ação.**

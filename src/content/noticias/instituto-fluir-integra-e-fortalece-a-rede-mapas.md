@@ -8,6 +8,11 @@ date: "2025-09-13T16:13:54"
 categories: ["Cultura", "Tecnologia"]
 relatedProjects: []
 relatedPartnerships: []
+gallery: []
+cover: "/imagens/noticias/wp-5540.webp"
+coverWidth: 328
+coverHeight: 154
+coverAlt: "Logotipo da Rede Mapas com o texto Mapeamento Colaborativo com Tecnologia Brasileira."
 ---
 
 No dia **12 de setembro de 2025, em Fortaleza**, o **Instituto Fluir** e o **Instituto Mutirão** assinaram um **Memorando de Entendimento** para colaboração no fortalecimento da **Rede Mapas** e para a oferta de **soluções digitais como serviço**. A parceria simboliza um novo ciclo para o ecossistema de mapeamento e gestão cultural, que se estrutura para oferecer **sustentabilidade técnica, suporte e qualificação em escala nacional**, atendendo às crescentes demandas da **Política Nacional Aldir Blanc (PNAB)** e de outras políticas culturais.

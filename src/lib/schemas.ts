@@ -35,13 +35,21 @@ export const projectSchema = base.extend({
 });
 export const newsSchema = base.extend({
   categories: ids, category: z.string().optional(), summary: z.string().optional(),
-  relatedProjects: ids, relatedPartnerships: ids, cover: z.string().nullable().optional(),
+  relatedProjects: ids, relatedPartnerships: ids, publicDocumentIds: ids,
+  cover: z.string().regex(/^\/imagens\/noticias\/[a-z0-9-]+\.webp$/).nullable().optional(),
+  coverAlt: text.optional(), coverWidth: z.number().int().positive().optional(), coverHeight: z.number().int().positive().optional(),
+  gallery: z.array(z.object({src: z.string().regex(/^\/imagens\/noticias\/[a-z0-9-]+\.webp$/), alt: text, width: z.number().int().positive(), height: z.number().int().positive()})).default([]),
+}).superRefine((data, ctx) => {
+  if (data.cover && (!data.coverAlt || !data.coverWidth || !data.coverHeight))
+    ctx.addIssue({code:'custom',message:'Capa exige descrição e dimensões',path:['cover']});
 });
 export const faqSchema = base;
 
 export const documentSchema = base.extend({
   kind: z.string().default('institucional'), referenceYear: z.number().int().nullish(),
   file: z.string().nullable().optional(), publicationDate: maybeDate,
+  sourceFile: z.string().regex(/^src\/assets\/documentos\/[a-z0-9-]+\.pdf$/).optional(),
+  sourceSha256: z.string().regex(/^[a-f0-9]{64}$/).optional(), sourceBytes: z.number().int().positive().optional(),
   relatedProjects: ids, relatedPartnerships: ids, keywords: ids,
   approved: z.boolean().default(false), privacyReviewedAt: maybeDate,
   accessibilityReviewedAt: maybeDate, accessiblePdf: z.boolean().default(false),

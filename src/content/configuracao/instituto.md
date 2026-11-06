@@ -53,6 +53,35 @@ ui:
   document: Documento
   project: Projeto
   news: Notícia
+  latestNews: Acontece no Fluir
+  allNews: Ver todas as notícias
+  newsFilters: Filtrar notícias
+  newsCategory: Categoria
+  newsYear: Ano
+  newsAllCategories: Todas as categorias
+  newsAllYears: Todos os anos
+  newsResults: '{count} notícias · Página {page} de {pages}'
+  newsNoResults: Nenhuma notícia encontrada com esses filtros.
+  newsPagination: Páginas de notícias
+  newsPageLabel: 'Página {page} de notícias'
+  rssTitle: Notícias do Instituto Fluir
+  newsFeedDescription: Atualizações publicadas pelo Instituto Fluir.
+  rss: Acompanhar por RSS
+  partners: Parceiros e apoios
+  allPartners: Conhecer os parceiros
+  importedReviewNotice: Conteúdo recuperado do site anterior para revisão local. Dados históricos e composição da equipe ainda precisam de conferência.
+  partnersDescription: Organizações e redes relacionadas à atuação do Instituto Fluir.
+  emptyPartners: Os vínculos institucionais serão apresentados após conferência das informações.
+  partnerCooperation: Cooperação
+  partnerSupport: Apoio
+  partnerSponsorship: Patrocínio
+  partnerExecution: Realização
+  partnerPublicBody: Órgão público
+  partnerWebsite: Site da organização
+  indicators: Indicadores do projeto
+  indicatorTarget: Meta
+  indicatorResult: Resultado realizado
+  indicatorPeriod: Período de referência
   page: Institucional
   relatedProjects: Projetos relacionados
   relatedPartnerships: Parcerias relacionadas
@@ -100,6 +129,7 @@ ui:
   fiscalYear: Exercício
   notApplicable: Não aplicável
   notRecorded: Não registrado
+  pendingVerification: Em conferência
   financialNotes: Situação financeira verificada
   statusInstitutional: Apresentação institucional
   organization: Organização da sociedade civil

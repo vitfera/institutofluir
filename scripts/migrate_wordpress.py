@@ -145,7 +145,9 @@ class EditorialHTML(HTMLParser):
     def handle_data(self, data):
         if self.skip:
             return
-        data = re.sub(r'\s+', ' ', redact_text(data))
+        # WordPress wpautop treats blank lines in plain text as paragraphs.
+        # Keep those boundaries while normalizing incidental HTML whitespace.
+        data = '\n\n'.join(re.sub(r'\s+', ' ', redact_text(part)) for part in re.split(r'\n\s*\n', data))
         # Escape Markdown source constructs, then HTML text delimiters. Only
         # structures explicitly produced by this renderer remain active.
         data = re.sub(r'([\\`*_{}\[\]])', r'\\\1', data)
@@ -161,6 +163,10 @@ def html_to_markdown(source: str) -> str:
     text = re.sub(r'[ \t]+\n', '\n', text)
     text = re.sub(r'\n[ \t]+', '\n', text)
     text = re.sub(r'\n{3,}', '\n\n', text).strip()
+    levels = [len(match.group(1)) for match in re.finditer(r'^(#{2,6}) ', text, re.M)]
+    if levels and min(levels) > 2:
+        shift = min(levels) - 2
+        text = re.sub(r'^(#{2,6})(?= )', lambda match: '#' * (len(match.group(1)) - shift), text, flags=re.M)
     # Known sensitive labels require manual extraction; do not persist that line.
     text = '\n'.join('[Trecho retido para revisão de dados pessoais.]' if SENSITIVE_LINE.search(line) else line for line in text.splitlines())
     return text.strip()

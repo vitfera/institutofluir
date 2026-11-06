@@ -1,0 +1,74 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import NewsCard from './NewsCard.astro';
+import { getInstitute } from '../lib/content';
+import { NEWS_PAGE_SIZE, newsPageCount } from '../lib/news';
+interface Props { news: CollectionEntry<'noticias'>[]; pageNumber?: number }
+const { news, pageNumber=1 }=Astro.props;
+const { ui }=await getInstitute();
+const categories=[...new Set(news.flatMap(entry => entry.data.categories))].sort((a,b) => a.localeCompare(b,'pt-BR'));
+const years=[...new Set(news.map(entry => entry.data.date?.slice(0,4)).filter((year): year is string => Boolean(year)))].sort().reverse();
+const pages=newsPageCount(news.length);
+---
+<div class="news-browser" data-initial-page={pageNumber} data-page-size={NEWS_PAGE_SIZE} data-status-template={ui.newsResults}>
+  {news.length > 0 && <>
+    <form class="news-filters" hidden aria-label={ui.newsFilters}>
+      <div><label for="news-category">{ui.newsCategory}</label><select id="news-category" name="categoria"><option value="">{ui.newsAllCategories}</option>{categories.map(category => <option value={category}>{category}</option>)}</select></div>
+      <div><label for="news-year">{ui.newsYear}</label><select id="news-year" name="ano"><option value="">{ui.newsAllYears}</option>{years.map(year => <option value={year}>{year}</option>)}</select></div>
+    </form>
+    <p class="news-results" aria-live="polite" aria-atomic="true">{ui.newsResults.replace('{count}',String(news.length)).replace('{page}',String(pageNumber)).replace('{pages}',String(pages))}</p>
+  </>}
+  {news.length ? <ul class="news-grid news-list">{news.map((entry,index) => <li data-news-item data-categories={JSON.stringify(entry.data.categories)} data-year={entry.data.date?.slice(0,4) ?? ''} hidden={index < (pageNumber-1)*NEWS_PAGE_SIZE || index >= pageNumber*NEWS_PAGE_SIZE}><NewsCard entry={entry} /></li>)}</ul> : <p class="empty-state">{ui.emptyNews}</p>}
+  <p class="empty-state news-no-results" hidden>{ui.newsNoResults}</p>
+  {pages > 1 && <nav class="news-pagination" aria-label={ui.newsPagination}>{Array.from({length:pages},(_,index) => index+1).map(page => <a data-news-page={page} href={page === 1 ? '/noticias/' : `/noticias/page/${page}/`} aria-label={ui.newsPageLabel.replace('{page}',String(page))} aria-current={page === pageNumber ? 'page' : undefined}>{page}</a>)}</nav>}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.news-browser').forEach(browser => {
+    const form=browser.querySelector<HTMLFormElement>('form');
+    if (!form) return;
+    const category=form.querySelector<HTMLSelectElement>('[name=categoria]')!;
+    const year=form.querySelector<HTMLSelectElement>('[name=ano]')!;
+    const cards=[...browser.querySelectorAll<HTMLElement>('[data-news-item]')];
+    const links=[...browser.querySelectorAll<HTMLAnchorElement>('[data-news-page]')];
+    const status=browser.querySelector<HTMLElement>('.news-results')!;
+    const empty=browser.querySelector<HTMLElement>('.news-no-results')!;
+    const size=Number(browser.dataset.pageSize);
+    form.hidden=false;
+    form.addEventListener('submit',event => event.preventDefault());
+    let page=Number(browser.dataset.initialPage);
+    function update(push=false) {
+      const matching=cards.filter(card => (!category.value || (JSON.parse(card.dataset.categories!) as string[]).includes(category.value)) && (!year.value || card.dataset.year === year.value));
+      const total=Math.max(1,Math.ceil(matching.length/size));
+      page=Math.min(Math.max(1,page),total);
+      const shown=new Set(matching.slice((page-1)*size,page*size));
+      cards.forEach(card => card.hidden=!shown.has(card));
+      empty.hidden=matching.length>0;
+      status.textContent=browser.dataset.statusTemplate!.replace('{count}',String(matching.length)).replace('{page}',String(page)).replace('{pages}',String(total));
+      const params=new URLSearchParams();
+      if (category.value) params.set('categoria',category.value);
+      if (year.value) params.set('ano',year.value);
+      links.forEach(link => {
+        const target=Number(link.dataset.newsPage);
+        link.hidden=target>total;
+        if (target === page) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
+        link.href=(target === 1 ? '/noticias/' : `/noticias/page/${target}/`)+(params.size ? `?${params}` : '');
+      });
+      if (push) history.pushState(null,'',(page === 1 ? '/noticias/' : `/noticias/page/${page}/`)+(params.size ? `?${params}` : ''));
+    }
+    function restore() {
+      const params=new URLSearchParams(location.search);
+      category.value=[...category.options].some(option => option.value === params.get('categoria')) ? params.get('categoria')! : '';
+      year.value=[...year.options].some(option => option.value === params.get('ano')) ? params.get('ano')! : '';
+      page=Number(location.pathname.match(/\/page\/(\d+)\//)?.[1] ?? 1);
+      update();
+    }
+    form.addEventListener('change',() => {page=1;update(true);});
+    links.forEach(link => link.addEventListener('click',event => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault(); page=Number(link.dataset.newsPage);update(true);
+      status.scrollIntoView({block:'nearest'});
+    }));
+    window.addEventListener('popstate',restore);
+    restore();
+  });
+</script>

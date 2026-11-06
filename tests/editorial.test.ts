@@ -1,0 +1,36 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { buildNewsRss, newsPageCount } from '../src/lib/news.ts';
+import { indicatorSchema, partnerSchema, validateRelations } from '../src/lib/schemas.ts';
+
+test('RSS excludes drafts, escapes XML and uses verified publication timestamps', () => {
+  const rss=buildNewsRss({title:'Fluir & notícias',description:'Atualizações',siteUrl:'https://institutofluir.org.br'},[
+    {id:'publica',data:{title:'Cultura <aberta>',description:'A & B',draft:false,publishedAt:'2026-07-01T15:00:00Z'}},
+    {id:'privada',data:{title:'Não publicar',description:'Rascunho',draft:true}},
+  ]);
+  assert.match(rss,/Fluir &amp; notícias/);
+  assert.match(rss,/Cultura &lt;aberta&gt;/);
+  assert.match(rss,/Wed, 01 Jul 2026 15:00:00 GMT/);
+  assert.match(rss,/https:\/\/institutofluir.org.br\/noticias\/publica\//);
+  assert(!rss.includes('privada') && !rss.includes('Não publicar'));
+  assert.equal(newsPageCount(27),3);
+  assert.equal(newsPageCount(0),1);
+});
+
+test('a published indicator needs a measured period, source and explicit meta/result distinction', () => {
+  const base={title:'Indicador sintético',description:'Fixture',draft:true,measure:'meta',relatedProjects:['projeto']};
+  assert(indicatorSchema.safeParse(base).success);
+  assert(!indicatorSchema.safeParse({...base,draft:false}).success);
+  const full={...base,draft:false,value:10,unit:'unidades sintéticas',periodStart:'2026-01-01',periodEnd:'2026-12-31',verifiedAt:'2026-11-06',verificationSource:'Fixture exclusiva de teste'};
+  assert(indicatorSchema.safeParse(full).success);
+  assert(!indicatorSchema.safeParse({...full,measure:undefined}).success);
+  assert(!indicatorSchema.safeParse({...full,periodEnd:'2025-01-01'}).success);
+});
+
+test('partner publication requires a source; project indicators cannot refer to drafts', () => {
+  assert(partnerSchema.safeParse({title:'Parceiro sintético',description:'Fixture',draft:true}).success);
+  assert(!partnerSchema.safeParse({title:'Parceiro sintético',description:'Fixture',draft:false}).success);
+  const collections={projetos:[{id:'projeto',data:{draft:false,indicators:['indicador']}}],parcerias:[],noticias:[],documentos:[],indicadores:[{id:'indicador',data:{draft:true,relatedProjects:['projeto']}}],parceiros:[]};
+  assert.throws(() => validateRelations(collections),/rascunho/);
+  assert.throws(() => validateRelations({...collections,indicadores:[]}),/ausente/);
+});

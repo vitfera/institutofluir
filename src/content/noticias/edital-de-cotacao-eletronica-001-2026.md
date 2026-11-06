@@ -10,6 +10,7 @@ relatedProjects: []
 relatedPartnerships: []
 publicDocumentIds: ["edital-de-cotacao-eletronica-001-2026"]
 gallery: []
+publishedAt: "2026-07-14T01:58:42Z"
 ---
 
 

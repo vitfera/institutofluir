@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { chromium } from '@playwright/test';
 import sharp from 'sharp';
+import AxeBuilder from '@axe-core/playwright';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const tempParent = '/private/tmp';
@@ -86,8 +87,18 @@ async function addFixtures(tempRoot) {
       title, description: disclaimer, draft: false, area: 'Área sintética de teste',
       status: 'concluido', dateStart: '2026-01-10', dateEnd: '2026-05-30',
       partnerships: ['parceria-sintetica', 'parceria-sintetica-b'], featured: false,
+      indicators:['indicador-sintetico'],
     });
   }
+  await writeFixture(tempRoot,'indicadores','indicador-sintetico',{
+    title:'Indicador sintético exclusivo de teste',description:disclaimer,draft:false,measure:'meta',value:10,unit:'unidades sintéticas',
+    periodStart:'2026-01-01',periodEnd:'2026-12-31',verifiedAt:'2026-08-02',verificationSource:disclaimer,
+    relatedProjects:['projeto-sintetico','projeto-sintetico-b'],
+  });
+  await writeFixture(tempRoot,'parceiros','parceiro-sintetico',{
+    title:'Parceiro sintético exclusivo de teste',description:disclaimer,draft:false,category:'apoio',
+    verifiedAt:'2026-08-02',verificationSource:disclaimer,relatedProjects:['projeto-sintetico'],
+  });
   const partnership = {
     title: 'Parceriasintetica exclusiva de teste', description: disclaimer, draft: false,
     signedAt: '2026-01-10', dateStart: '2026-01-10', dateEnd: '2026-05-30',
@@ -144,6 +155,7 @@ async function addFixtures(tempRoot) {
   }
   await writeFixture(tempRoot, 'noticias', 'noticia-sintetica', {
     title:'Notíciasintetica exclusiva de teste',description:disclaimer,draft:false,
+    publishedAt:'2026-08-02T12:00:00Z',
     cover:'/imagens/noticias/fixture-capa.webp',coverAlt:'Imagem sintética sem pessoas.',coverWidth:1200,coverHeight:800,
     gallery:[{src:'/imagens/noticias/fixture-galeria.webp',alt:'Segunda imagem sintética sem pessoas.',width:1200,height:800}],
   });
@@ -213,6 +225,7 @@ async function assertRoutes(dist) {
   for (const route of [routes.partnership, routes.secondPartnership, routes.document]) {
     assert.ok(pages.project.includes(`href="${route}"`), 'Relação do projeto ausente');
   }
+  assert.ok(pages.project.includes('Indicador sintético exclusivo de teste') && pages.project.includes('Meta'),'Meta sintética não foi distinguida/renderizada no projeto');
   for (const route of [routes.project, routes.secondProject, routes.partnership, routes.secondPartnership, routes.alternative, routes.pdf]) {
     assert.ok(pages.document.includes(`href="${route}"`), 'Relação/alternativa da ficha ausente');
   }
@@ -244,7 +257,7 @@ try {
   const routeCount = await assertRoutes(dist);
   const serving = await startStaticServer(dist);
   server = serving.server;
-  browser = await chromium.launch({ channel: 'chrome', headless: true });
+  browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL ?? 'chrome', headless: true });
   const context = await browser.newContext({ locale: 'pt-BR' });
   const page = await context.newPage();
   const response = await page.goto(`${serving.baseURL}${routes.partnership}`, { waitUntil: 'networkidle' });
@@ -252,6 +265,15 @@ try {
   const text = await page.locator('main').innerText();
   assert.match(text, /R\$\s*100,00/u);
   assert.match(text, /R\$\s*50,00/u);
+  const accessibility=[];
+  for (const route of [routes.partnership,routes.document]) {
+    await page.setViewportSize({width:375,height:812});
+    await page.goto(`${serving.baseURL}${route}`);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true,'Overflow em ficha sintética mobile');
+    const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+    assert.deepEqual(audit.violations,[],'Violação automática de acessibilidade na ficha sintética');
+    accessibility.push({route,passedRules:audit.passes.length});
+  }
   await page.goto(`${serving.baseURL}${routes.news}`);
   await page.locator('.news-gallery img').scrollIntoViewIfNeeded();
   await page.waitForFunction(() => [...document.querySelectorAll('article img')].every(image => image.complete && image.naturalWidth > 0));
@@ -259,6 +281,13 @@ try {
   const imageResponse=await context.request.get(`${serving.baseURL}/imagens/noticias/fixture-capa.webp`);
   assert.equal(imageResponse.status(),200);
   assert.equal(imageResponse.headers()['content-type'],'image/webp');
+  const rssResponse=await context.request.get(`${serving.baseURL}/rss.xml`);
+  assert.equal(rssResponse.status(),200);
+  const rssText=await rssResponse.text();
+  assert.ok(rssText.includes('/noticias/noticia-sintetica/') && rssText.includes('Sun, 02 Aug 2026 12:00:00 GMT'));
+  assert.ok(!rssText.includes('arte-afeto-e-transformacao'),'RSS não pode conter notícia pendente');
+  const partnerResponse=await context.request.get(`${serving.baseURL}/parceiros/`);
+  assert.ok((await partnerResponse.text()).includes('Parceiro sintético exclusivo de teste'));
   for (const path of ['/revisao/arquivos/documentos/dre-2025.pdf','/imagens/noticias/wp-5380.webp','/documentos/dre-2025/']) {
     assert.equal((await context.request.get(`${serving.baseURL}${path}`)).status(),404,'Mídia ou ficha pendente no build');
   }
@@ -276,7 +305,7 @@ try {
   assert.ok(searchResults.find(entry => entry.term === 'parceriasintetica')?.paths.includes(routes.partnership), 'Busca não encontrou a parceria sintética');
   console.log(JSON.stringify({
     ok: true, syntheticOnly: true, publishedProjects: 2, publishedPartnerships: 2,
-    reviewedDocumentFixtures: 1, htmlAlternativeFixtures: 1, publishedNewsFixture:1, staticImageFixtures:4, checkedHtmlRoutes: routeCount,
+    reviewedDocumentFixtures: 1, htmlAlternativeFixtures: 1, publishedNewsFixture:1, staticImageFixtures:4, checkedHtmlRoutes: routeCount, accessibility,
     globalAmountFixture: 100, releasedAmountFixture: 50,
     searchAssertions: searchResults.map(entry => ({ term: entry.term, results: entry.paths.length })),
   }));

@@ -16,11 +16,18 @@ relatedPartnerships: []
 keywords: []
 referenceYear: 2025
 sourceFile: "src/assets/documentos/ata-de-apreciacao-de-contas-2025.pdf"
-sourceSha256: "179a06a9196f9d653b59034f55e2899674e0fa7baea8cafd9fdb8065bfb260d2"
-sourceBytes: 406055
+sourceSha256: "45d4d3e9efe014603b59e4afbc921c2f00deed0745bce514f33a11dcd04bcfcd"
+sourceBytes: 2291172
+sourceVariant: "consulta-saneada"
+sourceOriginalSha256: "179a06a9196f9d653b59034f55e2899674e0fa7baea8cafd9fdb8065bfb260d2"
 ---
 
-Arquivo original recuperado do catálogo de downloads do Instituto Fluir e
+Esta é uma cópia para consulta com dados pessoais removidos. A assinatura
+digital e a estrutura de acessibilidade do original não são preservadas nesta
+versão. O conteúdo permanece sujeito à revisão institucional.
+
+
+Arquivo recuperado do catálogo de downloads do Instituto Fluir e
 copiado para o acervo versionado deste projeto. O botão abaixo abre o PDF
 para conferência local.
 

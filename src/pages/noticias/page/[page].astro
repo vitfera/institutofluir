@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import NewsListing from '../../../components/NewsListing.astro';
+import { getNewsForView, getPublicPage } from '../../../lib/content';
+import { newsPageCount } from '../../../lib/news';
+export async function getStaticPaths() {
+  const news=await getNewsForView();
+  return Array.from({length:newsPageCount(news.length)-1},(_,index) => ({params:{page:String(index+2)},props:{news,pageNumber:index+2}}));
+}
+const {news,pageNumber}=Astro.props;
+const page=await getPublicPage('noticias');
+---
+<BaseLayout title={`${page.data.title} · ${pageNumber}`} description={page.data.description}>
+  <PageIntro title={page.data.title} description={page.data.description} />
+  <section class="container content-section"><NewsListing news={news} pageNumber={pageNumber} /></section>
+</BaseLayout>

@@ -1,0 +1,8 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getInstitute } from '../lib/content';
+interface Props { indicators: CollectionEntry<'indicadores'>[] }
+const {indicators}=Astro.props;
+const {ui}=await getInstitute();
+---
+{indicators.length>0 && <section class="indicator-section"><h2>{ui.indicators}</h2><div class="indicator-grid">{indicators.map(indicator => <article class="indicator-card"><p class="eyebrow">{indicator.data.measure === 'meta' ? ui.indicatorTarget : ui.indicatorResult}</p><h3>{indicator.data.title}</h3><p class="indicator-value">{indicator.data.value == null ? ui.notRecorded : new Intl.NumberFormat('pt-BR').format(indicator.data.value)} <span>{indicator.data.unit}</span></p><p>{ui.indicatorPeriod}: {indicator.data.periodStart} – {indicator.data.periodEnd}</p><p>{ui.source}: {indicator.data.verificationSource}</p></article>)}</div></section>}

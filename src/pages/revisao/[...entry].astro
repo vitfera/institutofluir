@@ -5,11 +5,11 @@ import PageIntro from '../../components/PageIntro.astro';
 import NewsMedia from '../../components/NewsMedia.astro';
 import { documentFileUrl } from '../../lib/migrated-assets';
 import { getInstitute } from '../../lib/content';
-type ReviewCollection = 'paginas' | 'noticias' | 'faq' | 'documentos' | 'parcerias';
+type ReviewCollection = 'paginas' | 'noticias' | 'faq' | 'documentos' | 'parcerias' | 'parceiros' | 'indicadores';
 type ReviewEntry = CollectionEntry<ReviewCollection>;
 export async function getStaticPaths() {
   if (!import.meta.env.DEV) return [];
-  const names: ReviewCollection[] = ['paginas', 'noticias', 'faq', 'documentos', 'parcerias'];
+  const names: ReviewCollection[] = ['paginas', 'noticias', 'faq', 'documentos', 'parcerias', 'parceiros', 'indicadores'];
   const entries = (await Promise.all(names.map(async collection => (await getCollection(collection, ({data}) => data.draft)).map(entry => ({collection, entry}))))).flat();
   return [{params:{entry:undefined},props:{selected:null,entries}}, ...entries.map(selected => ({params:{entry:`${selected.collection}/${selected.entry.id}`},props:{selected,entries}}))];
 }

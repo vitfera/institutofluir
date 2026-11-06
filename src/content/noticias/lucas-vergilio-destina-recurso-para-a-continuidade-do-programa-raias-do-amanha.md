@@ -6,13 +6,14 @@ sourceUrl: "https://institutofluir.org.br/esporte/lucas-vergilio-destina-recurso
 wordpressId: "6522"
 date: "2026-04-08T11:26:45"
 categories: ["Esporte", "Social"]
-relatedProjects: []
+relatedProjects: ["raias-do-amanha"]
 relatedPartnerships: []
 gallery: []
 cover: "/imagens/noticias/wp-6523.webp"
 coverWidth: 1200
 coverHeight: 1600
 coverAlt: "Piscina com raias e participantes junto à borda, cercada por palmeiras."
+publishedAt: "2026-04-08T14:26:45Z"
 ---
 
 O vereador Lucas Vergílio apresentou emenda impositiva ao Projeto de Lei nº 614/2025 — a Lei Orçamentária Anual (LOA) de 2026 — destinando R$ 100 mil para garantir a continuidade das ações esportivas e socioeducativas desenvolvidas pelo **Instituto Fluir** no município de Goiânia.

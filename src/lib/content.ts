@@ -13,13 +13,19 @@ export async function getDocumentsForView() {
     .sort((a, b) => (b.data.referenceYear ?? 0) - (a.data.referenceYear ?? 0) || a.data.title.localeCompare(b.data.title, 'pt-BR'));
 }
 
+export async function getPartnershipsForView() {
+  return selectEditorial(await getCollection('parcerias'), import.meta.env.DEV)
+    .sort((a,b) => (b.data.signedAt ?? '').localeCompare(a.data.signedAt ?? ''));
+}
+
 let validation: Promise<void> | undefined;
 export async function validateSiteContent() {
   async function run() {
-    const [projetos, parcerias, noticias, documentos, paginas] = await Promise.all([
+    const [projetos, parcerias, noticias, documentos, paginas, parceiros, indicadores] = await Promise.all([
       getCollection('projetos'), getCollection('parcerias'), getCollection('noticias'), getCollection('documentos'), getCollection('paginas'),
+      getCollection('parceiros'), getCollection('indicadores'),
     ]);
-    validateRelations({ projetos, parcerias, noticias, documentos });
+    validateRelations({ projetos, parcerias, noticias, documentos, parceiros, indicadores });
     const approvedDocuments = documentos.filter(entry => !entry.data.draft);
     validatePublicFiles('./public', approvedDocuments.map(entry => entry.data.file!));
     const institute = await getInstitute();

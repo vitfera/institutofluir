@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
-import NewsCard from '../../components/NewsCard.astro';
+import NewsListing from '../../components/NewsListing.astro';
 import { getInstitute, getPublicPage, getNewsForView } from '../../lib/content';
 const page = await getPublicPage('noticias');
 const news = await getNewsForView();
@@ -9,5 +9,5 @@ const { ui } = await getInstitute();
 ---
 <BaseLayout title={page.data.title} description={page.data.description} type={ui.news}>
   <PageIntro title={page.data.title} description={page.data.description} />
-  <section class="container content-section">{news.length ? <div class="news-grid">{news.map(entry => <NewsCard entry={entry} />)}</div> : <p class="empty-state">{ui.emptyNews}</p>}</section>
+  <section class="container content-section"><NewsListing news={news} /></section>
 </BaseLayout>

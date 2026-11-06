@@ -1,0 +1,9 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getInstitute } from '../lib/content';
+interface Props { partners: CollectionEntry<'parceiros'>[] }
+const {partners}=Astro.props;
+const {ui}=await getInstitute();
+const labels={cooperacao:ui.partnerCooperation,apoio:ui.partnerSupport,patrocinio:ui.partnerSponsorship,realizacao:ui.partnerExecution,'orgao-publico':ui.partnerPublicBody};
+---
+{partners.length ? <div class="partner-grid">{partners.map(partner => <article class="partner-card"><p class="eyebrow">{labels[partner.data.category]}</p><h2>{partner.data.title}</h2><p>{partner.data.description}</p>{partner.data.draft && <span class="review-badge">{ui.reviewBadge}</span>}{partner.data.website && <a class="text-link" href={partner.data.website} target="_blank" rel="noopener noreferrer">{ui.partnerWebsite}</a>}</article>)}</div> : <p class="empty-state">{ui.emptyPartners}</p>}

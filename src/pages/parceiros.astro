@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import PartnerList from '../components/PartnerList.astro';
+import { getInstitute } from '../lib/content';
+import { selectEditorial } from '../lib/migrated-assets';
+const {ui}=await getInstitute();
+const partners=selectEditorial(await getCollection('parceiros'),import.meta.env.DEV).sort((a,b) => a.data.title.localeCompare(b.data.title,'pt-BR'));
+---
+<BaseLayout title={ui.partners} description={ui.partnersDescription}>
+  <PageIntro title={ui.partners} description={ui.partnersDescription} />
+  <section class="container content-section"><PartnerList partners={partners} /></section>
+</BaseLayout>

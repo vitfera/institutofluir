@@ -50,4 +50,11 @@ for (const file of htmlFiles) {
 const sitemap = await readFile(join(root,'sitemap-0.xml'),'utf8');
 assert(!/\/revisao\/|\/busca\/|\/404\//.test(sitemap), 'Rota excluída no sitemap');
 assert(await exists(join(root,'pagefind/pagefind.js')), 'Índice Pagefind ausente');
+const rss=await readFile(join(root,'rss.xml'),'utf8');
+assert(rss.includes('<rss version="2.0"') && rss.includes('<language>pt-BR</language>'),'RSS inválido');
+for (const name of await readdir('src/content/noticias')) {
+  if (!name.endsWith('.md')) continue;
+  const source=await readFile(`src/content/noticias/${name}`,'utf8');
+  if (/^draft:\s*true\s*$/m.test(source)) assert(!rss.includes(`/noticias/${name.slice(0,-3)}/`),'Notícia pendente no RSS');
+}
 console.log(`Artefato verificado: ${htmlFiles.length} HTMLs, links locais, contato único, sitemap, Pagefind e exclusão de rascunhos.`);

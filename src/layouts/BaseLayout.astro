@@ -5,32 +5,41 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchResults from '../components/SearchResults.astro';
 import { getInstitute, validateSiteContent } from '../lib/content';
-interface Props { title: string; description: string; type?: string; noindex?: boolean }
-const { title, description, type = 'Institucional', noindex = false } = Astro.props;
+interface Props { title: string; description: string; type?: string; noindex?: boolean; image?: string | null; imageAlt?: string; article?: {publishedAt?:string} }
+const { title, description, type = 'Institucional', noindex = false, image, imageAlt, article } = Astro.props;
 const institute = await getInstitute();
 await validateSiteContent();
 const fullTitle = title === institute.title ? title : `${title} · ${institute.title}`;
 const canonical = new URL(Astro.url.pathname, institute.siteUrl).href;
-const robots = noindex || import.meta.env.PUBLIC_SITE_ENV !== 'production' ? 'noindex, nofollow' : 'index, follow';
+const robots = import.meta.env.DEV || noindex || import.meta.env.PUBLIC_SITE_ENV !== 'production' ? 'noindex, nofollow' : 'index, follow';
 const structuredData = {
   '@context': 'https://schema.org', '@type': 'Organization', name: institute.title,
   url: institute.siteUrl, telephone: institute.telefoneE164,
   logo: new URL('/imagens/instituto-fluir.png', institute.siteUrl).href,
   ...(institute.cnpj ? { taxID: institute.cnpj } : {}),
 };
+const socialImage=image ? new URL(image,institute.siteUrl).href : structuredData.logo;
+const jsonLd=article ? [structuredData,{
+  '@context':'https://schema.org','@type':'NewsArticle',headline:title,description,
+  url:canonical,image:socialImage,mainEntityOfPage:canonical,
+  ...(article.publishedAt ? {datePublished:article.publishedAt} : {}),
+  publisher:{'@type':'Organization',name:institute.title,url:institute.siteUrl},
+}] : structuredData;
 ---
 <!doctype html><html lang="pt-BR"><head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" href="/imagens/instituto-fluir.png" />
+  <link rel="alternate" type="application/rss+xml" title={institute.ui.rssTitle} href="/rss.xml" />
   <title>{fullTitle}</title><link rel="canonical" href={canonical} />
   <meta name="description" content={description} /><meta name="theme-color" content="#284460" />
   <meta name="robots" content={robots} />
-  <meta property="og:locale" content="pt_BR" /><meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" /><meta property="og:type" content={article ? 'article' : 'website'} />
   <meta property="og:site_name" content={institute.title} /><meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
-  <meta property="og:image" content={structuredData.logo} /><meta property="og:image:alt" content={institute.title} />
-  <meta name="twitter:card" content="summary" /><meta name="twitter:title" content={fullTitle} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={structuredData.logo} />
+  <meta property="og:image" content={socialImage} /><meta property="og:image:alt" content={imageAlt ?? institute.title} />
+  <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} /><meta name="twitter:title" content={fullTitle} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={socialImage} />
   <link rel="sitemap" href="/sitemap-index.xml" /><link rel="stylesheet" href="/pagefind/pagefind-component-ui.css" />
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
   <script is:inline type="module" src="/pagefind/pagefind-component-ui.js"></script>
 </head><body>
   <a class="skip-link" href="#conteudo">{institute.ui.skip}</a><Header />

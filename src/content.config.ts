@@ -1,6 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { pageSchema, instituteSchema, projectSchema, newsSchema, faqSchema, documentSchema, partnershipSchema } from './lib/schemas';
+import { pageSchema, instituteSchema, projectSchema, newsSchema, faqSchema, documentSchema, partnershipSchema, partnerSchema, indicatorSchema } from './lib/schemas';
 
 const loader = (directory: string) => glob({ pattern: '**/*.md', base: `./src/content/${directory}` });
 export const collections = {
@@ -11,4 +11,6 @@ export const collections = {
   faq: defineCollection({ loader: loader('faq'), schema: faqSchema }),
   documentos: defineCollection({ loader: loader('documentos'), schema: documentSchema }),
   parcerias: defineCollection({ loader: loader('parcerias'), schema: partnershipSchema }),
+  parceiros: defineCollection({ loader: loader('parceiros'), schema: partnerSchema }),
+  indicadores: defineCollection({ loader: loader('indicadores'), schema: indicatorSchema }),
 };

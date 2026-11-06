@@ -2,13 +2,18 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import { getInstitute, getPublicPage } from '../lib/content';
+import { getInstitute, getPublicPage, getNewsForView } from '../lib/content';
 import ProjectCard from '../components/ProjectCard.astro';
+import NewsCard from '../components/NewsCard.astro';
+import PartnerList from '../components/PartnerList.astro';
+import { selectEditorial } from '../lib/migrated-assets';
 import '../styles/projects.css';
 const institute = await getInstitute();
 const { ui, areas } = institute;
 const page = await getPublicPage('inicio');
 const projects = await getCollection('projetos', ({data}) => !data.draft && data.featured);
+const news=(await getNewsForView()).slice(0,3);
+const partners=selectEditorial(await getCollection('parceiros'),import.meta.env.DEV);
 ---
 <BaseLayout title={page.data.title} description={page.data.description}>
   <section class="hero"><div class="container hero-grid">
@@ -18,5 +23,7 @@ const projects = await getCollection('projetos', ({data}) => !data.draft && data
   <section class="section container"><div class="section-heading"><div><p class="eyebrow">{ui.institutional}</p><h2>{ui.purposeTitle}</h2></div><p>{ui.purposeDescription}</p></div><div class="area-grid">{areas.map((area, index) => <article class="area"><span class="area-number" aria-hidden="true">0{index + 1}</span><h3>{area.title}</h3><p>{area.description}</p></article>)}</div><a class="text-link" href="/institucional/">{ui.instituteCta}<Icon name="arrow" /></a></section>
   <section class="project-callout"><div class="container callout-grid"><div><p class="eyebrow">{ui.projectsEyebrow}</p><h2>{ui.projectsTitle}</h2></div><div><p class="lede">{ui.projectsDescription}</p><a class="button button-outline" href="/projetos/">{ui.allProjects}<Icon name="arrow" /></a></div></div><div class="container project-grid home-projects-grid">{projects.map(project => <ProjectCard project={project} />)}</div></section>
   <section class="section container transparency-home"><p class="eyebrow">{ui.transparencyEyebrow}</p><h2>{ui.transparencyTitle}</h2><p class="lede">{ui.transparencyDescription}</p><a class="text-link" href="/transparencia/">{ui.transparencyCta}<Icon name="arrow" /></a></section>
+  {news.length>0 && <section class="section container"><div class="section-heading"><h2>{ui.latestNews}</h2><a class="text-link" href="/noticias/">{ui.allNews}<Icon name="arrow" /></a></div><div class="news-grid">{news.map(entry => <NewsCard entry={entry} />)}</div></section>}
+  {partners.length>0 && <section class="section container"><div class="section-heading"><h2>{ui.partners}</h2><a class="text-link" href="/parceiros/">{ui.allPartners}<Icon name="arrow" /></a></div><PartnerList partners={partners} /></section>}
 </BaseLayout>
 <style>.home-projects-grid { margin-top: 3rem; color: var(--ink); }</style>

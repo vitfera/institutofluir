@@ -34,6 +34,7 @@ export const projectSchema = base.extend({
   gallery: z.array(z.object({ src: text, alt: text })).default([]),
 });
 export const newsSchema = base.extend({
+  publishedAt: z.iso.datetime().optional(),
   categories: ids, category: z.string().optional(), summary: z.string().optional(),
   relatedProjects: ids, relatedPartnerships: ids, publicDocumentIds: ids,
   cover: z.string().regex(/^\/imagens\/noticias\/[a-z0-9-]+\.webp$/).nullable().optional(),
@@ -45,11 +46,34 @@ export const newsSchema = base.extend({
 });
 export const faqSchema = base;
 
+export const partnerSchema = base.extend({
+  category: z.enum(['cooperacao','apoio','patrocinio','realizacao','orgao-publico']).default('cooperacao'),
+  website: z.url().refine(value => /^https?:\/\//.test(value),'Use site HTTP/HTTPS').optional(),
+  relatedProjects: ids, verifiedAt: maybeDate, verificationSource: text.nullish(),
+}).superRefine((data,ctx) => {
+  if (!data.draft && (!data.verifiedAt || !data.verificationSource))
+    ctx.addIssue({code:'custom',message:'Parceiro publicado exige fonte e conferência do vínculo'});
+});
+
+export const indicatorSchema = base.extend({
+  measure: z.enum(['meta','realizado']), value: z.number().nonnegative().nullish(),
+  unit: text.nullish(), periodStart: maybeDate, periodEnd: maybeDate,
+  relatedProjects: ids, verifiedAt: maybeDate, verificationSource: text.nullish(),
+}).superRefine((data,ctx) => {
+  if (data.draft) return;
+  if (data.value == null || !data.unit || !data.periodStart || !data.periodEnd || !data.relatedProjects.length || !data.verifiedAt || !data.verificationSource)
+    ctx.addIssue({code:'custom',message:'Indicador publicado exige valor, unidade, período, projeto e fonte verificada'});
+  if (data.periodStart && data.periodEnd && data.periodEnd < data.periodStart)
+    ctx.addIssue({code:'custom',message:'Período do indicador termina antes de começar'});
+});
+
 export const documentSchema = base.extend({
   kind: z.string().default('institucional'), referenceYear: z.number().int().nullish(),
   file: z.string().nullable().optional(), publicationDate: maybeDate,
   sourceFile: z.string().regex(/^src\/assets\/documentos\/[a-z0-9-]+\.pdf$/).optional(),
   sourceSha256: z.string().regex(/^[a-f0-9]{64}$/).optional(), sourceBytes: z.number().int().positive().optional(),
+  sourceVariant: z.enum(['original','consulta-saneada']).default('original'),
+  sourceOriginalSha256: z.string().regex(/^[a-f0-9]{64}$/).optional(),
   relatedProjects: ids, relatedPartnerships: ids, keywords: ids,
   approved: z.boolean().default(false), privacyReviewedAt: maybeDate,
   accessibilityReviewedAt: maybeDate, accessiblePdf: z.boolean().default(false),
@@ -114,15 +138,15 @@ export const partnershipSchema = base.extend({
   if (d.dateStart && d.dateEnd && d.dateEnd < d.dateStart) issue('Vigência final anterior à inicial');
 });
 
-type RelationEntry = { id: string; data: { draft: boolean; partnerships?: string[]; relatedProjects?: string[]; relatedPartnerships?: string[]; publicDocumentIds?: string[] } };
-type Relations = { projetos: RelationEntry[]; parcerias: RelationEntry[]; noticias: RelationEntry[]; documentos: RelationEntry[] };
+type RelationEntry = { id: string; data: { draft: boolean; partnerships?: string[]; indicators?: string[]; relatedProjects?: string[]; relatedPartnerships?: string[]; publicDocumentIds?: string[] } };
+type Relations = { projetos: RelationEntry[]; parcerias: RelationEntry[]; noticias: RelationEntry[]; documentos: RelationEntry[]; parceiros?: RelationEntry[]; indicadores?: RelationEntry[] };
 export function validateRelations(collections: Relations): void {
   const maps = Object.fromEntries(Object.entries(collections).map(([key, entries]) => [key, new Map(entries.map((e) => [e.id, e]))]));
-  const fields = { partnerships: 'parcerias', relatedPartnerships: 'parcerias', relatedProjects: 'projetos', publicDocumentIds: 'documentos' } as const;
+  const fields = { partnerships: 'parcerias', relatedPartnerships: 'parcerias', relatedProjects: 'projetos', publicDocumentIds: 'documentos', indicators:'indicadores' } as const;
   for (const entries of Object.values(collections)) for (const entry of entries)
     for (const [field, collection] of Object.entries(fields))
       for (const id of entry.data[field as keyof typeof fields] ?? []) {
-        const target = maps[collection].get(id);
+        const target = maps[collection]?.get(id);
         if (!target) throw new Error(`${entry.id}: relação ausente ${collection}/${id}`);
         if (!entry.data.draft && target.data.draft) throw new Error(`${entry.id}: referência pública a rascunho ${collection}/${id}`);
       }

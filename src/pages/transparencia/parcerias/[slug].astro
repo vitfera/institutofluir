@@ -3,10 +3,10 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageIntro from '../../../components/PageIntro.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
-import { getInstitute } from '../../../lib/content';
+import { getInstitute, getPartnershipsForView, getDocumentsForView } from '../../../lib/content';
 import '../../../styles/projects.css';
 export async function getStaticPaths() {
-  return (await getCollection('parcerias', ({data}) => !data.draft)).map(partnership => ({params: {slug: partnership.id}, props: {partnership}}));
+  return (await getPartnershipsForView()).map(partnership => ({params: {slug: partnership.id}, props: {partnership}}));
 }
 interface Props { partnership: CollectionEntry<'parcerias'> }
 const { partnership } = Astro.props;
@@ -14,10 +14,10 @@ const d = partnership.data;
 const institute = await getInstitute(); const { ui } = institute;
 const { Content } = await render(partnership);
 const projects = await getCollection('projetos', ({id,data}) => !data.draft && (d.relatedProjects.includes(id) || data.partnerships.includes(partnership.id)));
-const documents = await getCollection('documentos', ({id,data}) => !data.draft && (d.publicDocumentIds.includes(id) || data.relatedPartnerships.includes(partnership.id)));
+const documents = (await getDocumentsForView()).filter(({id,data}) => d.publicDocumentIds.includes(id) || data.relatedPartnerships.includes(partnership.id));
 const money = (amount: number | null | undefined) => amount == null ? ui.notRecorded : new Intl.NumberFormat('pt-BR', {style: 'currency', currency: 'BRL'}).format(amount);
 const date = (value: string | null | undefined) => value == null ? ui.notRecorded : new Intl.DateTimeFormat('pt-BR', {timeZone: 'UTC'}).format(new Date(`${value}T00:00:00Z`));
-const applied = (value: string) => value === 'aplicavel' ? ui.applicable : ui.notApplicable;
+const applied = (value: string) => value === 'aplicavel' ? ui.applicable : value === 'nao-aplicavel' ? ui.notApplicable : ui.pendingVerification;
 const accountStatuses: Record<string,string> = {
   'nao-iniciada': ui.accountabilityNotStarted, 'em-elaboracao': ui.accountabilityInPreparation,
   apresentada: ui.accountabilitySubmitted, 'em-analise': ui.accountabilityInAnalysis,
@@ -26,18 +26,18 @@ const accountStatuses: Record<string,string> = {
 };
 const sourceIsWeb = d.sourceUrl?.startsWith('https://') || d.sourceUrl?.startsWith('http://');
 ---
-<BaseLayout title={d.title} description={d.description} type={ui.partnerships}>
+<BaseLayout title={d.title} description={d.description} type={ui.partnerships} noindex={d.draft}>
   <PageIntro title={d.title} description={d.description} eyebrow={ui.partnerships} />
   <div class="container content-section"><div class="partnership-data">
-    <div class="prose"><Content /></div>
+    {d.draft && <p class="document-review">{ui.reviewNotice}</p>}<div class="prose"><Content /></div>
     <section><h2>{ui.instrument}</h2><dl>
-      <dt>{ui.instrument}</dt><dd>{d.instrumentType} · {d.instrumentNumber}</dd>
-      <dt>{ui.governmentBody}</dt><dd>{d.governmentBody}</dd>
+      <dt>{ui.instrument}</dt><dd>{d.instrumentType ?? ui.notRecorded} · {d.instrumentNumber ?? ui.notRecorded}</dd>
+      <dt>{ui.governmentBody}</dt><dd>{d.governmentBody ?? ui.notRecorded}</dd>
       <dt>{ui.signedAt}</dt><dd><time datetime={d.signedAt ?? undefined}>{date(d.signedAt)}</time></dd>
       <dt>{ui.organization}</dt><dd>{institute.title}</dd>
       <dt>{ui.cnpj}</dt><dd>{institute.cnpj ?? ui.notRecorded}</dd>
       {(d.dateStart || d.dateEnd) && <><dt>{ui.startDate}</dt><dd>{date(d.dateStart)}</dd><dt>{ui.endDate}</dt><dd>{date(d.dateEnd)}</dd></>}
-      <dt>{ui.officialObject}</dt><dd>{d.officialObject}</dd>
+      <dt>{ui.officialObject}</dt><dd>{d.officialObject ?? ui.notRecorded}</dd>
     </dl></section>
     <section><h2>{ui.totalAmount}</h2><p class="lede">{money(d.financial.totalAmount)}</p><h3>{ui.releases}</h3><p>{d.financial.notes}</p>
       {d.financial.releases.length > 0 && <ul class="release-list">{d.financial.releases.map(release => <li><dl><dt>{ui.releaseDate}</dt><dd><time datetime={release.date}>{date(release.date)}</time></dd><dt>{ui.amount}</dt><dd>{money(release.amount)}</dd><dt>{ui.source}</dt><dd>{release.source}</dd></dl></li>)}</ul>}

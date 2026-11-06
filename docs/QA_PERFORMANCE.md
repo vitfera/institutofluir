@@ -6,24 +6,24 @@ navegador. Não são Lighthouse, CrUX ou Core Web Vitals de usuários reais.
 
 ## Rodada final
 
-Fonte: `.cache/qa/2026-11-06/2026-11-06T06-45-15-783Z/audit.json`.
+Fonte: `.cache/qa/2026-11-06/2026-11-06T08-00-16-396Z/audit.json`.
 Build de 23 HTMLs, 21 rotas do sitemap, nenhuma requisição externa e nenhuma
 requisição de fonte externa.
 
 | Primeira carga da home | Valor observado |
 | --- | --- |
-| DOMContentLoaded | 87,3 ms |
-| Load | 90,8 ms |
+| DOMContentLoaded | 84,6 ms |
+| Load | 87,8 ms |
 | LCP local observado | 100 ms |
 | CLS observado | 0 |
-| HTML transferido | 4.738 bytes |
+| HTML transferido | 4.859 bytes |
 | Recursos transferidos | 59.896 bytes |
-| Total transferido | 64.634 bytes |
-| HTML decodificado | 16.724 bytes |
+| Total transferido | 64.755 bytes |
+| HTML decodificado | 17.306 bytes |
 | Recursos decodificados | 256.423 bytes |
 
 O ícone agora usa o PNG do Instituto e não gera o 404 observado inicialmente.
-Na rodada final, o maior Load das páginas medidas foi 90,8 ms, o maior LCP
+Na rodada final, o maior Load das páginas medidas foi 87,8 ms, o maior LCP
 observado foi 100 ms e o maior CLS foi zero. A mesma ressalva de localhost e
 cache abaixo se aplica; a diferença entre rodadas não prova ganho de
 performance em produção.

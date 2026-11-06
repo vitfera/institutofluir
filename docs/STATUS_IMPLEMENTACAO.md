@@ -18,6 +18,8 @@ parceiros e indicadores. Nenhum backend de produção foi introduzido.
 - FAQ com seis respostas e fontes de história/cultura/equipe disponíveis em dev.
 - Organograma transcrito para HTML na revisão de governança.
 - Dois projetos institucionais; notícias e documentos relacionados por slug.
+  Capas/galerias próprias, localidade, datas e situação têm campos tipados;
+  a revisão local também mostra capas das notícias relacionadas.
 - Indicadores tipados distinguem meta e realizado e exigem fonte/período.
   Nenhum indicador real foi inventado para preencher a interface.
 - Parceiros recuperados como rascunhos; publicação exige fonte/conferência.
@@ -64,11 +66,15 @@ remota não encontrou branches. Não houve push, staging, deploy, DNS ou altera�
 do WordPress. Os commits seguem etapas locais.
 
 O exame encontrou originais com identificadores no commit local de recuperação.
-Quinze cópias de consulta e um guard de pre-push foram preparados. O saneamento
-do histórico principal será aplicado somente após backup bundle privado e
-verificado fora do htdocs,
-comparação de árvore/metadados e conferência da cópia separada. A conclusão da
-operação será registrada neste status e em VALIDACAO_LOCAL_FINAL.md.
+Treze blobs originais foram substituídos no histórico da main por cópias de
+consulta. O backup bundle completo foi verificado e preservado em diretório
+privado na Biblioteca local, fora do htdocs. A preparação e a troca local
+preservaram a árvore final, os 11 commits existentes, mensagens, autores e
+datas. O guard não encontrou os originais restritos no histórico preparado
+nem na main aplicada.
+O hook de pre-push está ativo e o CI verifica o histórico completo.
+Originais permanecem no backup privado e em objetos/referências locais antigos;
+não houve exclusão física nem push. Ver [registro](GIT_SANEAMENTO.md).
 
 GitHub Actions e scripts SSH/rsync estão preparados e testados offline. Deploy
 fica desabilitado por padrão; staging depende da infraestrutura posterior à

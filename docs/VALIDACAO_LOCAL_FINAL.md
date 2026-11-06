@@ -70,11 +70,13 @@ exatos para revisão: [REVISAO_EDITORIAL.md](REVISAO_EDITORIAL.md),
 
 Os originais de 13 PDFs chegaram ao commit local de recuperação antes do exame
 de conteúdo. O repositório remoto foi consultado sem branches antes do saneamento.
-O histórico principal será preparado em uma cópia separada, substituindo somente
-os blobs exatos identificados no catálogo restrito; a árvore final, mensagens,
-autores e datas dos commits precisam permanecer iguais. Backup bundle privado
-e verificado será preservado num diretório privado fora do htdocs e do Git,
-na Biblioteca local do usuário, antes da troca local.
+O histórico principal foi preparado em uma cópia separada e aplicado somente
+à main local: foram substituídos os 13 blobs exatos identificados no catálogo
+restrito. A árvore final, mensagens, autores e datas dos 11 commits existentes
+permaneceram iguais. Antes da troca, um backup bundle completo e verificado foi
+preservado num diretório privado fora do htdocs e do Git, na Biblioteca local
+do usuário. O guard passou na cópia preparada e na main aplicada.
+Ver [GIT_SANEAMENTO.md](GIT_SANEAMENTO.md).
 
 O hook .githooks/pre-push impede reintrodução dos originais auditados, inclusive
 renomeados ou presentes só em commits antigos. Ele não é detector geral de dados
@@ -87,7 +89,7 @@ npm run check:git-privacy
 
 scripts/prepare-clean-history.py somente prepara outra base Git e compara a
 árvore/metadados; não modifica o repositório de origem. A aplicação local e a
-verificação final são registradas em STATUS_IMPLEMENTACAO.md. Nunca enviar
+verificação final são registradas em GIT_SANEAMENTO.md. Nunca enviar
 backups, bundle privado ou o WordPress ao GitHub.
 
 ## Operações posteriores à validação local

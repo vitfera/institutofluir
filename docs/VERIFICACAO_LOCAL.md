@@ -140,9 +140,12 @@ WCAG e os PDFs ainda não foram certificados como acessíveis.
   filtros globais, 12+12+3 notícias, URL/reload/Voltar, paginação sem JavaScript,
   FAQ, parceiros, organograma, 70 WebP e 29 PDFs com hashes conferidos.
 - Publicação sintética passou com indicadores, parceiro, RSS, notícia, duas
-  parcerias e ficha documental. Axe em mobile passou na parceria (26 regras)
+  parcerias, ficha documental e seis WebP estáticos, incluindo capa/galeria
+  exclusivas de projeto. Axe em mobile passou na parceria (26 regras)
   e na ficha documental (24 regras), sem alegação de conformidade integral.
-- QA completo: 131 verificações passaram; relatório em QA_ACESSIBILIDADE.md.
+- QA completo repetido após reiniciar o dev: 131 verificações passaram na rodada
+  2026-11-06T08-00-16-396Z. Mais seis combinações de projeto/largura passaram
+  com imagens, reflow e axe; relatório em QA_ACESSIBILIDADE.md.
 - 27 PDFs/111 páginas originais auditados, mais dois instrumentos/59 páginas.
   Quinze derivados/98 páginas tiveram re-OCR sem falhas nem padrão CPF
   detectado e inspeção visual de amostra; revisão humana segue necessária.
@@ -152,3 +155,12 @@ WCAG e os PDFs ainda não foram certificados como acessíveis.
 Os resultados anteriores deste documento registram estados históricos.
 VALIDACAO_LOCAL_FINAL.md descreve o estado atual e as decisões institucionais
 que não podem ser substituídas por testes automatizados.
+
+## Histórico Git saneado — 06/11/2026
+
+A main local foi saneada com substituição dos 13 blobs originais restritos,
+backup bundle completo verificado fora do htdocs e preservação da árvore final
+e metadados dos 11 commits anteriores à documentação final.
+`npm run check:git-privacy` passou no histórico aplicado. O hook local está ativo
+e o CI verifica a ancestralidade completa. Não houve push, reset ou exclusão
+dos originais privados. Evidências em [GIT_SANEAMENTO.md](GIT_SANEAMENTO.md).

@@ -68,7 +68,7 @@ O saneamento usa PyMuPDF 1.26.5 no ambiente temporário /private/tmp/fluir-pdf-t
 
 ## Antes de qualquer GitHub/publicação
 
-O commit local c467b6d contém PDFs originais anteriores ao diagnóstico. Trocar os arquivos na ponta da branch não os remove desse histórico. O histórico atual não deve ser enviado antes de preparar sua versão saneada, com coordenação do responsável, sem apagar as evidências locais. Nenhuma reescrita de histórico ou push foi executada por esta auditoria.
+O commit local anterior c467b6d continha PDFs originais anteriores ao diagnóstico. Trocar os arquivos na ponta da branch não os remove desse histórico. Após esta auditoria, a main local foi saneada com substituição dos 13 blobs, backup privado verificado e preservação da árvore final/metadados. O commit de recuperação passou a 3d1b033. Não houve push nem exclusão dos originais privados. Ver [GIT_SANEAMENTO.md](../GIT_SANEAMENTO.md).
 
 Publicação exige revisão de privacidade, conteúdo e acessibilidade por documento. Contabilidade valida os demonstrativos e sua interpretação; direção valida atas, mandatos e versões públicas; comunicação/coordenação valida fotografias e dados de participantes. Documentos e parcerias continuam em rascunho até essas decisões.
 

@@ -6,30 +6,30 @@ configurados somente depois. Manter commits locais por etapa.
 
 ## Conteúdo e experiência
 
-- [ ] Conferir a especificação contra rotas, coleções e componentes reais.
-- [ ] Completar recursos ausentes: parceiros, notícias na home, RSS,
+- [x] Conferir a especificação contra rotas, coleções e componentes reais.
+- [x] Completar recursos ausentes: parceiros, notícias na home, RSS,
   paginação e relações editoriais confirmadas pelas fontes.
-- [ ] Conferir conteúdo importado, separar afirmações históricas de atuais e
+- [x] Conferir conteúdo importado, separar afirmações históricas de atuais e
   produzir revisão editorial por entrada, sem inventar aprovação institucional.
-- [ ] Inspecionar os 27 PDFs: páginas, texto pesquisável, estrutura, idioma e
+- [x] Inspecionar os 27 PDFs: páginas, texto pesquisável, estrutura, idioma e
   possíveis dados pessoais; registrar apenas o diagnóstico, sem dados sensíveis.
-- [ ] Consolidar URLs antigas, conflitos e destinos. Preparar verificador e
+- [x] Consolidar URLs antigas, conflitos e destinos. Preparar verificador e
   regras condicionadas à publicação equivalente; não ativar redirects de
   formulários ou de conteúdo pendente.
 
 ## Qualidade e operação
 
-- [ ] QA das jornadas, teclado, foco, redução de movimento, orientação,
-  320–1440 px, zoom/reflow, acessibilidade automática, erros e links.
-- [ ] Corrigir falhas encontradas e repetir as verificações afetadas.
-- [ ] Verificar performance, recursos externos e orçamento de assets.
-- [ ] Preparar GitHub Actions com instalação reproduzível, checks, testes,
+- [x] QA das jornadas, teclado, foco, redução de movimento, orientação,
+  320–1440 px, fonte ampliada/reflow, acessibilidade automática, erros e links.
+- [x] Corrigir falhas encontradas e repetir as verificações afetadas.
+- [x] Verificar performance, recursos externos e orçamento de assets.
+- [x] Preparar GitHub Actions com instalação reproduzível, checks, testes,
   build, Pagefind e artefato estático; deploy desabilitado por padrão.
-- [ ] Preparar deploy SSH/rsync com sentinela, validação de caminho/host,
+- [x] Preparar deploy SSH/rsync com sentinela, validação de caminho/host,
   proteção contra WordPress e sem exclusão remota; testar offline.
-- [ ] Documentar staging, proteção de acesso, corte, backup final e rollback
+- [x] Documentar staging, proteção de acesso, corte, backup final e rollback
   como operações posteriores à validação local.
-- [ ] Executar suíte final, atualizar relatório e manter o projeto local ativo.
+- [x] Executar suíte final, atualizar relatório e manter o projeto local ativo.
 
 ## Critérios de conclusão
 

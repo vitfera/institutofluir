@@ -6,10 +6,10 @@ de desenvolvimento. Nenhum staging, deploy ou formulário externo foi acionado.
 
 ## Resultado final
 
-Rodada `2026-11-06T06-45-15-783Z`: **131 verificações passaram, zero falhas**.
+Rodada `2026-11-06T08-00-16-396Z`: **131 verificações passaram, zero falhas**.
 Foram percorridas as 21 rotas do sitemap do build de 23 HTMLs, mais busca,
 página 404 e oito amostras de conteúdo local. Evidências e JSON estão em
-`.cache/qa/2026-11-06/2026-11-06T06-45-15-783Z/`.
+`.cache/qa/2026-11-06/2026-11-06T08-00-16-396Z/`.
 
 Os três achados iniciais foram corrigidos e reconferidos:
 
@@ -42,12 +42,24 @@ página atual da nova paginação, preservando a verificação dos 27 artigos.
 - Links de paginação continuam funcionando sem JavaScript.
 - Seis respostas de FAQ operadas com Enter/Space.
 - Catálogo de 29 fichas: todas responderam 200 no ambiente local. Os PDFs
-  disponíveis mantêm o fluxo de abertura; duas fichas novas foram avaliadas
-  antes da finalização de suas cópias saneadas, sem exigir botão indevido.
+  disponíveis mantêm o fluxo de abertura. A suíte de revisão também abriu os
+  29 PDFs e conferiu os hashes das versões atuais.
 - Axe e reflow em 375 px também foram executados na governança com organograma
   HTML, parceiros em revisão e detalhe real do Festival das Minas em rascunho.
 - Atraso de 800 ms no módulo de busca não bloqueou menu/fechamento. Falha
   simulada no JavaScript da busca preservou link alternativo e menu.
+
+## Conferência complementar dos projetos
+
+Após as últimas alterações, os detalhes Raias do Amanhã e Festival das Minas
+foram conferidos em 320, 375 e 1440 px: seis combinações passaram, sem overflow,
+com capas carregadas e descrições presentes. Axe passou em 27 regras nas duas
+larguras móveis e em 28 regras no desktop. JSON e capturas estão em
+`.cache/qa/2026-11-06/projetos-final/`.
+
+Na rodada `2026-11-06T07-58-31-944Z`, o contexto da análise de `/noticias/` foi
+interrompido por recarregamento do modo dev. Após reiniciar e aquecer o servidor,
+sem outro servidor de revisão simultâneo, a rodada completa acima passou.
 
 ## Rodada inicial
 

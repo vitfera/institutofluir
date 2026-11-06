@@ -15,7 +15,14 @@
     "verify:build": "node scripts/verify-build.mjs",
     "test:publication": "node tests/integration/publication.mjs",
     "test:review": "playwright test --config playwright.review.config.ts",
-    "migrate:assets": "python3 scripts/migrate_assets.py --help"
+    "migrate:assets": "python3 scripts/migrate_assets.py --help",
+    "test:deploy": "python3 -m unittest discover -s tests/deploy -v",
+    "qa:local": "node scripts/qa-local.mjs",
+    "migrate:urls": "python3 scripts/migration-urls.py inventory",
+    "check:urls": "python3 scripts/migration-urls.py check",
+    "test:urls": "python3 -m unittest discover -s tests/url-migration -v",
+    "test:git-privacy": "python3 -m unittest discover -s tests/git-privacy -v",
+    "check:git-privacy": "python3 scripts/check-git-privacy.py"
   },
   "dependencies": {
     "@astrojs/check": "0.9.12",

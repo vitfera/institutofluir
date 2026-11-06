@@ -1,86 +1,93 @@
 # Estado do projeto — Instituto Fluir
 
-Atualizado em 06/11/2026, após recuperação das mídias das notícias e transparência.
+Atualizado em 06/11/2026, na conclusão técnica e validação local.
+Staging e hospedagem ficam para depois da validação local, por decisão do responsável.
 
-## Implementado
+## Aplicativo e conteúdo
 
-- Astro 7.4.6 estático, Tailwind 4.3.4, TypeScript e Zod, com npm e lockfile.
-- Coleções tipadas: configuração, páginas, projetos, parcerias, notícias,
-  perguntas frequentes e documentos.
-- Identidade a partir do logo original, home editorial, navegação responsiva,
-  foco visível, submenu institucional, cabeçalho e rodapé.
-- Páginas institucionais neutras, contato, privacidade, acessibilidade, FAQ,
-  Notícias, Projetos, Transparência, busca e 404.
-- Duas apresentações públicas neutras: Raias do Amanhã e Festival das Minas,
-  sem resultados, valores ou cronogramas não aprovados.
-- Projetos e parcerias distintos, com relações N:N e barreiras de publicação.
-- Templates de parcerias MROSC e fichas HTML de documentos, com dados aplicáveis
-  validados antes da publicação.
-- Busca Pagefind Component UI no desktop/mobile, com índice após o build,
-  tipo de resultado, título e resumo.
-- Canonical, Open Graph, Twitter, JSON-LD, sitemap e robots. Indexação externa
-  bloqueada por padrão nesta versão local.
+Astro estático, Tailwind, TypeScript e Zod, com lockfile e Node 26.13.0.
+Coleções: configuração, páginas, projetos, notícias, FAQ, documentos, parcerias,
+parceiros e indicadores. Nenhum backend de produção foi introduzido.
 
-## Conteúdo e acervo
+- Home, navegação mobile/desktop, Projetos no primeiro nível e contato único.
+- Notícias: 27 registros, 24 capas, 11 imagens de galeria; paginação de 12,
+  filtros globais por categoria/ano, histórico de URL e navegação sem JavaScript.
+- Home com notícias recentes e parceiros visíveis conforme o ambiente.
+- RSS somente de notícias publicadas, timestamps GMT de origem, canonical,
+  Open Graph/NewsArticle, sitemap, robots e busca Pagefind na lupa.
+- FAQ com seis respostas e fontes de história/cultura/equipe disponíveis em dev.
+- Organograma transcrito para HTML na revisão de governança.
+- Dois projetos institucionais; notícias e documentos relacionados por slug.
+- Indicadores tipados distinguem meta e realizado e exigem fonte/período.
+  Nenhum indicador real foi inventado para preencher a interface.
+- Parceiros recuperados como rascunhos; publicação exige fonte/conferência.
 
-O XML contém 1.097 itens: 14 páginas e 27 posts publicados, seis FAQs, 27
-registros de downloads e 921 referências a anexos, além de rascunhos e plugins.
-Foram preparados 37 rascunhos editoriais: 27 posts, seis respostas e quatro
-páginas institucionais. Todos preservam origem e data histórica.
+Há 70 rascunhos, incluindo 29 fichas documentais e o cadastro de parceria real
+festival-das-minas-986985-2025. Termo e plano foram recuperados de links do post
+WordPress 6948. O global pactuado é R$ 200.000,00; repasses, contas e equipe
+continuam em conferência. Datas/locais divergem entre os documentos. Isso está
+expresso no cadastro local, sem converter pendência em zero ou não aplicável.
 
-Foram copiadas 35 imagens editoriais e suas 35 miniaturas para
-src/assets/noticias/, vinculadas às 27 notícias: 24 capas e 11 imagens de
-galeria. Os textos alternativos foram inspecionados visualmente.
-Os 27 PDFs de transparência estão em src/assets/documentos/, com hash e tamanho
-conferidos e vinculados às fichas Markdown. O acervo selecionado soma 97 arquivos
-e 43.670.281 bytes versionados. Não depende mais do backup para funcionar.
-Conteúdo/privacidade/acessibilidade documental continuam em revisão; nenhum PDF
-pendente foi colocado em public/ ou dist/.
-Das 921 referências a anexos, 849 têm correspondência direta; as 72 restantes
-são da pasta de formulários e não impedem o reaproveitamento editorial conferido.
+O acervo selecionado tem 99 arquivos e 83.601.088 bytes: 70 WebP e 29 PDFs.
+Quinze PDFs são cópias de consulta saneadas; 14 permanecem originais pendentes
+de aprovação. Hashes, origem, variante e tamanho estão no catálogo e nos MD.
+Os 27 PDFs iniciais/111 páginas e os dois instrumentos/59 páginas foram
+examinados. Os 15 derivados/98 páginas tiveram re-OCR e amostra visual; não
+preservam assinatura digital nem estrutura acessível do original.
 
-Com npm run dev, os rascunhos de notícias e documentos aparecem nas rotas
-/noticias/, /transparencia/ e /documentos/, com imagens, galerias e PDFs para
-conferência local. Os 64 rascunhos também estão em /revisao/.
-Eles não geram páginas, arquivos, sitemap nem índice no build. Não há parceria pública
-real liberada para publicação. Fixtures de teste ficam exclusivamente em testes
-ou em cópia temporária, nunca no conteúdo publicado do Instituto.
+Todos esses rascunhos são exibidos somente na revisão local. O build atual
+contém 23 HTMLs, RSS e índice Pagefind de 21 páginas; não contém PDFs ou imagens
+pendentes, rotas de revisão ou dados de formulários. As fontes originais WXR e
+public_html/ permanecem ignoradas e intactas. Não são necessárias para executar
+o aplicativo com os arquivos selecionados.
 
-Fonte única do contato público: src/content/configuracao/instituto.md.
-Telefone e WhatsApp continuam exclusivamente (62) 99644-0254.
+Contato oficial: fonte única em src/content/configuracao/instituto.md,
+exclusivamente (62) 99644-0254, tel:+5562996440254 e wa.me/5562996440254.
 
-## Git e ambiente
+## Qualidade e migração
 
-Branch main local com origin em https://github.com/vitfera/institutofluir.git.
-O trabalho foi organizado em um commit por etapa, sem push. O remoto havia
-sido consultado vazio antes da implementação; nenhuma referência remota foi
-criada por esta sessão. O backup public_html/, o XML, dist/, dependências e
-artefatos de teste permanecem ignorados pelo Git.
+npm ci foi conferido em pasta temporária; check, build, verificadores e suítes
+passaram. QA ampliado: 131 verificações de navegador, sem falhas, com limites
+manuais explicitados. Foram corrigidos favicon, fechamento da busca, hierarquia
+de subtítulos e preservação dos parágrafos WordPress.
 
-O responsável instalou Node 26.13.0 via nvm. O runtime auxiliar inicialmente
-usado foi removido; selecionar a versão de .node-version para rodar os scripts.
-O WordPress original não foi executado nem alterado.
+Mapa de 161 URLs consolidado, com conflitos dos dois projetos resolvidos pela
+preservação da rota de projeto. Inscrições ficam retidas para homologação do
+fluxo; arquivos legados e destinos pendentes têm ações por URL. O gerador rejeita
+rascunhos, caminhos inseguros, ciclos e mudanças indevidas em projetos, incluindo
+URLs sem barra. Nenhuma regra 301 foi aprovada/ativada.
 
-## Evidências e documentação
+## Git e operação
 
-- docs/PLANO_IMPLEMENTACAO_LOCAL.md: escopo e tarefas das cinco etapas.
-- docs/IMPLEMENTACAO_ETAPAS.md: mudanças e verificações por etapa.
-- docs/VERIFICACAO_LOCAL.md: comandos efetivos e limites dos testes.
-- docs/DESENVOLVIMENTO.md: instalação, comandos, busca e revisão local.
-- docs/DESIGN.md: identidade e decisões de apresentação.
-- docs/PROJETOS_TRANSPARENCIA.md: modelos e barreiras documentais.
-- docs/migracao/CONVERSAO_MARKDOWN.md: seleção e tratamento do WXR.
-- docs/migracao/RECUPERACAO_MIDIAS.md: arquivos selecionados, vínculos e catálogos.
-- docs/migracao/ARQUIVOS_WORDPRESS.md e documentos-recuperados.csv: conferência
-  do backup e catálogo físico.
+main local vinculado a https://github.com/vitfera/institutofluir.git. A consulta
+remota não encontrou branches. Não houve push, staging, deploy, DNS ou alteração
+do WordPress. Os commits seguem etapas locais.
 
-O kit numerado é a referência histórica de origem; este status registra as
-novas evidências do XML, do backup e da implementação.
+O exame encontrou originais com identificadores no commit local de recuperação.
+Quinze cópias de consulta e um guard de pre-push foram preparados. O saneamento
+do histórico principal será aplicado somente após backup bundle privado e
+verificado fora do htdocs,
+comparação de árvore/metadados e conferência da cópia separada. A conclusão da
+operação será registrada neste status e em VALIDACAO_LOCAL_FINAL.md.
 
-## Próximas etapas
+GitHub Actions e scripts SSH/rsync estão preparados e testados offline. Deploy
+fica desabilitado por padrão; staging depende da infraestrutura posterior à
+validação local. Produção exige acionamento manual, aprovação de corte e do
+ambiente. Não há exclusão remota; sentinela, host key e proteção WordPress são
+exigidas. Nada foi testado ou publicado numa hospedagem real neste ciclo.
 
-Homologação visual/editorial e QA completo, revisão dos documentos e imagens,
-conferência jurídica/contábil das parcerias, dados institucionais vigentes e
-publicação seletiva dos rascunhos. Redirecionamentos permanecem para revisão
-posterior. CI, staging e produção não foram configurados ou publicados neste
-ciclo; secrets e aprovação serão necessários conforme a especificação.
+## Referências e critérios humanos restantes
+
+[Validação local final](VALIDACAO_LOCAL_FINAL.md),
+[QA de acessibilidade](QA_ACESSIBILIDADE.md),
+[performance](QA_PERFORMANCE.md), [testes](VERIFICACAO_LOCAL.md),
+[revisão editorial](REVISAO_EDITORIAL.md),
+[auditoria documental](migracao/AUDITORIA_DOCUMENTOS.md),
+[instrumentos](migracao/INSTRUMENTOS_PENDENTES.md),
+[URLs](migracao/MAPA_URLS.md) e [cPanel](OPERACAO_CPANEL.md).
+
+O responsável precisa validar conteúdo atual, mandatos, imagens e direitos,
+resolver os documentos divergentes e aprovar os dados financeiros/documentais.
+Leitor de tela real, zoom nativo e dispositivos físicos continuam explicitamente
+pendentes. Os testes não declaram conformidade integral WCAG nem jurídica.
+A infraestrutura externa será tratada depois da validação local final.

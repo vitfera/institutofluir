@@ -1,5 +1,12 @@
 # Festival das Minas — instrumentos recuperados para conferência
 
+Estado após integração local: a parceria
+`festival-das-minas-986985-2025` e duas fichas documentais estão em rascunho.
+As cópias de consulta saneadas foram incorporadas a `src/assets/documentos/`,
+com hashes e proveniência no catálogo `arquivos-versionados.csv` (29 PDFs no
+acervo atual). Os originais continuam fora do Git. O relato abaixo registra
+a recuperação e as pendências documentais, sem aprovação de publicação.
+
 Conferência técnica em 06/11/2026, sem publicação, alteração de conteúdo do site
 ou aprovação institucional. Fonte: post WordPress **6948**, “Festival das Minas”,
 publicado em 03/09/2026, recuperado do XML fornecido. A URL registrada na fonte é

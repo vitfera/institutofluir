@@ -1,0 +1,165 @@
+name: Site estático
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Destino após build e verificações
+        type: choice
+        options: [validation, staging, production]
+        default: validation
+        required: true
+      production_confirmation:
+        description: Para produção aprovada, digite PUBLICAR PRODUCAO
+        type: string
+        default: ''
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+  PLAYWRIGHT_CHANNEL: chromium
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PUBLIC_SITE_ENV: staging
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+          package-manager-cache: false
+      - name: Instalação reproduzível
+        run: npm ci
+      - name: Schemas e testes locais
+        run: |
+          npm run check
+          npm test
+          npm run test:migration
+          python3 -m unittest discover -s tests/deploy -v
+          npm run test:urls
+          npm run test:git-privacy
+          npm run check:git-privacy
+      - name: Build estático e índice público
+        run: |
+          npm run build
+          npm run verify:build
+          npm run check:urls
+          python3 scripts/validate-deploy-artifact.py "$PUBLIC_SITE_ENV"
+      - name: Instalar navegador de testes
+        run: npx playwright install --with-deps chromium
+      - name: Jornadas, acessibilidade automática e publicação sintética
+        run: |
+          npm run test:browser
+          npm run test:review
+          npm run test:publication
+      - name: Gerar artefato de produção solicitado manualmente
+        if: github.event_name == 'workflow_dispatch' && inputs.target == 'production'
+        run: |
+          PUBLIC_SITE_ENV=production npm run build
+          npm run verify:build
+          python3 scripts/validate-deploy-artifact.py production
+      - name: Guardar artefato do site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-${{ github.sha }}
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Evidências de falha dos testes
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: qa-failure-${{ github.run_id }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  staging:
+    needs: build
+    if: >-
+      github.ref == 'refs/heads/main' && vars.SITE_DEPLOY_ENABLED == 'true' &&
+      (github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' && inputs.target == 'staging'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: staging
+    concurrency:
+      group: fluir-static-staging
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
+        with:
+          name: site-${{ github.sha }}
+          path: dist/
+          digest-mismatch: error
+      - name: Deploy de homologação habilitado explicitamente
+        env:
+          SITE_DEPLOY_ENABLED: ${{ vars.SITE_DEPLOY_ENABLED }}
+          DEPLOY_ENVIRONMENT: staging
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_HTTP_USER: ${{ secrets.DEPLOY_HTTP_USER }}
+          DEPLOY_HTTP_PASSWORD: ${{ secrets.DEPLOY_HTTP_PASSWORD }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT }}
+          DEPLOY_URL: ${{ vars.DEPLOY_URL }}
+        run: bash scripts/deploy-rsync.sh
+
+  production:
+    needs: build
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+      inputs.target == 'production' && inputs.production_confirmation == 'PUBLICAR PRODUCAO' &&
+      vars.SITE_DEPLOY_ENABLED == 'true' && vars.PRODUCTION_CUTOVER_APPROVED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: production
+    concurrency:
+      group: fluir-static-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
+        with:
+          name: site-${{ github.sha }}
+          path: dist/
+          digest-mismatch: error
+      - name: Publicação manual após corte e aprovação do environment
+        env:
+          SITE_DEPLOY_ENABLED: ${{ vars.SITE_DEPLOY_ENABLED }}
+          DEPLOY_ENVIRONMENT: production
+          PRODUCTION_CUTOVER_APPROVED: ${{ vars.PRODUCTION_CUTOVER_APPROVED }}
+          DEPLOY_APPROVAL_REF: ${{ vars.DEPLOY_APPROVAL_REF }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT }}
+          DEPLOY_URL: ${{ vars.DEPLOY_URL }}
+        run: bash scripts/deploy-rsync.sh

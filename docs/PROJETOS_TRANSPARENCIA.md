@@ -1,5 +1,14 @@
 # Projetos e transparência — implementação local
 
+Conclusão local de 06/11/2026: há 29 fichas e arquivos selecionados no projeto,
+incluindo 15 cópias de consulta saneadas. Os dois instrumentos recuperados
+permitiram preparar a parceria real `festival-das-minas-986985-2025` em rascunho,
+relacionada ao projeto e aos documentos. Os conflitos entre termo e plano e a
+falta de dados atuais de repasses/contas/equipe impedem sua publicação.
+Em dev, seus campos são exibidos como em conferência, sem converter pendência
+em não aplicabilidade ou zero. Ver VALIDACAO_LOCAL_FINAL.md e o relatório
+de instrumentos em docs/migracao/INSTRUMENTOS_PENDENTES.md.
+
 Data: 05/11/2026. Escopo: etapa 4 do plano local, sem publicação ou deploy.
 
 Atualização de 06/11/2026: os 27 PDFs foram copiados para

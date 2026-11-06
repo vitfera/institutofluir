@@ -1,5 +1,12 @@
 # Recuperação de imagens e documentos
 
+Atualização da validação final: o catálogo agora contém 99 arquivos e
+83.601.088 bytes: 70 WebP e 29 PDFs. Após auditoria, 13 PDFs do primeiro lote
+foram substituídos por cópias de consulta saneadas e dois instrumentos adicionais
+também receberam esse tratamento. Os hashes originais e das cópias constam
+dos catálogos. As quantidades abaixo registram a recuperação inicial, anterior
+ao saneamento; o estado atual está em ../VALIDACAO_LOCAL_FINAL.md.
+
 Em 06/11/2026 foi completada a cópia seletiva solicitada pelo responsável.
 O site local usa seus próprios arquivos versionados. O backup WordPress e o XML
 só são necessários para repetir a importação, não para executar o aplicativo.

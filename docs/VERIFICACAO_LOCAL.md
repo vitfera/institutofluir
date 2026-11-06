@@ -125,3 +125,30 @@ sintética confirmou sua emissão como arquivos estáticos.
 O aviso de revisão local identifica o ambiente; os documentos continuam sem
 aprovação editorial/de acessibilidade. Axe não representa conformidade completa
 WCAG e os PDFs ainda não foram certificados como acessíveis.
+
+## Conclusão técnica local — 06/11/2026
+
+- npm ci em pasta temporária: 299 pacotes instalados a partir do lockfile,
+  auditoria npm sem vulnerabilidades informadas, sem alterar o servidor ativo.
+- npm run check: zero erros, avisos e sugestões; npm test: 27 testes passaram.
+- Migração editorial: 27 testes Python; URLs: 12; deploy offline: 19;
+  saneamento de documentos: três; histórico Git: quatro. O teste de histórico
+  cobre blobs binários, nomes alterados e preservação do repositório de origem.
+- Build: 23 HTMLs, RSS e 21 páginas Pagefind. Verificador de artefato staging
+  conferiu 65 arquivos. Nenhum rascunho ou PDF pendente integra o artefato.
+- Playwright: seis testes do build e sete da revisão local passaram, incluindo
+  filtros globais, 12+12+3 notícias, URL/reload/Voltar, paginação sem JavaScript,
+  FAQ, parceiros, organograma, 70 WebP e 29 PDFs com hashes conferidos.
+- Publicação sintética passou com indicadores, parceiro, RSS, notícia, duas
+  parcerias e ficha documental. Axe em mobile passou na parceria (26 regras)
+  e na ficha documental (24 regras), sem alegação de conformidade integral.
+- QA completo: 131 verificações passaram; relatório em QA_ACESSIBILIDADE.md.
+- 27 PDFs/111 páginas originais auditados, mais dois instrumentos/59 páginas.
+  Quinze derivados/98 páginas tiveram re-OCR sem falhas nem padrão CPF
+  detectado e inspeção visual de amostra; revisão humana segue necessária.
+- Catálogo atual: 99 arquivos selecionados, 83.601.088 bytes; 29 PDFs, sendo
+  15 cópias de consulta saneadas e 14 originais ainda pendentes de aprovação.
+
+Os resultados anteriores deste documento registram estados históricos.
+VALIDACAO_LOCAL_FINAL.md descreve o estado atual e as decisões institucionais
+que não podem ser substituídas por testes automatizados.

@@ -73,7 +73,8 @@ de conteúdo. O repositório remoto foi consultado sem branches antes do saneame
 O histórico principal será preparado em uma cópia separada, substituindo somente
 os blobs exatos identificados no catálogo restrito; a árvore final, mensagens,
 autores e datas dos commits precisam permanecer iguais. Backup bundle privado
-e verificado será preservado em backups/, ignorado pelo Git, antes da troca local.
+e verificado será preservado num diretório privado fora do htdocs e do Git,
+na Biblioteca local do usuário, antes da troca local.
 
 O hook .githooks/pre-push impede reintrodução dos originais auditados, inclusive
 renomeados ou presentes só em commits antigos. Ele não é detector geral de dados

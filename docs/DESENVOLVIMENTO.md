@@ -36,8 +36,9 @@ em ciclos posteriores; o WordPress atual permanece preservado.
 Com npm run dev, notícias e documentos recuperados aparecem também em
 http://127.0.0.1:4321/noticias/ e http://127.0.0.1:4321/transparencia/.
 O aviso de prévia local e os selos de revisão identificam esse ambiente.
-Capas, galerias, fichas e os 27 PDFs podem ser conferidos nessas páginas.
-http://127.0.0.1:4321/revisao/ continua listando os 64 rascunhos editoriais.
+Capas, galerias, fichas e os 29 PDFs podem ser conferidos nessas páginas.
+http://127.0.0.1:4321/revisao/ lista os rascunhos editoriais, documentais e
+cadastros de parceria/apoio em revisão.
 Essa inclusão de rascunhos existe somente no modo dev: o build não gera suas
 rotas, arquivos ou índice. Os PDFs são lidos do acervo versionado em src/assets/,
 sem copiar arquivos pendentes para public/.
@@ -71,3 +72,32 @@ um futuro staging, que também deverá ser protegido conforme a especificação.
 O CLI Astro pode detectar agentes e iniciar servidores em background. Os
 testes usam --ignore-lock para manter o preview em primeiro plano e encerrá-lo
 ao finalizar. Para uso normal, npm run dev e npm run preview seguem o CLI Astro.
+
+## Conclusão local
+
+Notícias têm filtros globais por categoria/ano e paginação com 12 registros,
+incluindo navegação sem JavaScript. A home apresenta as três últimas entradas
+visíveis no ambiente. O RSS `/rss.xml` inclui somente notícias publicadas e usa
+o timestamp GMT recuperado do XML, sem inferir autoria ou horário.
+
+Parceiros e indicadores possuem coleções tipadas, fonte e conferência exigidas
+na publicação. Não foram criados indicadores reais sem evidência.
+
+Projetos aceitam capa e galeria locais com texto alternativo e dimensões no
+frontmatter; ver `modelos/projeto.md`. Na revisão dev, a capa da notícia
+relacionada pode auxiliar a conferência visual. Publicação de uma imagem no
+projeto exige referência e aprovação próprias. Localidade, datas e situação
+somente aparecem quando preenchidas a partir de fonte conferida.
+
+O organograma tem transcrição textual na revisão de governança. FAQ, história,
+cultura e equipe mostram fontes recuperadas apenas em dev. A parceria do
+Festival das Minas permanece rascunho por divergência documental e campos atuais
+não confirmados. Quinze PDFs são cópias para consulta saneadas, sem assinatura
+original ou estrutura acessível preservadas; os metadados identificam a versão.
+
+Scripts adicionais: `npm run test:deploy`, `npm run test:urls`,
+`npm run test:git-privacy`, `npm run migrate:urls`, `npm run check:urls`,
+`npm run qa:local` e `npm run check:git-privacy`.
+O QA completo usa preview em 4325 e dev em 4321, com evidências em .cache/qa/.
+O transporte cPanel está desabilitado por padrão; ver OPERACAO_CPANEL.md.
+O guia de conferência pelo responsável está em VALIDACAO_LOCAL_FINAL.md.

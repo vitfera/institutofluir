@@ -1,9 +1,11 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { newsImageFiles, readNewsImage } from '../../../lib/migrated-assets';
+import { selectNews } from '../../../lib/news';
 
 export async function getStaticPaths() {
-  const entries=[...await getCollection('noticias'),...await getCollection('projetos')];
+  const posts=await getCollection('noticias');
+  const entries=[...(import.meta.env.DEV ? posts : selectNews(posts)),...await getCollection('projetos')];
   return newsImageFiles(entries, import.meta.env.DEV)
     .map(file => ({params: {file: file.slice(0, -5)}}));
 }

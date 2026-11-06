@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/esporte/hora-de-correr-juntos-por-que-
 wordpressId: "5431"
 date: "2025-05-10T23:02:53"
 categories: ["Esporte"]
+categorySlugs: ["esporte"]
+editorialType: "noticia"
 relatedProjects: []
 relatedPartnerships: []
 gallery: []

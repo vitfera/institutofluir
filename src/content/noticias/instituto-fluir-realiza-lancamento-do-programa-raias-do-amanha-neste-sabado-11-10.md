@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/esporte/instituto-fluir-realiza-lancam
 wordpressId: "5721"
 date: "2025-10-07T13:32:26"
 categories: ["Esporte", "Social"]
+categorySlugs: ["esporte", "social"]
+editorialType: "noticia"
 relatedProjects: ["raias-do-amanha"]
 relatedPartnerships: []
 gallery: []

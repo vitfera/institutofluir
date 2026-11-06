@@ -164,3 +164,26 @@ e metadados dos 11 commits anteriores à documentação final.
 `npm run check:git-privacy` passou no histórico aplicado. O hook local está ativo
 e o CI verifica a ancestralidade completa. Não houve push, reset ou exclusão
 dos originais privados. Evidências em [GIT_SANEAMENTO.md](GIT_SANEAMENTO.md).
+
+## Classificação por categorias — 06/11/2026
+
+A conferência do XML distinguiu os 27 posts publicados em 24 matérias, dois
+posts de Projetos e um Edital. Foram preservados os textos e demais metadados;
+apenas tipo editorial e slugs das categorias foram acrescentados.
+
+Antes da correção, os testes falharam com 27 cards em Notícias, projeto/edital
+no RSS e destino incorreto do edital. Após a correção: 28 testes Node, 28 de
+migração e 13 de URLs passaram; check terminou sem diagnósticos; build gerou
+23 HTMLs e 21 páginas Pagefind, e o verificador passou. Os sete testes de
+revisão e seis do site estático passaram, com 24 matérias, 23 capas, duas
+páginas de 12, filtros, navegação sem JavaScript e os 29 PDFs preservados.
+
+A publicação sintética confirmou que posts classificados como projeto/edital,
+mesmo marcados como publicados na cópia isolada, ficam fora das rotas de
+notícias, home, RSS e sitemap. Imagens exclusivas sem destino publicado também
+não foram emitidas. Projetos, documentos, relações e Pagefind continuaram
+funcionando. Não houve push, deploy ou liberação de conteúdo real.
+
+A rodada ampliada de 131 verificações registrada acima é anterior a essa
+classificação; não foi reapresentada como uma nova rodada completa. A
+conferência individual está em [CLASSIFICACAO_POSTS.md](migracao/CLASSIFICACAO_POSTS.md).

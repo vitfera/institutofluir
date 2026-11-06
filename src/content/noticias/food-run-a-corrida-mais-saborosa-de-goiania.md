@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/esporte/food-run-a-corrida-mais-saboro
 wordpressId: "5417"
 date: "2025-03-09T22:41:52"
 categories: ["Esporte"]
+categorySlugs: ["esporte"]
+editorialType: "noticia"
 relatedProjects: []
 relatedPartnerships: []
 gallery: []

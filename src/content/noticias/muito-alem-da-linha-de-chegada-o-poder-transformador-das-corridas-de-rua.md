@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/esporte/muito-alem-da-linha-de-chegada
 wordpressId: "5424"
 date: "2025-05-01T18:47:48"
 categories: ["Esporte"]
+categorySlugs: ["esporte"]
+editorialType: "noticia"
 relatedProjects: []
 relatedPartnerships: []
 gallery: []

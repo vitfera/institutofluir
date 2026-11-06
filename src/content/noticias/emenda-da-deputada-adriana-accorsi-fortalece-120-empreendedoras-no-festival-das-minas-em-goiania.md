@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/cultura/emenda-da-deputada-adriana-acc
 wordpressId: "6501"
 date: "2026-01-27T10:33:42"
 categories: ["Cultura"]
+categorySlugs: ["cultura"]
+editorialType: "noticia"
 relatedProjects: ["festival-das-minas"]
 relatedPartnerships: []
 gallery: []

@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/esporte/esporte-e-primeira-infancia-in
 wordpressId: "5437"
 date: "2025-05-25T15:10:14"
 categories: ["Esporte"]
+categorySlugs: ["esporte"]
+editorialType: "noticia"
 relatedProjects: []
 relatedPartnerships: []
 gallery: []

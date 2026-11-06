@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/esporte/mulheres-em-movimento-corridas
 wordpressId: "5434"
 date: "2025-05-16T23:06:29"
 categories: ["Esporte"]
+categorySlugs: ["esporte"]
+editorialType: "noticia"
 relatedProjects: []
 relatedPartnerships: []
 gallery: []

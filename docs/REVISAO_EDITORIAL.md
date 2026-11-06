@@ -1,6 +1,6 @@
 # Revisão editorial para conclusão local
 
-Data: 06/11/2026. Foram examinados os 37 registros importados:27 notícias, seis respostas de FAQ e quatro páginas institucionais. Esta revisão identifica o que precisa ser conferido; não promove rascunhos nem substitui autorização institucional, jurídica, contábil ou de uso de imagem.
+Data: 06/11/2026. Foram examinados os 37 registros importados: 27 posts (24 matérias, dois de Projetos e um Edital), seis respostas de FAQ e quatro páginas institucionais. Esta revisão identifica o que precisa ser conferido; não promove rascunhos nem substitui autorização institucional, jurídica, contábil ou de uso de imagem.
 
 ## Regras aplicadas
 

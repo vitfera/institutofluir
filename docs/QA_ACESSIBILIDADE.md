@@ -1,5 +1,12 @@
 # QA de responsividade, navegação e acessibilidade
 
+Atualização após a rodada abaixo: a classificação por categoria separou o
+acervo em 24 matérias, dois posts de Projetos e um Edital. Sete testes de revisão
+e seis do site estático foram repetidos, incluindo imagens, destinos, duas
+páginas de 12, filtros, mobile e axe. O script `qa-local.mjs` foi atualizado
+para essa seleção; a rodada histórica de 131 verificações abaixo antecede
+essa mudança. Ver [classificação](migracao/CLASSIFICACAO_POSTS.md).
+
 Data: 06/11/2026. Auditoria local com Chrome real em modo headless, Playwright e
 axe-core. Escopo: site estático de preview e conteúdos em revisão no servidor
 de desenvolvimento. Nenhum staging, deploy ou formulário externo foi acionado.

@@ -39,6 +39,17 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(draft['frontmatter']['date'], '2025-01-02T10:30:00')
         self.assertEqual(draft['body'], 'Texto institucional.')
 
+    def test_post_categories_determine_editorial_type_instead_of_treating_every_post_as_news(self):
+        for name,slug,expected in [('Projetos','projetos','projeto'),('Edital','edital','edital'),('Esporte','esporte','noticia'),('Sem categoria','sem-categoria','noticia'),('Nome alterado','projetos','projeto')]:
+            with self.subTest(category=name):
+                category=f'<category domain="category" nicename="{slug}"><![CDATA[{name}]]></category>'
+                draft=self.module.parse_wxr(wxr([item(extra=category)]))[0]
+                self.assertEqual(draft['frontmatter'].get('editorialType'),expected)
+                self.assertEqual(draft['frontmatter']['categories'],[name])
+                self.assertEqual(draft['frontmatter']['categorySlugs'],[slug])
+        tag='<category domain="post_tag" nicename="projetos">Projetos</category>'
+        self.assertEqual(self.module.parse_wxr(wxr([item(extra=tag)]))[0]['frontmatter'].get('editorialType'),'noticia')
+
     def test_only_whitelisted_editorial_types_and_pages(self):
         data = wxr([item(), item('attachment'), item('wpdmpro'), item('fusion_form'),
                     item('page', 'contato'), item('page', 'nossa-historia'),

@@ -1,13 +1,14 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { getInstitute, getNewsForView } from '../lib/content';
+import { getInstitute, getNewsForView, getProjectReviewPost } from '../lib/content';
 import { thumbnailUrl } from '../lib/migrated-assets';
 import Icon from './Icon.astro';
 import '../styles/projects.css';
 interface Props { project: CollectionEntry<'projetos'> }
 const { project } = Astro.props;
 const { ui } = await getInstitute();
-const review=import.meta.env.DEV ? (await getNewsForView()).find(entry => entry.data.relatedProjects.includes(project.id) && entry.data.cover) : undefined;
+const source=await getProjectReviewPost(project.id);
+const review=source?.data.cover ? source : import.meta.env.DEV ? (await getNewsForView()).find(entry => entry.data.relatedProjects.includes(project.id) && entry.data.cover) : undefined;
 const image=project.data.cover ?? review?.data.cover;
 const width=project.data.cover ? project.data.coverWidth : review?.data.coverWidth;
 const height=project.data.cover ? project.data.coverHeight : review?.data.coverHeight;

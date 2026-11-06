@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/social/arte-afeto-e-transformacao/"
 wordpressId: "5481"
 date: "2025-08-08T15:05:03"
 categories: ["Cultura", "Social"]
+categorySlugs: ["cultura", "social"]
+editorialType: "noticia"
 relatedProjects: []
 relatedPartnerships: []
 cover: "/imagens/noticias/wp-5471.webp"

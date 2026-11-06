@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/esporte/seguranca-na-natacao-um-compro
 wordpressId: "5754"
 date: "2025-10-15T15:31:01"
 categories: ["Esporte", "Social"]
+categorySlugs: ["esporte", "social"]
+editorialType: "noticia"
 relatedProjects: ["raias-do-amanha"]
 relatedPartnerships: []
 gallery: []

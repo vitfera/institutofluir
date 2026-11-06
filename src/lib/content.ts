@@ -2,10 +2,20 @@ import { getEntry, getCollection } from 'astro:content';
 import { validateRelations, requirePublicEntry } from './schemas';
 import { validatePublicFiles } from './public-files';
 import { selectEditorial } from './migrated-assets';
+import { selectNews, postType } from './news';
 
-export async function getNewsForView() {
+export async function getPostsForView() {
   return selectEditorial(await getCollection('noticias'), import.meta.env.DEV)
     .sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? ''));
+}
+
+export async function getNewsForView() {
+  return selectNews(await getPostsForView());
+}
+
+export async function getProjectReviewPost(id: string) {
+  if (!import.meta.env.DEV) return undefined;
+  return (await getPostsForView()).find(entry => postType(entry.data) === 'projeto' && entry.data.relatedProjects.includes(id));
 }
 
 export async function getDocumentsForView() {

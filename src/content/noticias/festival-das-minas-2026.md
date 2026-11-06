@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/social/festival-das-minas-2026/"
 wordpressId: "6761"
 date: "2026-07-06T00:42:20"
 categories: ["Cultura", "Social"]
+categorySlugs: ["cultura", "social"]
+editorialType: "noticia"
 relatedProjects: ["festival-das-minas"]
 relatedPartnerships: []
 gallery: []

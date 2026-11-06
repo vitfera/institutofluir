@@ -179,14 +179,16 @@ try {
     must(await visible().count()===12,'Primeira página sem 12 notícias');const first=await titles();
     await page.locator('main a[href="/noticias/page/2/"]').click();await page.waitForURL('**/noticias/page/2/');
     must(await visible().count()===12,'Segunda página sem 12 notícias');const second=await titles();must(!second.some(title=>first.includes(title)),'Notícia duplicada entre páginas');
-    await page.locator('main a[href="/noticias/page/3/"]').click();await page.waitForURL('**/noticias/page/3/');must(await visible().count()===3,'Terceira página sem 3 notícias');const third=await titles();
-    must(new Set([...first,...second,...third]).size===27,'Paginação não cobre 27 notícias distintas');
+    must(new Set([...first,...second]).size===24,'Paginação não cobre 24 notícias distintas');
+    must(await page.locator('main a[href="/noticias/page/3/"]').count()===0,'Terceira página indevida');
+    must(await page.locator('#news-category option[value="Projetos"],#news-category option[value="Edital"]').count()===0,'Projetos ou editais misturados às notícias');
+    await page.locator('main a[href="/noticias/"]').click();await page.waitForURL('**/noticias/');
     await page.goBack();must(new URL(page.url()).pathname==='/noticias/page/2/','Voltar não restaurou URL da segunda página');must(await visible().count()===12,'Voltar não restaurou os resultados');
-    await page.locator('#news-category').selectOption('Edital');must(await visible().count()===1,'Filtro global Edital não retornou a notícia');must(new URL(page.url()).searchParams.get('categoria')==='Edital','Categoria não refletida na URL');
-    await page.locator('#news-year').selectOption('2025');must(await visible().count()===0,'Interseção sem resultado deveria ficar vazia');
-    await page.locator('#news-year').selectOption('2026');must(await visible().count()===1,'Filtro de ano não restaurou o edital');
-    await page.reload();must(await visible().count()===1,'Reload perdeu os filtros');must(await page.locator('#news-category').inputValue()==='Edital','Reload perdeu a categoria selecionada');
-    return {pages:3,distinctNews:27,filters:['Edital','2025','2026']};
+    await page.locator('#news-category').selectOption('Tecnologia');must(await visible().count()===1,'Filtro global Tecnologia não retornou a notícia');must(new URL(page.url()).searchParams.get('categoria')==='Tecnologia','Categoria não refletida na URL');
+    await page.locator('#news-year').selectOption('2026');must(await visible().count()===0,'Interseção sem resultado deveria ficar vazia');
+    await page.locator('#news-year').selectOption('2025');must(await visible().count()===1,'Filtro de ano não restaurou a notícia');
+    await page.reload();must(await visible().count()===1,'Reload perdeu os filtros');must(await page.locator('#news-category').inputValue()==='Tecnologia','Reload perdeu a categoria selecionada');
+    return {pages:2,distinctNews:24,filters:['Tecnologia','2026','2025']};
   });
   await check('FAQ local tem seis respostas operáveis por teclado',async()=>{
     await goto(development,'/faq/');must(await page.locator('main details').count()===6,'FAQ local sem seis entradas');

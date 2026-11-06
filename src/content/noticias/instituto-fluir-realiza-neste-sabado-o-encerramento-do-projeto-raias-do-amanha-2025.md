@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/sem-categoria/instituto-fluir-realiza-
 wordpressId: "6496"
 date: "2025-12-07T11:12:16"
 categories: ["Sem categoria"]
+categorySlugs: ["sem-categoria"]
+editorialType: "noticia"
 relatedProjects: ["raias-do-amanha"]
 relatedPartnerships: []
 gallery: []

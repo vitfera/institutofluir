@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/esporte/instituto-fluir-abre-inscricoe
 wordpressId: "5494"
 date: "2025-09-26T12:47:26"
 categories: ["Esporte", "Social"]
+categorySlugs: ["esporte", "social"]
+editorialType: "noticia"
 relatedProjects: ["raias-do-amanha"]
 relatedPartnerships: []
 cover: "/imagens/noticias/wp-5496.webp"

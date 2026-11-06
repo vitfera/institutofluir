@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/esporte/lucas-vergilio-destina-recurso
 wordpressId: "6522"
 date: "2026-04-08T11:26:45"
 categories: ["Esporte", "Social"]
+categorySlugs: ["esporte", "social"]
+editorialType: "noticia"
 relatedProjects: ["raias-do-amanha"]
 relatedPartnerships: []
 gallery: []

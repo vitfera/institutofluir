@@ -53,6 +53,8 @@ ui:
   document: Documento
   project: Projeto
   news: Notícia
+  tender: Edital
+  reviewProjectDocuments: Documentação histórica em revisão
   latestNews: Acontece no Fluir
   allNews: Ver todas as notícias
   newsFilters: Filtrar notícias

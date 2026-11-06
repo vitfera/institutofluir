@@ -15,8 +15,10 @@ Coleções: configuração, páginas, projetos, notícias, FAQ, documentos, parc
 parceiros e indicadores. Nenhum backend de produção foi introduzido.
 
 - Home, navegação mobile/desktop, Projetos no primeiro nível e contato único.
-- Notícias: 27 registros, 24 capas, 11 imagens de galeria; paginação de 12,
-  filtros globais por categoria/ano, histórico de URL e navegação sem JavaScript.
+- Acervo importado: 27 posts, classificados pelas categorias em 24 matérias,
+  dois posts de Projetos e um Edital. Notícias tem 23 capas, 11 imagens de
+  galeria, duas páginas de 12, filtros globais por categoria/ano, histórico de
+  URL e navegação sem JavaScript. Os outros posts levam a projetos/transparência.
 - Home com notícias recentes e parceiros visíveis conforme o ambiente.
 - RSS somente de notícias publicadas, timestamps GMT de origem, canonical,
   Open Graph/NewsArticle, sitemap, robots e busca Pagefind na lupa.
@@ -54,9 +56,12 @@ exclusivamente (62) 99644-0254, tel:+5562996440254 e wa.me/5562996440254.
 ## Qualidade e migração
 
 npm ci foi conferido em pasta temporária; check, build, verificadores e suítes
-passaram. QA ampliado: 131 verificações de navegador, sem falhas, com limites
-manuais explicitados. Foram corrigidos favicon, fechamento da busca, hierarquia
-de subtítulos e preservação dos parágrafos WordPress.
+passaram. A rodada ampliada anterior à classificação teve 131 verificações de
+navegador, sem falhas, com limites manuais explicitados. Após corrigir a seleção
+de notícias, passaram 28 testes Node, 28 de migração, 13 de URLs, sete de revisão,
+seis do site estático e publicação sintética. Foram corrigidos favicon,
+fechamento da busca, hierarquia de subtítulos e parágrafos WordPress.
+Ver [classificação dos posts](migracao/CLASSIFICACAO_POSTS.md).
 
 Mapa de 161 URLs consolidado, com conflitos dos dois projetos resolvidos pela
 preservação da rota de projeto. Inscrições ficam retidas para homologação do

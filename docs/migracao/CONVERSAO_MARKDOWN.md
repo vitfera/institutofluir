@@ -8,6 +8,13 @@ está documentada em [RECUPERACAO_MIDIAS.md](RECUPERACAO_MIDIAS.md). A remoção
 imagens descrita abaixo corresponde à primeira conversão textual, não ao
 estado atual das notícias completas na prévia local.
 
+## Atualização da classificação — 06/11/2026
+Os 27 posts publicados recuperados pelo conversor não são todos notícias:
+24 são matérias, dois são Projetos e um é Edital. O importador agora preserva
+slugs de categoria e registra `editorialType`. A seleção e as evidências estão
+em [CLASSIFICACAO_POSTS.md](CLASSIFICACAO_POSTS.md). As contagens da conversão
+inicial abaixo descrevem a coleção de origem, antes dessa distinção editorial.
+
 ## Resultado
 
 O conversor `scripts/migrate_wordpress.py` gerou 37 rascunhos Markdown:

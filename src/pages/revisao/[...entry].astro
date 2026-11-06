@@ -5,6 +5,7 @@ import PageIntro from '../../components/PageIntro.astro';
 import NewsMedia from '../../components/NewsMedia.astro';
 import { documentFileUrl } from '../../lib/migrated-assets';
 import { getInstitute } from '../../lib/content';
+import { postType, postDestination } from '../../lib/news';
 type ReviewCollection = 'paginas' | 'noticias' | 'faq' | 'documentos' | 'parcerias' | 'parceiros' | 'indicadores';
 type ReviewEntry = CollectionEntry<ReviewCollection>;
 export async function getStaticPaths() {
@@ -24,5 +25,11 @@ const fileUrl = document && documentFileUrl(document, import.meta.env.DEV);
 ---
 <BaseLayout title={selected?.entry.data.title ?? ui.reviewTitle} description={ui.reviewDescription} noindex>
   <PageIntro title={selected?.entry.data.title ?? ui.reviewTitle} description={ui.reviewNotice} />
-  <section class="container content-section">{selected ? <>{news && <NewsMedia entry={news} />}<div class="prose">{Content && <Content />}</div>{news && <NewsMedia entry={news} gallery />}{fileUrl && <div class="button-row"><a class="button" href={fileUrl} target="_blank" rel="noopener noreferrer">{ui.publicFile}</a></div>}{selected.entry.data.sourceUrl && <p><a class="text-link" href={selected.entry.data.sourceUrl} target="_blank" rel="noopener noreferrer">{ui.reviewSource}</a></p>}<a class="text-link" href="/revisao/">{ui.reviewBack}</a></> : <div class="link-list">{entries.map(({collection,entry}) => <a href={['noticias','documentos'].includes(collection) ? `/${collection}/${entry.id}/` : `/revisao/${collection}/${entry.id}/`}><span>{entry.data.title}</span><small>{collection}</small></a>)}</div>}</section>
+  <section class="container content-section">{selected ? <>{news && <NewsMedia entry={news} />}<div class="prose">{Content && <Content />}</div>{news && <NewsMedia entry={news} gallery />}{fileUrl && <div class="button-row"><a class="button" href={fileUrl} target="_blank" rel="noopener noreferrer">{ui.publicFile}</a></div>}{selected.entry.data.sourceUrl && <p><a class="text-link" href={selected.entry.data.sourceUrl} target="_blank" rel="noopener noreferrer">{ui.reviewSource}</a></p>}<a class="text-link" href="/revisao/">{ui.reviewBack}</a></> : <div class="link-list">{entries.map(({collection,entry}) => {
+    const post=collection === 'noticias' ? entry as CollectionEntry<'noticias'> : null;
+    const type=post ? postType(post.data) : null;
+    const href=post ? postDestination(post) : collection === 'documentos' ? `/documentos/${entry.id}/` : `/revisao/${collection}/${entry.id}/`;
+    const label=type ? {noticia:ui.news,projeto:ui.project,edital:ui.tender}[type] : collection;
+    return <a href={href}><span>{entry.data.title}</span><small>{label}</small></a>;
+  })}</div>}</section>
 </BaseLayout>

@@ -18,6 +18,17 @@ class MigrationUrlsTests(unittest.TestCase):
     def row(self,source='/antiga/',target='/destino/'):
         return {'url_antiga':source,'url_nova':target,'aprovado':'sim','aprovado_por':'Revisor de teste','aprovado_em':'2026-11-06'}
 
+    def test_tender_post_targets_its_document_and_cannot_receive_a_news_redirect(self):
+        folder=self.root/'src/content/noticias';folder.mkdir(parents=True)
+        (folder/'cotacao.md').write_text('---\ntitle: "Cotação"\ndraft: false\neditorialType: "edital"\nsourceUrl: "https://institutofluir.org.br/edital/cotacao/"\npublicDocumentIds: ["cotacao"]\n---\n')
+        candidate=self.m.collect_candidates(self.root)[0]
+        self.assertEqual(candidate['url_nova'],'https://institutofluir.org.br/documentos/cotacao/')
+        self.assertEqual(candidate['tipo'],'edital')
+        target=self.root/'dist/noticias/cotacao';target.mkdir(parents=True)
+        (target/'index.html').write_text('artefato indevido')
+        with self.assertRaises(ValueError):
+            self.m.validate_redirects([self.row(target='/noticias/cotacao/')],self.root)
+
     def test_generates_only_explicitly_approved_destinations_in_dist(self):
         rows=[self.row(),{**self.row('/pendente/'),'aprovado':'nao'}]
         rules=self.m.validate_redirects(rows,self.root)

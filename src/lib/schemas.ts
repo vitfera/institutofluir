@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { postType } from './news';
 
 const text = z.string().trim().min(1);
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use AAAA-MM-DD').refine((v) => Number.isFinite(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v, 'Data inválida');
@@ -38,6 +39,8 @@ export const projectSchema = base.extend({
     ctx.addIssue({code:'custom',message:'Capa do projeto exige imagem local, descrição e dimensões',path:['cover']});
 });
 export const newsSchema = base.extend({
+  editorialType: z.enum(['noticia','projeto','edital']).default('noticia'),
+  categorySlugs: ids,
   publishedAt: z.iso.datetime().optional(),
   categories: ids, category: z.string().optional(), summary: z.string().optional(),
   relatedProjects: ids, relatedPartnerships: ids, publicDocumentIds: ids,
@@ -45,6 +48,8 @@ export const newsSchema = base.extend({
   coverAlt: text.optional(), coverWidth: z.number().int().positive().optional(), coverHeight: z.number().int().positive().optional(),
   gallery: z.array(z.object({src: z.string().regex(/^\/imagens\/noticias\/[a-z0-9-]+\.webp$/), alt: text, width: z.number().int().positive(), height: z.number().int().positive()})).default([]),
 }).superRefine((data, ctx) => {
+  if (data.editorialType !== postType(data))
+    ctx.addIssue({code:'custom',message:'Categoria de projeto/edital deve corresponder ao tipo editorial',path:['editorialType']});
   if (data.cover && (!data.coverAlt || !data.coverWidth || !data.coverHeight))
     ctx.addIssue({code:'custom',message:'Capa exige descrição e dimensões',path:['cover']});
 });

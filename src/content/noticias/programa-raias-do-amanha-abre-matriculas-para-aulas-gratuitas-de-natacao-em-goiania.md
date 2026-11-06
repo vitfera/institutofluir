@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/esporte/programa-raias-do-amanha-abre-
 wordpressId: "6598"
 date: "2026-07-01T17:03:55"
 categories: ["Esporte", "Social"]
+categorySlugs: ["esporte", "social"]
+editorialType: "noticia"
 relatedProjects: ["raias-do-amanha"]
 relatedPartnerships: []
 gallery: []

@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/esporte/natacao-na-primeira-infancia/"
 wordpressId: "5455"
 date: "2025-08-05T11:18:49"
 categories: ["Esporte", "Social"]
+categorySlugs: ["esporte", "social"]
+editorialType: "noticia"
 relatedProjects: []
 relatedPartnerships: []
 cover: "/imagens/noticias/wp-5456.webp"

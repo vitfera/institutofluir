@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/esporte/instituto-fluir-desenvolve-pro
 wordpressId: "5412"
 date: "2025-04-30T01:01:50"
 categories: ["Esporte"]
+categorySlugs: ["esporte"]
+editorialType: "noticia"
 relatedProjects: []
 relatedPartnerships: []
 gallery: []

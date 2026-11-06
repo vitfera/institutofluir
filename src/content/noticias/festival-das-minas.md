@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/projetos/festival-das-minas/"
 wordpressId: "6948"
 date: "2026-09-03T11:03:09"
 categories: ["Projetos"]
+categorySlugs: ["projetos"]
+editorialType: "projeto"
 relatedProjects: ["festival-das-minas"]
 relatedPartnerships: ["festival-das-minas-986985-2025"]
 gallery: []

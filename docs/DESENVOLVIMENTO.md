@@ -80,6 +80,11 @@ incluindo navegação sem JavaScript. A home apresenta as três últimas entrada
 visíveis no ambiente. O RSS `/rss.xml` inclui somente notícias publicadas e usa
 o timestamp GMT recuperado do XML, sem inferir autoria ou horário.
 
+O acervo de 27 posts possui `editorialType` e `categorySlugs`: 24 são matérias,
+dois são Projetos e um é Edital. `getNewsForView` e o RSS selecionam apenas
+matérias; a home e a paginação usam a mesma seleção. Não usar diretamente toda
+a coleção importada como lista de notícias. Ver `migracao/CLASSIFICACAO_POSTS.md`.
+
 Parceiros e indicadores possuem coleções tipadas, fonte e conferência exigidas
 na publicação. Não foram criados indicadores reais sem evidência.
 

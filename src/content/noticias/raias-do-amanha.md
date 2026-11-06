@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/projetos/raias-do-amanha/"
 wordpressId: "6945"
 date: "2026-09-03T11:02:20"
 categories: ["Projetos"]
+categorySlugs: ["projetos"]
+editorialType: "projeto"
 relatedProjects: ["raias-do-amanha"]
 relatedPartnerships: []
 gallery: []

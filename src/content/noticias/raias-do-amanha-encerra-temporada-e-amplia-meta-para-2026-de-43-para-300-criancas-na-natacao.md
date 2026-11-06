@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/esporte/raias-do-amanha-encerra-tempor
 wordpressId: "6103"
 date: "2025-12-12T14:00:23"
 categories: ["Esporte", "Social"]
+categorySlugs: ["esporte", "social"]
+editorialType: "noticia"
 relatedProjects: ["raias-do-amanha"]
 relatedPartnerships: []
 gallery: []

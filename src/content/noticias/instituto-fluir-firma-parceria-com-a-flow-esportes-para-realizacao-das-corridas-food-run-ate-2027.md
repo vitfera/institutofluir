@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/esporte/instituto-fluir-firma-parceria
 wordpressId: "180"
 date: "2025-04-05T12:35:03"
 categories: ["Esporte"]
+categorySlugs: ["esporte"]
+editorialType: "noticia"
 relatedProjects: []
 relatedPartnerships: []
 cover: "/imagens/noticias/wp-5380.webp"

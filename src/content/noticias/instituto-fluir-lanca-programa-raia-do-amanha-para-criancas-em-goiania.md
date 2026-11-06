@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/esporte/instituto-fluir-lanca-programa
 wordpressId: "5450"
 date: "2025-07-29T10:49:04"
 categories: ["Esporte", "Social"]
+categorySlugs: ["esporte", "social"]
+editorialType: "noticia"
 relatedProjects: ["raias-do-amanha"]
 relatedPartnerships: []
 cover: "/imagens/noticias/wp-5451.webp"

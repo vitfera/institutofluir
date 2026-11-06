@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/cultura/instituto-fluir-integra-e-fort
 wordpressId: "5536"
 date: "2025-09-13T16:13:54"
 categories: ["Cultura", "Tecnologia"]
+categorySlugs: ["cultura", "tecnologia"]
+editorialType: "noticia"
 relatedProjects: []
 relatedPartnerships: []
 gallery: []

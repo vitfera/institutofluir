@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/esporte/projeto-amplia-acesso-a-nataca
 wordpressId: "6019"
 date: "2026-01-09T11:23:56"
 categories: ["Esporte", "Social"]
+categorySlugs: ["esporte", "social"]
+editorialType: "noticia"
 relatedProjects: ["raias-do-amanha"]
 relatedPartnerships: []
 gallery: []

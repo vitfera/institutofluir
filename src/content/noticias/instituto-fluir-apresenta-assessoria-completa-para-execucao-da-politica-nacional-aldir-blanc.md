@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/social/instituto-fluir-apresenta-asses
 wordpressId: "5462"
 date: "2025-08-05T14:49:37"
 categories: ["Social"]
+categorySlugs: ["social"]
+editorialType: "noticia"
 relatedProjects: []
 relatedPartnerships: []
 gallery: []

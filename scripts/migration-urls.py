@@ -69,6 +69,7 @@ def target_routes(root: Path) -> dict[str,bool]:
     result={}
     for collection,slug,data,_ in content_entries(root):
         draft=data.get('draft',True) is not False
+        if collection=='noticias' and data.get('editorialType','noticia')!='noticia':draft=True
         if collection=='paginas':route=data.get('route')
         elif collection=='faq':route=f'/faq/#{slug}'
         elif collection=='parcerias':route=f'/transparencia/parcerias/{slug}/'
@@ -202,8 +203,15 @@ def collect_candidates(root: Path) -> list[dict]:
         if collection=='paginas':target=data.get('route') or page_map.get(slug,'')
         elif collection=='faq':target=f'/faq/#{slug}'
         elif collection=='parcerias':target=f'/transparencia/parcerias/{slug}/'
+        elif collection=='noticias' and data.get('editorialType')=='projeto':
+            ids=data.get('relatedProjects',[])
+            target=f'/projetos/{ids[0]}/' if len(ids)==1 else ''
+        elif collection=='noticias' and data.get('editorialType')=='edital':
+            ids=data.get('publicDocumentIds',[])
+            target=f'/documentos/{ids[0]}/' if len(ids)==1 else ''
         else:target=f'/{collection}/{slug}/'
-        result.append({'url_antiga':source,'url_nova':ORIGIN+target if target else '', 'titulo':data.get('title',''),'tipo':collection.rstrip('s'),'draft':data.get('draft',True) is not False,'origem':'colecao','evidencia':str(file.relative_to(root))})
+        kind=data.get('editorialType','noticia') if collection=='noticias' else collection.rstrip('s')
+        result.append({'url_antiga':source,'url_nova':ORIGIN+target if target else '', 'titulo':data.get('title',''),'tipo':kind,'draft':data.get('draft',True) is not False,'origem':'colecao','evidencia':str(file.relative_to(root))})
     for row in read_csv(root/'docs/11_REDIRECIONAMENTOS_PRIORITARIOS.csv'):
         result.append({'url_antiga':row['url_antiga'],'url_nova':row['url_futura_proposta'],'titulo':'','tipo':'pagina','origem':'proposta','evidencia':'docs/11_REDIRECIONAMENTOS_PRIORITARIOS.csv'})
     for row in read_csv(root/'docs/10_URLS_EXTRAIDAS_CAPTURAS.csv'):

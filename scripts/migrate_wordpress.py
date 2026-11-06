@@ -224,7 +224,11 @@ def parse_wxr(data: bytes) -> list[dict]:
             except ValueError:
                 pass
         if kind == 'post':
-            frontmatter['categories'] = list(dict.fromkeys(clean_scalar(c.text or '') for c in item.findall('category') if c.get('domain') == 'category'))
+            categories = [c for c in item.findall('category') if c.get('domain') == 'category']
+            frontmatter['categories'] = list(dict.fromkeys(clean_scalar(c.text or '') for c in categories))
+            frontmatter['categorySlugs'] = list(dict.fromkeys(slugify(c.get('nicename') or c.text or '') for c in categories))
+            source_categories = set(frontmatter['categorySlugs']) | {slugify(name) for name in frontmatter['categories']}
+            frontmatter['editorialType'] = 'projeto' if 'projetos' in source_categories else 'edital' if 'edital' in source_categories else 'noticia'
             frontmatter['relatedProjects'] = []
             frontmatter['relatedPartnerships'] = []
         drafts.append({'collection': COLLECTIONS[kind], 'slug': slug, 'frontmatter': frontmatter, 'body': body})

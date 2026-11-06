@@ -43,7 +43,8 @@ test('paginação de notícias permanece operável sem JavaScript',async ({brows
   const page=await context.newPage();
   await page.goto('http://127.0.0.1:4323/noticias/');
   await expect(page.locator('[data-news-item]:visible')).toHaveCount(12);
-  await page.getByRole('link',{name:'Página 3 de notícias',exact:true}).click();
-  await expect(page.locator('[data-news-item]:visible')).toHaveCount(3);
+  await page.getByRole('link',{name:'Página 2 de notícias',exact:true}).click();
+  await expect(page.locator('[data-news-item]:visible')).toHaveCount(12);
+  await expect(page.getByRole('link',{name:'Página 3 de notícias',exact:true})).toHaveCount(0);
   await context.close();
 });

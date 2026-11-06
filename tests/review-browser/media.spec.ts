@@ -14,12 +14,21 @@ test('lupa funciona na revisão local usando o índice público sem incluir rasc
   await expect(page.locator('pagefind-modal pagefind-results a')).toHaveCount(0);
 });
 
-test('notícias locais exibem 27 entradas, 24 capas e a galeria recuperada', async ({page, request}) => {
+test('notícias locais exibem 24 matérias e 23 capas, preservando os outros posts em seus destinos', async ({page, request}) => {
   const requests: string[] = [];
   page.on('request', req => requests.push(req.url()));
   await page.goto('/noticias/');
-  await expect(page.locator('.news-card')).toHaveCount(27);
-  await expect(page.locator('.news-card-image img')).toHaveCount(24);
+  await expect(page.locator('.news-card')).toHaveCount(24);
+  await expect(page.locator('.news-card-image img')).toHaveCount(23);
+  await expect(page.locator('#news-category option[value="Projetos"],#news-category option[value="Edital"]')).toHaveCount(0);
+  for (const slug of ['raias-do-amanha','festival-das-minas','edital-de-cotacao-eletronica-001-2026']) {
+    await expect(page.locator(`.news-card a[href="/noticias/${slug}/"]`)).toHaveCount(0);
+    expect((await request.get(`/noticias/${slug}/`)).status()).toBe(404);
+  }
+  await page.goto('/revisao/');
+  await expect(page.locator('main a[href="/projetos/festival-das-minas/"]')).toBeVisible();
+  await expect(page.locator('main a[href="/projetos/raias-do-amanha/"]')).toBeVisible();
+  await expect(page.locator('main a[href="/documentos/edital-de-cotacao-eletronica-001-2026/"]')).toHaveCount(2);
   await expect(page.locator('.review-banner')).toBeVisible();
   await page.goto('/noticias/instituto-fluir-firma-parceria-com-a-flow-esportes-para-realizacao-das-corridas-food-run-ate-2027/');
   await expect(page.locator('.news-cover img')).toBeVisible();
@@ -61,8 +70,8 @@ test('transparência local lista os 29 documentos e abre cada PDF com o hash da 
     expect(detail.status(),slug).toBe(200);
   }
   expect((await request.get('/revisao/arquivos/documentos/inexistente.pdf')).status()).toBe(404);
-  await page.goto('/noticias/edital-de-cotacao-eletronica-001-2026/');
-  await expect(page.locator('article a[href="/documentos/edital-de-cotacao-eletronica-001-2026/"]')).toBeVisible();
+  await page.goto('/documentos/edital-de-cotacao-eletronica-001-2026/');
+  await expect(page.getByRole('link',{name:'Abrir documento PDF'})).toBeVisible();
 });
 
 test('notícias, galeria e catálogo permanecem legíveis em mobile e passam nas regras axe selecionadas', async ({page}) => {

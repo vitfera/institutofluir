@@ -29,7 +29,8 @@ for (const [collection,route] of [['noticias','noticias'],['documentos','documen
   for (const name of await readdir(`src/content/${collection}`)) {
     if (!name.endsWith('.md')) continue;
     const source = await readFile(`src/content/${collection}/${name}`,'utf8');
-    if (/^draft:\s*true\s*$/m.test(source)) assert(!await exists(join(root,route,name.slice(0,-3),'index.html')), `Rascunho publicado: ${name}`);
+    const nonNews=collection === 'noticias' && /^editorialType:\s*["']?(?:projeto|edital)["']?\s*$/m.test(source);
+    if (/^draft:\s*true\s*$/m.test(source) || nonNews) assert(!await exists(join(root,route,name.slice(0,-3),'index.html')), `Rascunho ou post fora de Notícias publicado nessa rota: ${name}`);
   }
 }
 const htmlFiles = all.filter(file => file.endsWith('.html') && !file.includes('/pagefind/'));
@@ -55,6 +56,6 @@ assert(rss.includes('<rss version="2.0"') && rss.includes('<language>pt-BR</lang
 for (const name of await readdir('src/content/noticias')) {
   if (!name.endsWith('.md')) continue;
   const source=await readFile(`src/content/noticias/${name}`,'utf8');
-  if (/^draft:\s*true\s*$/m.test(source)) assert(!rss.includes(`/noticias/${name.slice(0,-3)}/`),'Notícia pendente no RSS');
+  if (/^draft:\s*true\s*$/m.test(source) || /^editorialType:\s*["']?(?:projeto|edital)["']?\s*$/m.test(source)) assert(!rss.includes(`/noticias/${name.slice(0,-3)}/`),'Rascunho ou post fora de Notícias no RSS');
 }
 console.log(`Artefato verificado: ${htmlFiles.length} HTMLs, links locais, contato único, sitemap, Pagefind e exclusão de rascunhos.`);

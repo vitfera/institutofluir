@@ -10,8 +10,9 @@ e as verificações humanas listadas abaixo continuam pendentes.
 ## O que está disponível para conferir
 
 - http://127.0.0.1:4321/ — home com projetos, notícias e parceiros em revisão.
-- /noticias/ — 27 registros, 12 por página, filtros globais por categoria/ano,
-  URLs de paginação e navegação sem JavaScript.
+- /noticias/ — 24 matérias, em duas páginas de 12, com filtros globais por
+  categoria/ano e navegação sem JavaScript. Os dois posts de Projetos e o
+  Edital estão ligados às respectivas páginas de projeto e ficha documental.
 - /faq/ — seis respostas originais disponíveis na revisão local.
 - /institucional/historia/, /institucional/cultura/, /institucional/equipe/ e
   /institucional/governanca/ — fontes
@@ -41,6 +42,12 @@ O QA de navegador passou em 131 verificações, além das suítes Playwright e d
 publicação isolada com dados sintéticos. Foram corrigidos favicon ausente,
 botão de fechar oculto e hierarquia de subtítulos. A ficha sintética MROSC e a
 ficha documental passaram nas regras axe selecionadas e em largura de 375 px.
+
+Após essa rodada, foi corrigida a classificação por categoria: o acervo de
+27 posts contém 24 matérias, dois projetos e um edital. A seleção foi repetida
+nos sete testes de revisão, seis do site estático e publicação sintética,
+incluindo exclusão de projetos/editais do RSS e das rotas de notícia.
+Ver [classificação individual](migracao/CLASSIFICACAO_POSTS.md).
 
 Evidências e limites: [QA_ACESSIBILIDADE.md](QA_ACESSIBILIDADE.md),
 [QA_PERFORMANCE.md](QA_PERFORMANCE.md) e [VERIFICACAO_LOCAL.md](VERIFICACAO_LOCAL.md).

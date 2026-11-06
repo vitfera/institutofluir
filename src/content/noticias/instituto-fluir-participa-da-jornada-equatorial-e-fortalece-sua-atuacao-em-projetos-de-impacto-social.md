@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/social/instituto-fluir-participa-da-jo
 wordpressId: "5446"
 date: "2025-05-06T16:48:37"
 categories: ["Social"]
+categorySlugs: ["social"]
+editorialType: "noticia"
 relatedProjects: []
 relatedPartnerships: []
 gallery: []

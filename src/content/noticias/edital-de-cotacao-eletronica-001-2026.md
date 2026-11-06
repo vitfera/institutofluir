@@ -6,6 +6,8 @@ sourceUrl: "https://institutofluir.org.br/edital/edital-de-cotacao-eletronica-00
 wordpressId: "6770"
 date: "2026-07-13T22:58:42"
 categories: ["Edital"]
+categorySlugs: ["edital"]
+editorialType: "edital"
 relatedProjects: []
 relatedPartnerships: []
 publicDocumentIds: ["edital-de-cotacao-eletronica-001-2026"]

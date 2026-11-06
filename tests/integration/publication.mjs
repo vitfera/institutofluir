@@ -149,7 +149,7 @@ async function addFixtures(tempRoot) {
   await writeFile(join(tempRoot, 'public', routes.pdf.slice(1)), minimalPdf(), { flag: 'wx' });
   const imageRoot = join(tempRoot, 'src/assets/noticias');
   await mkdir(imageRoot, {recursive:true});
-  for (const [key, color] of [['fixture-capa','#284460'],['fixture-galeria','#00a6a2'],['fixture-projeto','#f6a42b']]) {
+  for (const [key, color] of [['fixture-capa','#284460'],['fixture-galeria','#00a6a2'],['fixture-projeto','#f6a42b'],['fixture-post-projeto','#f6a42b']]) {
     const image = sharp({create:{width:1200,height:800,channels:3,background:color}});
     await image.clone().webp().toFile(join(imageRoot, `${key}.webp`));
     await image.clone().resize({width:640}).webp().toFile(join(imageRoot, `${key}-640.webp`));
@@ -159,6 +159,15 @@ async function addFixtures(tempRoot) {
     publishedAt:'2026-08-02T12:00:00Z',
     cover:'/imagens/noticias/fixture-capa.webp',coverAlt:'Imagem sintética sem pessoas.',coverWidth:1200,coverHeight:800,
     gallery:[{src:'/imagens/noticias/fixture-galeria.webp',alt:'Segunda imagem sintética sem pessoas.',width:1200,height:800}],
+  });
+  await writeFixture(tempRoot,'noticias','post-projeto-sintetico',{
+    title:'Dossiê sintético fora de Notícias',description:disclaimer,draft:false,
+    categories:['Projetos'],categorySlugs:['projetos'],editorialType:'projeto',relatedProjects:['projeto-sintetico'],
+    cover:'/imagens/noticias/fixture-post-projeto.webp',coverAlt:'Capa exclusiva do post de projeto sintético',coverWidth:1200,coverHeight:800,
+  });
+  await writeFixture(tempRoot,'noticias','post-edital-sintetico',{
+    title:'Edital sintético fora de Notícias',description:disclaimer,draft:false,
+    categories:['Edital'],categorySlugs:['edital'],editorialType:'edital',publicDocumentIds:['documento-sintetico'],
   });
 }
 
@@ -237,6 +246,15 @@ async function assertRoutes(dist) {
     assert.equal(image.subarray(8,12).toString(),'WEBP','WebP estático ausente ou inválido');
   }
   const sitemap = await readFile(join(dist, 'sitemap-0.xml'), 'utf8');
+  const feed=await readFile(join(dist,'rss.xml'),'utf8');
+  const listing=await readFile(join(dist,'noticias/index.html'),'utf8');
+  const home=await readFile(join(dist,'index.html'),'utf8');
+  for (const slug of ['post-projeto-sintetico','post-edital-sintetico']) {
+    assert(![sitemap,feed,listing,home].some(source => source.includes(`/noticias/${slug}/`)),'Projeto/edital entrou na distribuição de notícias');
+    await assert.rejects(readFile(join(dist,'noticias',slug,'index.html')),{code:'ENOENT'});
+  }
+  for (const file of ['fixture-post-projeto.webp','fixture-post-projeto-640.webp'])
+    await assert.rejects(readFile(join(dist,'imagens/noticias',file)),{code:'ENOENT'});
   assert.ok(sitemap.includes(routes.partnership) && sitemap.includes(routes.document), 'Sitemap não contém as fichas sintéticas');
   return Object.keys(pages).length;
 }

@@ -68,6 +68,18 @@ Responsável: direção administrativa. Os campos de endereço e horário depend
 
 Responsáveis: direção para missão, história, equipe e mandato; contabilidade/jurídico para a declaração institucional e sua aplicabilidade.
 
+## Parceiros — apresentação e conferência
+
+Textos de apresentação revisados em 07/11/2026 para descrever a atuação e a
+cooperação de cada organização. A proveniência permanece nos metadados; as
+pendências editoriais ficam neste relatório. Os dois registros continuam em
+rascunho, com conferência do vínculo pendente.
+
+- Flow Esportes: confirmar vigência e apresentação atual da parceria Food Run.
+  Fonte: [notícia recuperada](../src/content/noticias/instituto-fluir-firma-parceria-com-a-flow-esportes-para-realizacao-das-corridas-food-run-ate-2027.md).
+- Rede Mapas: confirmar a participação e o escopo atual da cooperação.
+  Fonte: [notícia recuperada](../src/content/noticias/instituto-fluir-integra-e-fortalece-a-rede-mapas.md).
+
 ## Decisões preparadas para validação final
 
 1. Resolver os dois fragmentos de projeto preservando `/projetos/raias-do-amanha/` e `/projetos/festival-das-minas/`; não fazer redirect dessas URLs para notícias.

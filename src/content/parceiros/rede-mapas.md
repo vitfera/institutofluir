@@ -1,6 +1,6 @@
 ---
 title: Rede Mapas
-description: Rede de mapeamento colaborativo mencionada nas notícias do Instituto.
+description: Tecnologias abertas para o mapeamento e a gestão cultural.
 draft: true
 category: cooperacao
 sourceUrl: "https://institutofluir.org.br/cultura/instituto-fluir-integra-e-fortalece-a-rede-mapas/"
@@ -9,5 +9,6 @@ verifiedAt: null
 verificationSource: null
 ---
 
-A relação com a Rede Mapas está documentada em notícia do acervo. A apresentação
-institucional atual depende da conferência do vínculo.
+A Rede Mapas reúne organizações que desenvolvem e apoiam tecnologias abertas
+para o mapeamento e a gestão cultural. A colaboração com o Instituto Fluir
+envolve suporte técnico e formação para o uso dessas ferramentas.

@@ -106,3 +106,8 @@ Scripts adicionais: `npm run test:deploy`, `npm run test:urls`,
 O QA completo usa preview em 4325 e dev em 4321, com evidências em .cache/qa/.
 O transporte cPanel está desabilitado por padrão; ver OPERACAO_CPANEL.md.
 O guia de conferência pelo responsável está em VALIDACAO_LOCAL_FINAL.md.
+
+O botão Libras é global e usa o VLibras oficial somente ao ser acionado.
+Não é necessário instalar o plugin WordPress ou um pacote npm. Os testes de
+`tests/browser/libras.spec.ts` usam um contrato sintético do provedor; o ensaio
+do serviço real e seus limites estão em INTEGRACAO_VLIBRAS.md.

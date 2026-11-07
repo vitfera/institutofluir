@@ -39,6 +39,10 @@
 - PDFs: catalogação e auditoria de acessibilidade. **O fato de haver um link para PDF não torna seu conteúdo acessível**. Preferir PDFs com texto selecionável e marcações estruturais; disponibilizar conteúdo HTML equivalente quando necessário, sobretudo para documentos essenciais.
 - Em conteúdos sobre crianças/adolescentes: publicar somente imagens autorizadas e revisar dados pessoais conforme LGPD.
 - Incluir página `/acessibilidade/` com compromisso, recursos presentes, limitações conhecidas e canal de contato para pedidos de formato acessível; não declarar conformidade total antes de testar.
+- Manter o botão flutuante **Libras** no desktop e mobile, conforme solicitação
+  de 07/11/2026, integrado ao VLibras oficial e operável por teclado. Preservar
+  ajuda em falhas e instruções sem JavaScript. A ferramenta não substitui a
+  homologação descrita abaixo. Ver `docs/INTEGRACAO_VLIBRAS.md`.
 
 ### Testes e aceite
 

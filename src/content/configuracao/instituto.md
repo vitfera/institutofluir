@@ -96,6 +96,12 @@ ui:
   footerLegal: Instituto Fluir
   privacy: Privacidade
   accessibility: Acessibilidade
+  libras: Libras
+  librasOpen: Traduzir para Libras com VLibras
+  librasLoading: Carregando o tradutor de Libras…
+  librasUnavailable: O tradutor de Libras está indisponível no momento. Tente novamente.
+  librasHelp: Recursos de acessibilidade
+  librasDismiss: Fechar aviso
   faq: Perguntas frequentes
   cnpj: CNPJ
   back: Voltar

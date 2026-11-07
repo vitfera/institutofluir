@@ -1,0 +1,54 @@
+---
+import { getInstitute } from '../lib/content';
+import Icon from './Icon.astro';
+const {ui}=await getInstitute();
+---
+<aside class="libras-control vlibras-ignore" data-pagefind-ignore aria-label={ui.accessibility}>
+  <div class="libras-feedback" data-libras-error hidden>
+    <p role="status" aria-live="polite" data-libras-status></p>
+    <a href="/acessibilidade/#libras">{ui.librasHelp}</a>
+    <button type="button" class="libras-dismiss" aria-label={ui.librasDismiss}>×</button>
+  </div>
+  <a class="libras-launcher" data-libras-fallback href="/acessibilidade/#libras" aria-label={ui.librasOpen}><Icon name="accessibility" /><span>{ui.libras}</span></a>
+  <button type="button" class="libras-launcher" data-libras-launcher aria-label={ui.librasOpen} data-loading={ui.librasLoading} data-unavailable={ui.librasUnavailable} hidden><Icon name="accessibility" /><span>{ui.libras}</span></button>
+</aside>
+<script>
+  import { openVlibras, manageVlibrasFocus } from '../lib/vlibras';
+  const launcher=document.querySelector<HTMLButtonElement>('[data-libras-launcher]')!;
+  const fallback=document.querySelector<HTMLElement>('[data-libras-fallback]')!;
+  const feedback=document.querySelector<HTMLElement>('[data-libras-error]')!;
+  const status=document.querySelector<HTMLElement>('[data-libras-status]')!;
+  let busy=false;
+  launcher.hidden=false;fallback.hidden=true;
+  launcher.addEventListener('click',async event=>{
+    if(busy) return;
+    const keyboard=event.detail===0;
+    busy=true;launcher.setAttribute('aria-busy','true');launcher.setAttribute('aria-disabled','true');
+    feedback.hidden=true;status.textContent=launcher.dataset.loading!;
+    try {
+      const root=await openVlibras();
+      manageVlibrasFocus(root,launcher);
+      const modal=root.shadowRoot?.querySelector('dialog[open],[role="dialog"][aria-modal="true"]');
+      if(keyboard && document.activeElement !== root && !modal)
+        root.shadowRoot?.querySelector<HTMLButtonElement>('button[aria-label="Fechar"]')?.focus();
+    } catch {
+      status.textContent=launcher.dataset.unavailable!;feedback.hidden=false;
+    } finally {
+      busy=false;launcher.removeAttribute('aria-busy');launcher.removeAttribute('aria-disabled');
+    }
+  });
+  document.querySelector('.libras-dismiss')!.addEventListener('click',()=>{feedback.hidden=true;launcher.focus();});
+</script>
+<style>
+  .libras-control { position:fixed; right:max(1rem,env(safe-area-inset-right)); bottom:max(1rem,env(safe-area-inset-bottom)); z-index:30; display:flex; flex-direction:column; align-items:flex-end; gap:.75rem; }
+  .libras-launcher { display:inline-flex; align-items:center; justify-content:center; gap:.45rem; min-width:48px; min-height:48px; padding:.65rem .85rem; border:1px solid white; border-radius:.65rem; color:white; background:#1351b4; box-shadow:0 3px 14px #20364d30; font-size:.875rem; font-weight:600; text-decoration:none; cursor:pointer; }
+  .libras-launcher:hover { background:#0c377b; }
+  .libras-launcher:focus-visible { outline:3px solid white; outline-offset:1px; box-shadow:0 0 0 5px var(--ink); }
+  .libras-launcher[aria-busy=true] { cursor:progress; }
+  .libras-feedback { position:relative; max-width:min(20rem,calc(100vw - 2rem)); background:white; border:1px solid var(--line); border-radius:.5rem; padding:1rem 2.75rem 1rem 1rem; box-shadow:0 4px 20px #20364d20; font-size:.875rem; }
+  .libras-feedback p { margin-bottom:.5rem; }
+  .libras-feedback a { display:inline-flex; align-items:center; min-height:44px; color:var(--teal); }
+  .libras-dismiss { position:absolute; right:0; top:0; width:44px; height:44px; border:0; background:transparent; font-size:1.5rem; color:var(--ink); }
+  :global(.site-footer) { padding-bottom:6rem; }
+  :global(html) { scroll-padding-bottom:6rem; }
+</style>

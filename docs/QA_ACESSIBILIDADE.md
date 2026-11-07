@@ -1,5 +1,13 @@
 # QA de responsividade, navegação e acessibilidade
 
+Atualização de 07/11/2026: botão Libras global restaurado. Dez testes do build,
+sete de revisão e publicação sintética passaram; o serviço oficial abriu e
+fechou em localhost, com retorno de foco. Os testes do controle local incluem
+320/375/1440 px, ausência de rede externa antes do clique, falha/nova tentativa
+e acesso sem JavaScript. Escopo, fontes e limites em
+[INTEGRACAO_VLIBRAS.md](INTEGRACAO_VLIBRAS.md). A rodada ampliada abaixo continua
+sendo um registro de 06/11 e não equivale à homologação manual completa.
+
 Atualização após a rodada abaixo: a classificação por categoria separou o
 acervo em 24 matérias, dois posts de Projetos e um Edital. Sete testes de revisão
 e seis do site estático foram repetidos, incluindo imagens, destinos, duas

@@ -102,3 +102,18 @@ recursos complementares constam em [STATUS_IMPLEMENTACAO.md](STATUS_IMPLEMENTACA
 Eles não alteram os critérios de aprovação editorial ou homologação manual.
 O aceite local do responsável continua pendente; staging e hospedagem serão
 tratados depois desse aceite. Não houve push, deploy ou substituição do WordPress.
+
+## Restauração do VLibras — solicitação de 07/11/2026
+
+Restaurar o recurso presente no plugin WordPress `vlibras-widget`, conforme
+pedido do responsável. Botão flutuante Libras em todas as páginas, com nome
+acessível, foco visível, alvo mínimo de 44 px e funcionamento em desktop/mobile.
+Carregar o script oficial somente ao acionar o botão; preservar ajuda visível
+em falhas e um link para instruções quando JavaScript estiver desativado.
+
+A integração usa a versão atual documentada pelo projeto VLibras, sem PHP,
+backend ou cópia dos avatares para o repositório. Textos da interface ficam no
+Markdown de configuração. Atualizar acessibilidade/privacidade e conferir o
+serviço real, além de testar offline o contrato de integração, falha, repetição,
+teclado e reflow. A ferramenta oferece tradução automática para Libras; sua
+presença não declara homologação WCAG nem substitui os testes manuais pendentes.

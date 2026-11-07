@@ -1,6 +1,6 @@
 # Validação local final
 
-Estado em 06/11/2026. O responsável definiu staging e hospedagem somente depois
+Estado em 07/11/2026. O responsável definiu staging e hospedagem somente depois
 da validação local. Não houve push, publicação, alteração de DNS ou do WordPress.
 
 Este guia acompanha o [plano de implementação local](PLANO_IMPLEMENTACAO_LOCAL.md),
@@ -10,6 +10,8 @@ e as verificações humanas listadas abaixo continuam pendentes.
 ## O que está disponível para conferir
 
 - http://127.0.0.1:4321/ — home com projetos, notícias e parceiros em revisão.
+- Botão **Libras**, fixo no canto inferior direito em todas as páginas: abre
+  o VLibras oficial. Sem JavaScript, leva às instruções de acessibilidade.
 - /noticias/ — 24 matérias, em duas páginas de 12, com filtros globais por
   categoria/ano e navegação sem JavaScript. Os dois posts de Projetos e o
   Edital estão ligados às respectivas páginas de projeto e ficha documental.
@@ -48,6 +50,12 @@ Após essa rodada, foi corrigida a classificação por categoria: o acervo de
 nos sete testes de revisão, seis do site estático e publicação sintética,
 incluindo exclusão de projetos/editais do RSS e das rotas de notícia.
 Ver [classificação individual](migracao/CLASSIFICACAO_POSTS.md).
+
+A restauração do VLibras acrescentou quatro testes do controle local: dez
+testes do site estático passaram, além dos sete de revisão e da publicação
+sintética. A interface oficial abriu e fechou em localhost, com retorno de foco;
+isso não comprova tradução linguística nem conformidade integral. Detalhes em
+[INTEGRACAO_VLIBRAS.md](INTEGRACAO_VLIBRAS.md).
 
 Evidências e limites: [QA_ACESSIBILIDADE.md](QA_ACESSIBILIDADE.md),
 [QA_PERFORMANCE.md](QA_PERFORMANCE.md) e [VERIFICACAO_LOCAL.md](VERIFICACAO_LOCAL.md).

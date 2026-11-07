@@ -1,6 +1,6 @@
 # Estado do projeto — Instituto Fluir
 
-Atualizado em 06/11/2026, após a conferência técnica local. O aceite final pelo
+Atualizado em 07/11/2026, após a conferência técnica local. O aceite final pelo
 responsável continua pendente.
 Staging e hospedagem ficam para depois da validação local, por decisão do responsável.
 
@@ -15,6 +15,9 @@ Coleções: configuração, páginas, projetos, notícias, FAQ, documentos, parc
 parceiros e indicadores. Nenhum backend de produção foi introduzido.
 
 - Home, navegação mobile/desktop, Projetos no primeiro nível e contato único.
+- Botão Libras fixo em todas as páginas, integrado ao VLibras oficial sob
+  demanda; teclado, ajuda em falhas e instruções sem JavaScript. Ver
+  [integração e evidências](INTEGRACAO_VLIBRAS.md).
 - Acervo importado: 27 posts, classificados pelas categorias em 24 matérias,
   dois posts de Projetos e um Edital. Notícias tem 23 capas, 11 imagens de
   galeria, duas páginas de 12, filtros globais por categoria/ano, histórico de
@@ -62,6 +65,12 @@ de notícias, passaram 28 testes Node, 28 de migração, 13 de URLs, sete de rev
 seis do site estático e publicação sintética. Foram corrigidos favicon,
 fechamento da busca, hierarquia de subtítulos e parágrafos WordPress.
 Ver [classificação dos posts](migracao/CLASSIFICACAO_POSTS.md).
+
+Em 07/11, a restauração do VLibras passou no check, nos 28 testes Node, build,
+verificadores, dez testes do site estático, sete de revisão e publicação
+sintética. A abertura e o fechamento do serviço real foram conferidos em
+localhost. A tradução linguística e a homologação manual completa não foram
+atestadas por essa integração.
 
 Mapa de 161 URLs consolidado, com conflitos dos dois projetos resolvidos pela
 preservação da rota de projeto. Inscrições ficam retidas para homologação do

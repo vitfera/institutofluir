@@ -144,6 +144,6 @@ encerramento silencioso do wrapper foi reproduzido localmente. O diagnóstico
 seguinte no servidor registrou `SIGILL`; a VM expõe CPU QEMU sem AVX/AVX2.
 Pagefind 1.6.0 reproduziu o sinal em CPU Nehalem emulada, e 1.5.2 executou e
 indexou as 21 páginas nesse mesmo ambiente. Fixar 1.5.2 em package.json/lockfile,
-preservando o runner e conferindo a busca no navegador. A subida corrigida no
-servidor do responsável continua pendente de confirmação. Evidências em
+preservando o runner e conferindo a busca no navegador. Em 09/11, o responsável
+confirmou pelo chat que a execução corrigida no servidor funcionou. Evidências em
 [DESENVOLVIMENTO.md](DESENVOLVIMENTO.md#falha-após-o-build-do-astro).

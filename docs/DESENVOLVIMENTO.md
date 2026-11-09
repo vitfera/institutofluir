@@ -140,8 +140,12 @@ diagnósticos, 31 testes Node, dez testes de navegador e publicação sintética
 com busca concluídos. Os builds macOS e Linux geraram 23 páginas e indexaram 21;
 o verificador do artefato passou e o serviço Docker subiu saudável na porta 3018.
 Os arquivos de runtime e Component UI da busca responderam HTTP 200. A revisão
-estática não encontrou problemas acionáveis. A subida com a versão compatível
-no servidor do responsável ainda precisa ser confirmada.
+estática não encontrou problemas acionáveis. Em 09/11, o responsável confirmou
+que a execução no servidor funcionou após a correção. A confirmação veio pelo
+chat; não houve inspeção remota pelo agente.
+
+Para aplicar a mesma preparação em outro repositório, use o
+[prompt reutilizável](PROMPT_DOCKER_OUTRO_PROJETO.md), ajustando domínio e porta.
 
 Referências oficiais das versões comparadas: [Pagefind 1.6.0](https://github.com/Pagefind/pagefind/releases/tag/v1.6.0)
 e [Pagefind 1.5.2](https://github.com/Pagefind/pagefind/releases/tag/v1.5.2).

@@ -31,6 +31,52 @@ pelos schemas. A passagem para draft: false não substitui aprovação instituci
 Os commits são locais e organizados por etapa. Push, CI e deploy serão feitos
 em ciclos posteriores; o WordPress atual permanece preservado.
 
+## Docker Compose — porta 3018
+
+Com Docker e Docker Compose disponíveis, na raiz do projeto:
+
+```bash
+docker compose up --build -d --wait
+```
+
+Abra http://localhost:3018. O serviço `app` executa o Astro em modo de
+desenvolvimento, incluindo os conteúdos em revisão. A porta 3018 fica vinculada
+ao localhost; o Astro escuta na porta 4321 dentro do contêiner.
+
+A imagem usa Node 26.13.0, `npm ci` e um build inicial para gerar a busca
+Pagefind. As dependências e os diretórios `.astro/` e `dist/` ficam no contêiner.
+Somente `src/`, `public/` e as duas configurações Astro/TypeScript são montados
+para leitura; edições feitas no host aparecem na prévia local.
+
+O contexto de build usa uma lista explícita de arquivos permitidos. Backup
+WordPress, XML bruto, Git, credenciais e dependências do host ficam de fora.
+Os arquivos selecionados em `src/assets/` continuam disponíveis para revisão.
+Este Compose atende à validação local; a publicação continua sendo o build
+estático no cPanel.
+
+Comandos de operação:
+
+```bash
+docker compose ps
+docker compose logs -f app
+docker compose exec app npm run build
+docker compose down
+```
+
+O build dentro do contêiner atualiza o índice público da busca após alterações
+editoriais. Para mudanças nas dependências ou no Dockerfile, repita o comando
+de subida com `--build`. O Compose não altera o WordPress ou o servidor nativo
+que já estiver na porta 4321.
+
+Verificado em 09/11/2026: `docker compose config`, build da imagem e subida
+com healthcheck saudável. O navegador acessou a porta 3018, exibiu as 24
+matérias em revisão, pesquisou Raias do Amanhã, abriu um PDF e encontrou o
+botão Libras, sem erros de JavaScript. O contêiner executou Node 26.13.0 com
+UID 1000; WordPress, Git e XML bruto estavam ausentes da imagem.
+
+Referências: [serviços e portas do Compose](https://docs.docker.com/reference/compose-file/services/)
+e [contexto de build e dockerignore](https://docs.docker.com/build/concepts/context/).
+
 ## Revisão local dos rascunhos
 
 Com npm run dev, notícias e documentos recuperados aparecem também em

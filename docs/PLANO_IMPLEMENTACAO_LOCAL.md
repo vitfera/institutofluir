@@ -117,3 +117,15 @@ Markdown de configuração. Atualizar acessibilidade/privacidade e conferir o
 serviço real, além de testar offline o contrato de integração, falha, repetição,
 teclado e reflow. A ferramenta oferece tradução automática para Libras; sua
 presença não declara homologação WCAG nem substitui os testes manuais pendentes.
+
+## Docker Compose — solicitação de 09/11/2026
+
+Disponibilizar a revisão local pelo Compose na porta 3018 do host, mapeada
+para a porta 4321 do Astro no contêiner. Manter Node 26.13.0, instalação por
+lockfile e build inicial para a busca Pagefind. Executar como usuário `node`,
+com fontes montadas para leitura e dependências próprias da imagem.
+
+O contexto permite apenas os arquivos da aplicação; WordPress, XML bruto,
+Git e credenciais ficam de fora. Essa configuração é de desenvolvimento local;
+a publicação no cPanel continua estática. Comandos em
+[DESENVOLVIMENTO.md](DESENVOLVIMENTO.md#docker-compose--porta-3018).

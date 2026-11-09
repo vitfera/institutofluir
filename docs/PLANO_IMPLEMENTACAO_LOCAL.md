@@ -138,7 +138,12 @@ ambiente de homologação, sem alterar a URL institucional ou configurar
 túnel/DNS remotamente nesta preparação.
 
 Diagnóstico de 09/11: o build no servidor encerrou após o Astro sem mensagem
-do Pagefind. Registrar falhas de execução, sinal e código de saída do binário,
-sem alterar a versão, os parâmetros de indexação ou aceitar build sem busca.
-O encerramento silencioso do wrapper foi reproduzido localmente; a causa no
-servidor permanece pendente até executar o diagnóstico atualizado naquele host.
+do Pagefind. O primeiro ajuste passou a registrar falhas de execução, sinal e
+código de saída do binário, mantendo a versão para identificar a causa. O
+encerramento silencioso do wrapper foi reproduzido localmente. O diagnóstico
+seguinte no servidor registrou `SIGILL`; a VM expõe CPU QEMU sem AVX/AVX2.
+Pagefind 1.6.0 reproduziu o sinal em CPU Nehalem emulada, e 1.5.2 executou e
+indexou as 21 páginas nesse mesmo ambiente. Fixar 1.5.2 em package.json/lockfile,
+preservando o runner e conferindo a busca no navegador. A subida corrigida no
+servidor do responsável continua pendente de confirmação. Evidências em
+[DESENVOLVIMENTO.md](DESENVOLVIMENTO.md#falha-após-o-build-do-astro).

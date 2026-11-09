@@ -86,10 +86,43 @@ aceito nem busca desativada como alternativa.
 
 O wrapper npm do Pagefind 1.6.0 pode retornar código 1 sem mensagem quando o
 executável recebe um sinal ou não consegue iniciar. Essa saída vazia foi
-reproduzida com um executável temporário. Em 09/11, o servidor informado falhou
-após o Astro sem mostrar o início do Pagefind; a causa desse encerramento ainda
-depende do diagnóstico no próprio servidor. O aviso sobre a coleção vazia de
-indicadores também aparece no build local que conclui normalmente.
+reproduzida com um executável temporário. Em 09/11, o diagnóstico no servidor
+mostrou `SIGILL` ao iniciar o Pagefind 1.6.0. O `lscpu` enviado pelo responsável
+identifica uma VM KVM/Proxmox com CPU `QEMU Virtual CPU version 2.5+`, sem `avx`
+ou `avx2` nas flags. O modelo e os recursos do Xeon físico não foram confirmados.
+O aviso sobre a coleção vazia de indicadores também aparece nos builds que
+concluem normalmente.
+
+A comparação foi executada em contêiner temporário com QEMU user mode, CPU
+`Nehalem`, sem AVX/AVX2, sobre os mesmos 23 HTMLs da aplicação:
+
+| Binário Linux x64 oficial | `--version` | Indexação em português |
+| --- | --- | --- |
+| Pagefind 1.6.0 | `SIGILL`, sem saída | Não chega a iniciar |
+| Pagefind 1.5.2 | Retorno 0 | 21 páginas, 314 palavras, retorno 0 |
+
+O projeto fixa Pagefind **1.5.2**, inclusive os pacotes opcionais de plataforma
+no lockfile. Essa versão executou com a CPU limitada; a incompatibilidade foi
+reproduzida e a indexação comparada antes da alteração. Manter o teste com CPU
+limitada e os testes da interface ao atualizar o Pagefind. Não é preciso mudar
+a CPU da VM para aplicar essa correção no projeto. QEMU e suas ferramentas
+foram instalados somente na imagem temporária de diagnóstico.
+
+Para repetir a verificação em um ambiente Linux x64 descartável com `qemu-user`
+e as dependências instaladas (sem incluir QEMU na imagem da aplicação):
+
+```bash
+qemu-x86_64 -cpu Nehalem node_modules/@pagefind/linux-x64/bin/pagefind_extended --version
+qemu-x86_64 -cpu Nehalem node_modules/@pagefind/linux-x64/bin/pagefind_extended \
+  --site dist --output-path /tmp/fluir-pagefind-cpu-check \
+  --root-selector '[data-pagefind-body]' --force-language pt
+```
+
+Levar `package.json` e `package-lock.json` juntos ao servidor e reconstruir:
+
+```bash
+docker compose up --build -d --wait
+```
 
 Depois de atualizar os arquivos da aplicação no servidor, capture a etapa:
 
@@ -102,12 +135,18 @@ Enviar a saída que começa com `[Pagefind` e qualquer erro subsequente. O runne
 reutiliza o resolvedor da versão fixada do Pagefind, inclusive seus caminhos de
 binário por variável de ambiente; conferir essa integração ao atualizar o pacote.
 
-Validação do ajuste em 09/11: análise Astro/TypeScript sem diagnósticos, 31 testes
-Node e teste de publicação com busca concluídos. A imagem Linux gerou 23 páginas
-e indexou 21; o serviço subiu saudável na porta 3018. Um executável temporário
-interrompido por SIGTERM produziu a mensagem esperada no contêiner, com retorno 1.
-A revisão estática do ajuste não encontrou problemas acionáveis. Nenhum desses
-resultados confirma a causa ou a correção do encerramento no servidor remoto.
+Validação da correção em 09/11, com Pagefind 1.5.2: análise Astro/TypeScript sem
+diagnósticos, 31 testes Node, dez testes de navegador e publicação sintética
+com busca concluídos. Os builds macOS e Linux geraram 23 páginas e indexaram 21;
+o verificador do artefato passou e o serviço Docker subiu saudável na porta 3018.
+Os arquivos de runtime e Component UI da busca responderam HTTP 200. A revisão
+estática não encontrou problemas acionáveis. A subida com a versão compatível
+no servidor do responsável ainda precisa ser confirmada.
+
+Referências oficiais das versões comparadas: [Pagefind 1.6.0](https://github.com/Pagefind/pagefind/releases/tag/v1.6.0)
+e [Pagefind 1.5.2](https://github.com/Pagefind/pagefind/releases/tag/v1.5.2).
+A conclusão de compatibilidade vem da reprodução local, não de uma declaração
+dos requisitos de CPU nas notas de versão.
 
 Referências: [serviços e portas do Compose](https://docs.docker.com/reference/compose-file/services/)
 e [contexto de build e dockerignore](https://docs.docker.com/build/concepts/context/).

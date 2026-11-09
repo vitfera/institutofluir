@@ -7,6 +7,9 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
+  server: {
+    allowedHosts: ['institutofluir.victor.ferreira.nom.br'],
+  },
   integrations: [sitemap({ filter: page => !['/404', '/busca', '/revisao'].some(path => new URL(page).pathname.startsWith(path)) })],
   vite: { plugins: [tailwindcss()] },
 });

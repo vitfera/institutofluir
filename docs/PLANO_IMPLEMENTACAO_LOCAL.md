@@ -129,3 +129,10 @@ O contexto permite apenas os arquivos da aplicação; WordPress, XML bruto,
 Git e credenciais ficam de fora. Essa configuração é de desenvolvimento local;
 a publicação no cPanel continua estática. Comandos em
 [DESENVOLVIMENTO.md](DESENVOLVIMENTO.md#docker-compose--porta-3018).
+
+Complemento de 09/11: hostname de homologação informado como
+`institutofluir.victor.ferreira.nom.br`, com HTTPS no Cloudflare Tunnel e origem
+HTTP em `192.168.3.85:3018`. Publicar a porta 3018 na rede e liberar apenas esse
+hostname adicional no Astro. Manter rascunhos restritos pela autenticação do
+ambiente de homologação, sem alterar a URL institucional ou configurar
+túnel/DNS remotamente nesta preparação.

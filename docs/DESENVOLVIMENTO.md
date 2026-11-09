@@ -40,8 +40,9 @@ docker compose up --build -d --wait
 ```
 
 Abra http://localhost:3018. O serviço `app` executa o Astro em modo de
-desenvolvimento, incluindo os conteúdos em revisão. A porta 3018 fica vinculada
-ao localhost; o Astro escuta na porta 4321 dentro do contêiner.
+desenvolvimento, incluindo os conteúdos em revisão. A porta 3018 é publicada
+nas interfaces do host para permitir o acesso pela rede; o Astro escuta na
+porta 4321 dentro do contêiner.
 
 A imagem usa Node 26.13.0, `npm ci` e um build inicial para gerar a busca
 Pagefind. As dependências e os diretórios `.astro/` e `dist/` ficam no contêiner.
@@ -76,6 +77,52 @@ UID 1000; WordPress, Git e XML bruto estavam ausentes da imagem.
 
 Referências: [serviços e portas do Compose](https://docs.docker.com/reference/compose-file/services/)
 e [contexto de build e dockerignore](https://docs.docker.com/build/concepts/context/).
+
+### Domínio de homologação e Cloudflare Tunnel
+
+Destino informado pelo responsável: `http://192.168.3.85:3018`.
+No hostname publicado do Cloudflare Tunnel, configurar:
+
+| Campo | Valor |
+| --- | --- |
+| Hostname | `institutofluir.victor.ferreira.nom.br` |
+| Tipo de serviço | HTTP |
+| URL de origem | `192.168.3.85:3018` |
+| Endereço de acesso | `https://institutofluir.victor.ferreira.nom.br/` |
+
+O certificado público é atendido pelo Cloudflare. O conector do túnel precisa
+alcançar o IP `192.168.3.85` na porta TCP 3018, onde este Compose serve HTTP.
+Não apontar o serviço local para HTTPS, pois o contêiner não tem listener TLS.
+Em um túnel, o protocolo local é determinado pela URL de serviço, conforme a
+[documentação do Cloudflare](https://developers.cloudflare.com/tunnel/troubleshooting/https-origins/).
+
+`server.allowedHosts` libera exatamente esse domínio, além dos hosts locais
+que o Astro permite por padrão. Não foi habilitada a aceitação de qualquer
+hostname. O cliente de desenvolvimento usa WebSocket no mesmo domínio;
+o túnel deve preservar esse tráfego.
+
+A prévia inclui rascunhos: manter o hostname de homologação restrito com
+Cloudflare Access, conforme a proteção de staging prevista no projeto.
+`noindex` não substitui o controle de acesso. O domínio institucional,
+canonical e sitemap continuam apontando para `institutofluir.org.br`, e a
+prévia continua sem indexação. A publicação final no cPanel não foi alterada.
+
+Após levar os arquivos ao servidor, executar novamente:
+
+```bash
+docker compose up --build -d --wait
+```
+
+A preparação local não cria o hostname, não altera o túnel/DNS e não confirma
+o acesso remoto ao IP informado; essas ações dependem do servidor e do painel
+Cloudflare do responsável.
+
+Verificação local de 09/11: o hostname informado retornava 403 antes do ajuste
+e retornou 200 depois. Requisições com `Host: 192.168.3.85:3018` e localhost
+também retornaram 200; um hostname não autorizado permaneceu em 403. Isso
+valida a aceitação do cabeçalho no contêiner local, não o servidor remoto.
+O check Astro/TypeScript passou sem diagnósticos, a imagem foi reconstruída e
+o serviço ficou saudável. A prévia preservou `noindex` e a URL institucional.
 
 ## Revisão local dos rascunhos
 

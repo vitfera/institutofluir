@@ -11,6 +11,7 @@ COPY --chown=node:node package.json package-lock.json ./
 RUN npm ci
 
 COPY --chown=node:node astro.config.mjs tsconfig.json ./
+COPY --chown=node:node scripts/run-pagefind.mjs ./scripts/
 COPY --chown=node:node src/ ./src/
 COPY --chown=node:node public/ ./public/
 

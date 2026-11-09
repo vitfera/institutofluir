@@ -136,3 +136,9 @@ HTTP em `192.168.3.85:3018`. Publicar a porta 3018 na rede e liberar apenas esse
 hostname adicional no Astro. Manter rascunhos restritos pela autenticação do
 ambiente de homologação, sem alterar a URL institucional ou configurar
 túnel/DNS remotamente nesta preparação.
+
+Diagnóstico de 09/11: o build no servidor encerrou após o Astro sem mensagem
+do Pagefind. Registrar falhas de execução, sinal e código de saída do binário,
+sem alterar a versão, os parâmetros de indexação ou aceitar build sem busca.
+O encerramento silencioso do wrapper foi reproduzido localmente; a causa no
+servidor permanece pendente até executar o diagnóstico atualizado naquele host.

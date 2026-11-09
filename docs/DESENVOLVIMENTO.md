@@ -10,6 +10,7 @@ banco de dados ou servidor Node em produção. O artefato de publicação é dis
 - `npm run check`: análise dos componentes Astro e TypeScript.
 - `npm test`: testes de validação e publicação.
 - `npm run build`: geração estática seguida do índice Pagefind.
+- `npm run build:search`: regenera somente a busca a partir do `dist/` existente.
 - `npm run preview`: conferência local do artefato dist/.
 - `npm run test:review`: testes das notícias com imagens e dos PDFs no modo dev.
 - `npm run migrate:assets`: ajuda do importador seletivo de imagens/documentos.
@@ -74,6 +75,39 @@ com healthcheck saudável. O navegador acessou a porta 3018, exibiu as 24
 matérias em revisão, pesquisou Raias do Amanhã, abriu um PDF e encontrou o
 botão Libras, sem erros de JavaScript. O contêiner executou Node 26.13.0 com
 UID 1000; WordPress, Git e XML bruto estavam ausentes da imagem.
+
+### Falha após o build do Astro
+
+`npm run build` executa Astro e depois `npm run build:search`. O segundo comando
+usa o mesmo executável e os mesmos parâmetros do Pagefind, com um runner que
+registra plataforma, arquitetura, versão do Node, erro de execução, sinal ou
+código de saída. A falha continua interrompendo o build; não há índice parcial
+aceito nem busca desativada como alternativa.
+
+O wrapper npm do Pagefind 1.6.0 pode retornar código 1 sem mensagem quando o
+executável recebe um sinal ou não consegue iniciar. Essa saída vazia foi
+reproduzida com um executável temporário. Em 09/11, o servidor informado falhou
+após o Astro sem mostrar o início do Pagefind; a causa desse encerramento ainda
+depende do diagnóstico no próprio servidor. O aviso sobre a coleção vazia de
+indicadores também aparece no build local que conclui normalmente.
+
+Depois de atualizar os arquivos da aplicação no servidor, capture a etapa:
+
+```bash
+docker compose --progress plain build app > /tmp/fluir-build.log 2>&1
+tail -n 150 /tmp/fluir-build.log
+```
+
+Enviar a saída que começa com `[Pagefind` e qualquer erro subsequente. O runner
+reutiliza o resolvedor da versão fixada do Pagefind, inclusive seus caminhos de
+binário por variável de ambiente; conferir essa integração ao atualizar o pacote.
+
+Validação do ajuste em 09/11: análise Astro/TypeScript sem diagnósticos, 31 testes
+Node e teste de publicação com busca concluídos. A imagem Linux gerou 23 páginas
+e indexou 21; o serviço subiu saudável na porta 3018. Um executável temporário
+interrompido por SIGTERM produziu a mensagem esperada no contêiner, com retorno 1.
+A revisão estática do ajuste não encontrou problemas acionáveis. Nenhum desses
+resultados confirma a causa ou a correção do encerramento no servidor remoto.
 
 Referências: [serviços e portas do Compose](https://docs.docker.com/reference/compose-file/services/)
 e [contexto de build e dockerignore](https://docs.docker.com/build/concepts/context/).

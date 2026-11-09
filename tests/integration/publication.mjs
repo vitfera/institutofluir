@@ -270,7 +270,7 @@ try {
   await symlink(join(projectRoot, 'node_modules'), join(tempRoot, 'node_modules'), 'dir');
   await addFixtures(tempRoot);
   run('Astro build', join(projectRoot, 'node_modules', 'astro', 'bin', 'astro.mjs'), ['build'], tempRoot);
-  run('Pagefind', join(projectRoot, 'node_modules', 'pagefind', 'lib', 'runner', 'bin.cjs'),
+  run('Pagefind', join(projectRoot, 'scripts', 'run-pagefind.mjs'),
     ['--site', 'dist', '--root-selector', '[data-pagefind-body]', '--force-language', 'pt'], tempRoot);
   const dist = join(tempRoot, 'dist');
   const routeCount = await assertRoutes(dist);

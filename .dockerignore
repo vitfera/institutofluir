@@ -5,6 +5,8 @@
 !package-lock.json
 !astro.config.mjs
 !tsconfig.json
+!scripts/
+!scripts/run-pagefind.mjs
 !src/
 !src/**
 !public/

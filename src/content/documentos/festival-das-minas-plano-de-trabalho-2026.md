@@ -2,6 +2,7 @@
 title: "Plano de Trabalho — Festival das Minas 2026"
 description: "Ficha documental em revisão, vinculada ao cadastro de trabalho da parceria."
 draft: true
+section: chamamentos
 kind: "plano-de-trabalho"
 referenceYear: 2026
 file: null

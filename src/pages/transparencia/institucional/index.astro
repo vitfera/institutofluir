@@ -2,10 +2,10 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageIntro from '../../../components/PageIntro.astro';
 import DocumentCatalog from '../../../components/DocumentCatalog.astro';
-import { getInstitute, getDocumentsForView } from '../../../lib/content';
+import { getInstitute, getTransparencyDocumentsForView } from '../../../lib/content';
 import '../../../styles/projects.css';
 const { ui } = await getInstitute();
-const documents = (await getDocumentsForView()).filter(document => document.data.kind === 'institucional');
+const documents = (await getTransparencyDocumentsForView()).filter(document => document.data.kind === 'institucional');
 ---
 <BaseLayout title={ui.transparencyInstitutional} description={ui.institutionalTransparencyDescription}>
   <PageIntro title={ui.transparencyInstitutional} description={ui.institutionalTransparencyDescription} eyebrow={ui.transparencyEyebrow} />

@@ -8,6 +8,7 @@ cnpj: 45.574.799/0001-68
 navigation:
   - { label: Início, href: / }
   - { label: Projetos, href: /projetos/ }
+  - { label: Chamamentos, href: /chamamentos/ }
   - { label: Notícias, href: /noticias/ }
   - { label: Transparência, href: /transparencia/ }
   - { label: Contato, href: /contato/ }
@@ -89,6 +90,13 @@ ui:
   relatedProjects: Projetos relacionados
   relatedPartnerships: Parcerias relacionadas
   relatedDocuments: Documentos relacionados
+  calls: Chamamentos
+  callsDescription: Consulte editais e documentos dos chamamentos, organizados por projeto.
+  projectCalls: Chamamentos do projeto
+  projectCallsLink: Ver chamamentos dos projetos
+  generalCalls: Chamamentos gerais
+  undatedCalls: Sem ano de referência
+  emptyCalls: Os chamamentos serão disponibilizados após revisão e aprovação para publicação.
   footerTitle: Vamos conversar?
   footerDescription: Entre em contato com o Instituto Fluir.
   call: Ligar para o Instituto

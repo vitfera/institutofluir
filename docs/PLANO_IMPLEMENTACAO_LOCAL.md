@@ -159,9 +159,14 @@ Solicitação do responsável: um commit local por ajuste.
   página principal de Transparência, preservando suas URLs.
   Conferência em navegador: dois acessos principais e catálogo preservados;
   `/documentos/` e `/transparencia/relatorios/` continuam respondendo HTTP 200.
-- [ ] Criar Chamamentos como área geral, agrupada por projeto; retirar edital e
+- [x] Criar Chamamentos como área geral, agrupada por projeto; retirar edital e
   plano de trabalho de 2026 da listagem de Transparência. A organização editorial
   não altera o caráter de rascunho nem a aprovação pendente dos arquivos.
+  PDF do edital conferido: Festival das Minas / Termo 986985/2025 na página 1.
+  Resultado: 27 fichas em Transparência e duas em Chamamentos, com as 29 URLs e
+  hashes preservados. Check, 31 testes Node, build/verificador, oito testes de
+  revisão e 11 testes estáticos passaram. Build: 24 HTMLs, 22 páginas no Pagefind;
+  os dois documentos de chamamento continuam fora do artefato público.
 - [ ] Formatar Missão e Objetivos com títulos e sete itens numerados separados.
 - [ ] Rodapé: identificar o número como exclusivo para WhatsApp, abrir o WhatsApp
   ao clicar e acrescentar `contato@institutofluir.org.br`, confirmado pelo responsável.

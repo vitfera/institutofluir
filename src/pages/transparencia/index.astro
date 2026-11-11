@@ -3,10 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import Icon from '../../components/Icon.astro';
 import DocumentCatalog from '../../components/DocumentCatalog.astro';
-import { getInstitute, getDocumentsForView } from '../../lib/content';
+import { getInstitute, getTransparencyDocumentsForView } from '../../lib/content';
 import '../../styles/projects.css';
 const { ui, navigation } = await getInstitute();
-const documents = await getDocumentsForView();
+const documents = await getTransparencyDocumentsForView();
 const title = navigation.find(link => link.href === '/transparencia/')!.label;
 const doors = [{ title: ui.transparencyInstitutional, href: '/transparencia/institucional/', description: ui.documents }, { title: ui.partnerships, href: '/transparencia/parcerias/', description: ui.accountability }];
 ---

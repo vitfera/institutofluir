@@ -28,6 +28,17 @@ test('mobile mantém lupa visível e menu operável com Escape', async ({page}) 
   await menu.focus(); await page.keyboard.press('Escape'); await expect(menu).toHaveAttribute('aria-expanded','false'); await expect(menu).toBeFocused();
 });
 
+test('chamamentos públicos preservam a exclusão de documentos ainda em revisão', async ({page, request}) => {
+  await page.goto('/chamamentos/');
+  await expect(page.getByRole('heading',{name:'Chamamentos',exact:true})).toBeVisible();
+  await expect(page.locator('.empty-state')).toBeVisible();
+  await expect(page.locator('.document-catalog a')).toHaveCount(0);
+  for (const slug of ['edital-de-cotacao-eletronica-001-2026','festival-das-minas-plano-de-trabalho-2026']) {
+    expect((await request.get(`/documentos/${slug}/`)).status()).toBe(404);
+    expect((await request.get(`/revisao/arquivos/documentos/${slug}.pdf`)).status()).toBe(404);
+  }
+});
+
 test('home, projetos e transparência refluem entre 320 e 1440 pixels', async ({page}) => {
   for (const width of [320,375,768,1024,1440]) {
     await page.setViewportSize({width,height:900});

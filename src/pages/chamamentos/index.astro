@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import DocumentCatalog from '../../components/DocumentCatalog.astro';
+import { getInstitute, getCallsForView } from '../../lib/content';
+import '../../styles/projects.css';
+const { ui } = await getInstitute();
+const documents = await getCallsForView();
+const projects = (await getCollection('projetos', ({ data }) => import.meta.env.DEV || !data.draft))
+  .sort((a,b) => a.data.title.localeCompare(b.data.title, 'pt-BR'));
+const groups = projects.map(project => ({
+  id: project.id, title: project.data.title,
+  href: project.data.draft ? undefined : `/projetos/${project.id}/`,
+  documents: documents.filter(document => document.data.relatedProjects.includes(project.id)),
+})).filter(group => group.documents.length > 0);
+const general = documents.filter(document => document.data.relatedProjects.length === 0);
+if (general.length) groups.push({ id: 'gerais', title: ui.generalCalls, href: undefined, documents: general });
+---
+<BaseLayout title={ui.calls} description={ui.callsDescription}>
+  <PageIntro title={ui.calls} description={ui.callsDescription} eyebrow={ui.projectsEyebrow} />
+  <div class="container content-section">
+    {groups.length ? groups.map(group => <section class="calls-group" id={`chamamentos-${group.id}`} aria-labelledby={`titulo-chamamentos-${group.id}`}>
+      <h2 id={`titulo-chamamentos-${group.id}`}>{group.href ? <a href={group.href}>{group.title}</a> : group.title}</h2>
+      <DocumentCatalog documents={group.documents} headingLevel={3} idPrefix={`chamamentos-${group.id}-ano`} undatedTitle={ui.undatedCalls} />
+    </section>) : <p class="empty-state">{ui.emptyCalls}</p>}
+  </div>
+</BaseLayout>
+<style>
+  .calls-group { margin-bottom: 3rem; }
+  .calls-group > h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 1.5rem; }
+  .calls-group > h2 a { text-decoration: none; }
+  .calls-group > h2 a:hover { text-decoration: underline; }
+</style>

@@ -77,6 +77,7 @@ export const indicatorSchema = base.extend({
 });
 
 export const documentSchema = base.extend({
+  section: z.enum(['transparencia', 'chamamentos']).default('transparencia'),
   kind: z.string().default('institucional'), referenceYear: z.number().int().nullish(),
   file: z.string().nullable().optional(), publicationDate: maybeDate,
   sourceFile: z.string().regex(/^src\/assets\/documentos\/[a-z0-9-]+\.pdf$/).optional(),

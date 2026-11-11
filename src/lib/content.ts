@@ -23,6 +23,14 @@ export async function getDocumentsForView() {
     .sort((a, b) => (b.data.referenceYear ?? 0) - (a.data.referenceYear ?? 0) || a.data.title.localeCompare(b.data.title, 'pt-BR'));
 }
 
+export async function getTransparencyDocumentsForView() {
+  return (await getDocumentsForView()).filter(document => document.data.section === 'transparencia');
+}
+
+export async function getCallsForView() {
+  return (await getDocumentsForView()).filter(document => document.data.section === 'chamamentos');
+}
+
 export async function getPartnershipsForView() {
   return selectEditorial(await getCollection('parcerias'), import.meta.env.DEV)
     .sort((a,b) => (b.data.signedAt ?? '').localeCompare(a.data.signedAt ?? ''));

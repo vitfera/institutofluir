@@ -9,7 +9,7 @@ notícia. O importador anterior tratava os 27 posts publicados como notícias.
 | Categoria de origem | Registros | Destino |
 | --- | ---: | --- |
 | Projetos (`projetos`, termo 49) | 2 | `/projetos/raias-do-amanha/` e `/projetos/festival-das-minas/` |
-| Edital (`edital`, termo 47) | 1 | `/documentos/edital-de-cotacao-eletronica-001-2026/`, acessível por Transparência |
+| Edital (`edital`, termo 47) | 1 | `/documentos/edital-de-cotacao-eletronica-001-2026/`, acessível por Chamamentos |
 | Demais categorias editoriais | 24 | Notícias: duas páginas de 12, com 23 capas e as galerias recuperadas |
 
 Nas 24 matérias: Esporte aparece em 17, Social em 13, Cultura em quatro,
@@ -51,6 +51,14 @@ a capa de origem continua disponível nesse ambiente. Os três caminhos
 O mapa legado mantém as URLs de projeto e destina a URL do edital à ficha
 documental. Não há redirects ativos. Os rascunhos e seus arquivos continuam
 fora do build, do sitemap e da busca; a revisão editorial segue pendente.
+
+Em 11/11, a primeira página do PDF do Edital 001/2026 foi consultada para
+confirmar o vínculo com Festival das Minas e o Termo de Fomento nº 986985/2025.
+Por solicitação do responsável, edital e plano de trabalho de 2026 ficam na
+área geral `/chamamentos/`, agrupados por projeto, e na seção de chamamentos
+do Festival. As fichas mantêm as URLs anteriores, os hashes e as pendências
+de publicação. `section` distingue o local de apresentação; `kind` continua
+indicando o tipo de documento. A relação jurídica com a parceria foi preservada.
 
 ## Evidência da correção
 

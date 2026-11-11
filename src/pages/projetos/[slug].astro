@@ -15,7 +15,9 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 const { ui, navigation } = await getInstitute();
 const partnerships = (await getPartnershipsForView()).filter(({id,data}) => project.data.partnerships.includes(id) || data.relatedProjects.includes(project.id));
-const documents = (await getDocumentsForView()).filter(document => document.data.relatedProjects.includes(project.id));
+const projectDocuments = (await getDocumentsForView()).filter(document => document.data.relatedProjects.includes(project.id));
+const documents = projectDocuments.filter(document => document.data.section === 'transparencia');
+const calls = projectDocuments.filter(document => document.data.section === 'chamamentos');
 const news = (await getNewsForView()).filter(entry => entry.data.relatedProjects.includes(project.id));
 const source=await getProjectReviewPost(project.id);
 const review=source?.data.cover ? source : import.meta.env.DEV ? news.find(entry => entry.data.cover) : undefined;
@@ -30,6 +32,7 @@ const formatDate=(date:string) => new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC
     <IndicatorList indicators={indicators} />
     <RelatedLinks title={ui.relatedPartnerships} links={partnerships.map(item => ({ title: item.data.title, href: `/transparencia/parcerias/${item.id}/` }))} />
     <RelatedLinks title={ui.relatedDocuments} links={documents.map(item => ({ title: item.data.title, href: `/documentos/${item.id}/` }))} />
+    <RelatedLinks title={ui.projectCalls} links={calls.map(item => ({ title: item.data.title, href: `/documentos/${item.id}/` }))} />
     <RelatedLinks title={navigation.find(link => link.href === '/noticias/')!.label} links={news.map(item => ({ title: item.data.title, href: `/noticias/${item.id}/` }))} />
     {source && <RelatedLinks title={ui.reviewProjectDocuments} links={[{title:source.data.title,href:`/revisao/noticias/${source.id}/`}]} />}
     <a class="text-link" href="/projetos/">{ui.allProjects}</a>

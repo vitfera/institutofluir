@@ -13,6 +13,7 @@ const areas = [...new Set(projects.map(project => project.data.area))].sort();
 <BaseLayout title={title} description={ui.projectsDescription} type={ui.project}>
   <PageIntro title={title} description={ui.projectsDescription} eyebrow={ui.projectsEyebrow} />
   <section class="container content-section">
+    <p><a class="text-link" href="/chamamentos/">{ui.projectCallsLink}</a></p>
     {areas.length > 1 && <div class="project-filter" id="project-filter" hidden><label for="project-area">{ui.filterLabel}</label><select id="project-area"><option value="">{ui.filterAll}</option>{areas.map(area => <option value={area}>{area}</option>)}</select></div>}
     <div class="project-grid">{projects.map(project => <ProjectCard project={project} />)}</div>
     <p id="no-projects" class="empty-state" role="status" hidden>{ui.noProjects}</p>

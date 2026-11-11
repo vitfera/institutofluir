@@ -2,10 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import DocumentCatalog from '../../components/DocumentCatalog.astro';
-import { getInstitute, getDocumentsForView } from '../../lib/content';
+import { getInstitute, getTransparencyDocumentsForView } from '../../lib/content';
 import '../../styles/projects.css';
 const { ui } = await getInstitute();
-const documents = await getDocumentsForView();
+const documents = await getTransparencyDocumentsForView();
 ---
 <BaseLayout title={ui.documents} description={ui.documentsDescription} type={ui.document}>
   <PageIntro title={ui.documents} description={ui.documentsDescription} eyebrow={ui.transparencyEyebrow} />

@@ -50,9 +50,9 @@ test('notícias locais exibem 24 matérias e 23 capas, preservando os outros pos
   await page.screenshot({path:'test-results/noticia-galeria-desktop.png',fullPage:true});
 });
 
-test('transparência local lista os 29 documentos e abre cada PDF com o hash da versão de consulta', async ({page, request}) => {
+test('transparência local lista 27 documentos e preserva as 29 fichas e PDFs do acervo', async ({page, request}) => {
   await page.goto('/transparencia/');
-  await expect(page.locator('.document-catalog a')).toHaveCount(29);
+  await expect(page.locator('.document-catalog a')).toHaveCount(27);
   await page.getByRole('link',{name:/DRE 2025/}).click();
   await expect(page.locator('h1')).toHaveText('DRE 2025');
   const link = page.getByRole('link',{name:'Abrir documento PDF'});

@@ -1,6 +1,6 @@
 # Estado do projeto — Instituto Fluir
 
-Atualizado em 07/11/2026, após a conferência técnica local. O aceite final pelo
+Atualizado em 11/11/2026, após os ajustes de interface. O aceite final pelo
 responsável continua pendente.
 Staging e hospedagem ficam para depois da validação local, por decisão do responsável.
 
@@ -25,6 +25,11 @@ parceiros e indicadores. Nenhum backend de produção foi introduzido.
 - Home com notícias recentes e parceiros visíveis conforme o ambiente.
 - RSS somente de notícias publicadas, timestamps GMT de origem, canonical,
   Open Graph/NewsArticle, sitemap, robots e busca Pagefind na lupa.
+- Chamamentos como área geral do site, agrupada por projeto e com acesso pelas
+  páginas de Projetos. Edital 001/2026 e plano de trabalho de 2026 ficam no
+  Festival das Minas: 27 fichas em Transparência e duas em Chamamentos na revisão.
+- Documentos institucionais antes dos anos; atalhos repetidos retirados da página
+  principal de Transparência. Missão e Objetivos usam títulos e lista numerada.
 - FAQ com seis respostas e fontes de história/cultura/equipe disponíveis em dev.
 - Organograma transcrito para HTML na revisão de governança.
 - Dois projetos institucionais; notícias e documentos relacionados por slug.
@@ -48,13 +53,15 @@ examinados. Os 15 derivados/98 páginas tiveram re-OCR e amostra visual; não
 preservam assinatura digital nem estrutura acessível do original.
 
 Todos esses rascunhos são exibidos somente na revisão local. O build atual
-contém 23 HTMLs, RSS e índice Pagefind de 21 páginas; não contém PDFs ou imagens
+contém 24 HTMLs, RSS e índice Pagefind de 22 páginas; não contém PDFs ou imagens
 pendentes, rotas de revisão ou dados de formulários. As fontes originais WXR e
 public_html/ permanecem ignoradas e intactas. Não são necessárias para executar
 o aplicativo com os arquivos selecionados.
 
-Contato oficial: fonte única em src/content/configuracao/instituto.md,
-exclusivamente (62) 99644-0254, tel:+5562996440254 e wa.me/5562996440254.
+Contato oficial: fonte única em src/content/configuracao/instituto.md.
+O número (62) 99644-0254 atende somente por WhatsApp, em wa.me/5562996440254;
+o e-mail confirmado é contato@institutofluir.org.br. Rodapé e página Contato
+mostram os dois canais e não oferecem ligação telefônica.
 
 ## Qualidade e migração
 
@@ -72,6 +79,13 @@ sintética. A abertura e o fechamento do serviço real foram conferidos em
 localhost. A tradução linguística e a homologação manual completa não foram
 atestadas por essa integração.
 
+Nos ajustes de 11/11 passaram check, 31 testes Node, build/verificador, oito
+testes de revisão, 11 testes estáticos e publicação sintética. As 29 fichas e
+seus PDFs continuam acessíveis na revisão, com hashes conferidos. O Docker
+local foi reconstruído e subiu saudável na porta 3018. A revisão estática de
+Chamamentos não encontrou problemas acionáveis; os limites de aprovação
+editorial e acessibilidade manual continuam vigentes.
+
 Mapa de 161 URLs consolidado, com conflitos dos dois projetos resolvidos pela
 preservação da rota de projeto. Inscrições ficam retidas para homologação do
 fluxo; arquivos legados e destinos pendentes têm ações por URL. O gerador rejeita
@@ -80,9 +94,10 @@ URLs sem barra. Nenhuma regra 301 foi aprovada/ativada.
 
 ## Git e operação
 
-main local vinculado a https://github.com/vitfera/institutofluir.git. A consulta
-remota não encontrou branches. Não houve push, staging, deploy, DNS ou alteração
-do WordPress. Os commits seguem etapas locais.
+main local vinculado a https://github.com/vitfera/institutofluir.git. Os commits
+deste ciclo são locais; o agente não fez push, alteração de DNS ou deploy em
+cPanel. O responsável confirmou em 09/11 a execução do Docker no servidor de
+homologação. O WordPress permanece preservado.
 
 O exame encontrou originais com identificadores no commit local de recuperação.
 Treze blobs originais foram substituídos no histórico da main por cópias de

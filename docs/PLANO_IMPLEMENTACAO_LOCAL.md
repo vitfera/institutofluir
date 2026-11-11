@@ -170,8 +170,14 @@ Solicitação do responsável: um commit local por ajuste.
 - [x] Formatar Missão e Objetivos com títulos e sete itens numerados separados.
   Conferência em navegador a 320, 375 e 1440 px: sete itens sem sobreposição
   ou overflow, com o texto comparado ao original e preservado integralmente.
-- [ ] Rodapé: identificar o número como exclusivo para WhatsApp, abrir o WhatsApp
+- [x] Rodapé: identificar o número como exclusivo para WhatsApp, abrir o WhatsApp
   ao clicar e acrescentar `contato@institutofluir.org.br`, confirmado pelo responsável.
+  Página Contato alinhada aos mesmos canais. Check, build/verificador, 11 testes
+  estáticos e publicação sintética passaram. Docker local reconstruído e saudável
+  em 3018. Conferidas cinco páginas em sete larguras (320–1440 px), sem overflow,
+  com links de contato de pelo menos 44 px de altura. Axe sem violações nas regras
+  selecionadas em Chamamentos, Contato e Cultura. Capturas e relatório em
+  `.cache/ajustes-20261111/`; isso não substitui a homologação manual completa.
 
 Validar a interface em desktop e celular, os destinos dos documentos e as
 barreiras de publicação. Registrar os resultados efetivos a cada ajuste.

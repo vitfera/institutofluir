@@ -29,3 +29,11 @@ email: "contato@institutofluir.org.br"
 ```
 
 O texto do número é um dado institucional **validado pelo responsável**, não uma informação inferida das imagens. Não é necessário reconfirmá-lo para implementar.
+
+## Atualização de 11/11/2026
+
+O responsável esclareceu que o número atende **somente por WhatsApp** e confirmou
+`contato@institutofluir.org.br` para o rodapé. Número e e-mail ficam na configuração
+Markdown institucional. Os links de atendimento no rodapé e na página Contato
+usam WhatsApp e `mailto:`; a indicação de ligação telefônica foi retirada.
+O formato E.164 e a derivação do endereço WhatsApp continuam iguais aos já aprovados.

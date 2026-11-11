@@ -3,6 +3,7 @@ title: Instituto Fluir
 description: Conheça o Instituto Fluir, seus projetos e suas informações institucionais.
 draft: false
 telefoneE164: '+5562996440254'
+email: contato@institutofluir.org.br
 siteUrl: https://institutofluir.org.br
 cnpj: 45.574.799/0001-68
 navigation:
@@ -98,8 +99,8 @@ ui:
   undatedCalls: Sem ano de referência
   emptyCalls: Os chamamentos serão disponibilizados após revisão e aprovação para publicação.
   footerTitle: Vamos conversar?
-  footerDescription: Entre em contato com o Instituto Fluir.
-  call: Ligar para o Instituto
+  footerDescription: Entre em contato pelo WhatsApp ou por e-mail.
+  whatsappOnly: Somente WhatsApp
   whatsapp: Conversar pelo WhatsApp
   footerLegal: Instituto Fluir
   privacy: Privacidade

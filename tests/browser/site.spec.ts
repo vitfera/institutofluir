@@ -55,8 +55,10 @@ test('canonical, contato e exclusão de rascunhos permanecem consistentes', asyn
   await page.goto('/projetos/raias-do-amanha/');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://institutofluir.org.br/projetos/raias-do-amanha/');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex, nofollow');
-  const phones = await page.locator('a[href^="tel:"]').evaluateAll(links => links.map(a=>a.getAttribute('href')));
-  expect(phones.length).toBeGreaterThan(0); expect(phones.every(href=>href==='tel:+5562996440254')).toBe(true);
+  const footer = page.locator('.site-footer');
+  await expect(footer.getByRole('link',{name:'Somente WhatsApp: (62) 99644-0254',exact:true})).toHaveAttribute('href','https://wa.me/5562996440254');
+  await expect(footer.locator('a[href^="tel:"]')).toHaveCount(0);
+  await expect(footer.getByRole('link',{name:'contato@institutofluir.org.br',exact:true})).toHaveAttribute('href','mailto:contato@institutofluir.org.br');
   for (const route of ['/revisao/','/documentos/estatuto-social/','/noticias/raias-do-amanha/']) expect((await request.get(route)).status()).toBe(404);
 });
 

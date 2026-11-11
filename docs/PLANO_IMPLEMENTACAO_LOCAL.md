@@ -167,7 +167,9 @@ Solicitação do responsável: um commit local por ajuste.
   hashes preservados. Check, 31 testes Node, build/verificador, oito testes de
   revisão e 11 testes estáticos passaram. Build: 24 HTMLs, 22 páginas no Pagefind;
   os dois documentos de chamamento continuam fora do artefato público.
-- [ ] Formatar Missão e Objetivos com títulos e sete itens numerados separados.
+- [x] Formatar Missão e Objetivos com títulos e sete itens numerados separados.
+  Conferência em navegador a 320, 375 e 1440 px: sete itens sem sobreposição
+  ou overflow, com o texto comparado ao original e preservado integralmente.
 - [ ] Rodapé: identificar o número como exclusivo para WhatsApp, abrir o WhatsApp
   ao clicar e acrescentar `contato@institutofluir.org.br`, confirmado pelo responsável.
 

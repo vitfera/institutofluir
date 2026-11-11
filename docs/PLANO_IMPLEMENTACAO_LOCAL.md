@@ -155,8 +155,10 @@ Solicitação do responsável: um commit local por ajuste.
 - [x] Documentos institucionais antes dos grupos anuais em Transparência.
   Conferência em navegador: 29 fichas preservadas; institucionais primeiro e
   anos de 2026 a 2021 em ordem decrescente.
-- [ ] Remover os atalhos repetidos Documentos / Relatórios e demonstrativos da
+- [x] Remover os atalhos repetidos Documentos / Relatórios e demonstrativos da
   página principal de Transparência, preservando suas URLs.
+  Conferência em navegador: dois acessos principais e catálogo preservados;
+  `/documentos/` e `/transparencia/relatorios/` continuam respondendo HTTP 200.
 - [ ] Criar Chamamentos como área geral, agrupada por projeto; retirar edital e
   plano de trabalho de 2026 da listagem de Transparência. A organização editorial
   não altera o caráter de rascunho nem a aprovação pendente dos arquivos.

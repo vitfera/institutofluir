@@ -178,7 +178,7 @@ ui:
   reviewSource: Abrir página de origem
   reviewBack: Voltar à lista de revisão
   reviewBadge: Em revisão
-  localReviewNotice: Prévia local com notícias e documentos em revisão.
+  localReviewNotice: Prévia local com conteúdos em revisão.
   gallery: Galeria de imagens
   openImage: Abrir imagem completa
   institutionalDocuments: Documentos institucionais

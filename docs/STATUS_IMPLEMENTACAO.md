@@ -36,14 +36,16 @@ parceiros e indicadores. Nenhum backend de produção foi introduzido.
   principal de Transparência. Missão e Objetivos usam títulos e lista numerada.
 - FAQ com seis respostas e fontes de história/cultura/equipe disponíveis em dev.
 - Organograma transcrito para HTML na revisão de governança.
-- Dois projetos institucionais; notícias e documentos relacionados por slug.
+- Dois projetos públicos e quatro novos em revisão: Laço Azul, Cine Fluir,
+  Fluir Lab e Batuquinho. Notícias e documentos relacionados por slug.
   Capas/galerias próprias, localidade, datas e situação têm campos tipados;
   a revisão local também mostra capas das notícias relacionadas.
 - Indicadores tipados distinguem meta e realizado e exigem fonte/período.
   Nenhum indicador real foi inventado para preencher a interface.
 - Parceiros recuperados como rascunhos; publicação exige fonte/conferência.
 
-Há 70 rascunhos, incluindo 29 fichas documentais e o cadastro de parceria real
+Há 75 rascunhos, incluindo os quatro novos projetos, o planejamento do Raias
+para 2027, 29 fichas documentais e o cadastro de parceria real
 festival-das-minas-986985-2025. Termo e plano foram recuperados de links do post
 WordPress 6948. O global pactuado é R$ 200.000,00; repasses, contas e equipe
 continuam em conferência. Datas/locais divergem entre os documentos. Isso está
@@ -95,6 +97,15 @@ estáticos, nove de revisão e publicação sintética. Carregamento, alternativ
 textuais, recortes, foco por teclado e ausência de overflow foram conferidos.
 Fotos de fontes em rascunho permanecem ausentes do build; a abertura textual
 com fundo de cor é mantida nesse caso. Capturas em `.cache/home-20261111/`.
+
+O portfólio recebido em PDF foi transcrito para revisão em Markdown. O original
+permanece ignorado e fora do Docker/artefato; previsões de 2027 não foram
+convertidas em resultados. O catálogo local mostra seis projetos e o build,
+dois. Passaram check, 31 testes Node, dez de revisão, 13 estáticos e publicação
+sintética. Cinco páginas foram conferidas em cinco larguras sem overflow;
+os filtros e o índice de revisão funcionaram, e axe não apontou violações nas
+regras selecionadas em duas páginas. Fonte e limites em
+[PROJETOS_PDF_LOCAL.md](migracao/PROJETOS_PDF_LOCAL.md).
 
 Mapa de 161 URLs consolidado, com conflitos dos dois projetos resolvidos pela
 preservação da rota de projeto. Inscrições ficam retidas para homologação do

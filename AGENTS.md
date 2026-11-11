@@ -29,6 +29,7 @@ Reconstruir `institutofluir.org.br` em **Astro estático** com conteúdo institu
 13. **Contato oficial já confirmado pelo responsável:** usar exclusivamente **(62) 99644-0254** em todo o site, inclusive cabeçalho, rodapé, página de contato, WhatsApp, `tel:`, SEO e dados estruturados. Os `href` corretos são `tel:+5562996440254` e `https://wa.me/5562996440254`. Fonte única do número em Markdown; nunca reaproveitar links de telefone históricos das capturas. Ver `docs/14_CONTATO_UNICO.md`.
 14. Revisar termos de transparência de 2025, afirmações sobre recursos públicos e declaração `Portaria 115` antes de publicá-los como fatos atuais.
 15. Os originais de PDFs identificados na auditoria possuem dados pessoais. Usar as cópias de consulta saneadas e seus hashes; nunca reintroduzir os originais em Git ou `dist/`. Antes de qualquer push executar `npm run check:git-privacy` e respeitar o hook de proteção. O saneamento não constitui aprovação de privacidade, assinatura ou acessibilidade. Ver `docs/VALIDACAO_LOCAL_FINAL.md` e `docs/migracao/AUDITORIA_DOCUMENTOS.md`.
+16. `Projetos Instituto Fluir.pdf` é uma referência local fornecida em 11/11/2026 e não deve ser comitado, copiado para assets/public ou incluído em Docker/`dist/`. As informações editoriais aproveitadas ficam em Markdown para revisão; previsões e metas de 2027 não são resultados realizados. Manter o contato oficial da configuração, descartando o telefone histórico do PDF. Ver `docs/migracao/PROJETOS_PDF_LOCAL.md`.
 
 ## Leitura obrigatória
 

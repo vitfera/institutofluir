@@ -214,3 +214,27 @@ hot reload; a imagem foi reconstruída. A leitura da nova opção é tolerante �
 ausência do campo, preservando a abertura textual enquanto o conteúdo sincroniza.
 Os limites de homologação editorial, direitos de imagem e acessibilidade manual
 continuam vigentes; esta mudança não libera fotos em rascunho no build público.
+
+## Portfólio de projetos recebido em PDF — 11/11/2026
+
+O responsável forneceu `Projetos Instituto Fluir.pdf` como referência e determinou
+que o arquivo não seja comitado. O documento é uma carteira para apoio por emenda
+parlamentar, com previsões de 2027; não comprova captação ou execução concluída.
+
+- [x] Ignorar o PDF no Git; manter o original fora de src/, public/, dist/ e Docker.
+- [x] Preparar Laço Azul, Cine Fluir, Fluir Lab e Batuquinho em Markdown com
+  `draft: true`, preservando as áreas descritas e as previsões como planejamento.
+- [x] Registrar as informações do Raias do Amanhã para 2027 em página de revisão,
+  sem converter metas de atendimento em resultados nem alterar a página pública.
+- [x] Permitir a conferência de projetos em rascunho no catálogo e nos detalhes
+  locais, com selo de revisão, mantendo-os fora do build, sitemap e Pagefind.
+- [x] Conferir os registros contra o PDF, validar o site, documentar a fonte e
+  registrar um commit local sem incluir o original ou seus dados de contato históricos.
+  Fonte e tratamento em `migracao/PROJETOS_PDF_LOCAL.md`. Check, 31 testes Node,
+  dez testes de revisão, 13 estáticos e publicação sintética passaram. O build
+  continua com 24 HTMLs e 22 páginas no Pagefind, sem os novos rascunhos.
+  Docker reconstruído e saudável em 3018; PDF ausente do contêiner e retorno 404
+  para seu caminho HTTP. Conferidas cinco páginas em cinco larguras (320–1440 px),
+  sem overflow, os quatro filtros de área e os links do índice de revisão.
+  Axe sem violações nas regras selecionadas em Projetos e Fluir Lab. Capturas
+  por trecho no celular, captura desktop e relatório em `.cache/projetos-pdf-20261111/`.

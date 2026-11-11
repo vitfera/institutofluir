@@ -6,11 +6,11 @@ import NewsMedia from '../../components/NewsMedia.astro';
 import { documentFileUrl } from '../../lib/migrated-assets';
 import { getInstitute } from '../../lib/content';
 import { postType, postDestination } from '../../lib/news';
-type ReviewCollection = 'paginas' | 'noticias' | 'faq' | 'documentos' | 'parcerias' | 'parceiros' | 'indicadores';
+type ReviewCollection = 'paginas' | 'projetos' | 'noticias' | 'faq' | 'documentos' | 'parcerias' | 'parceiros' | 'indicadores';
 type ReviewEntry = CollectionEntry<ReviewCollection>;
 export async function getStaticPaths() {
   if (!import.meta.env.DEV) return [];
-  const names: ReviewCollection[] = ['paginas', 'noticias', 'faq', 'documentos', 'parcerias', 'parceiros', 'indicadores'];
+  const names: ReviewCollection[] = ['paginas', 'projetos', 'noticias', 'faq', 'documentos', 'parcerias', 'parceiros', 'indicadores'];
   const entries = (await Promise.all(names.map(async collection => (await getCollection(collection, ({data}) => data.draft)).map(entry => ({collection, entry}))))).flat();
   return [{params:{entry:undefined},props:{selected:null,entries}}, ...entries.map(selected => ({params:{entry:`${selected.collection}/${selected.entry.id}`},props:{selected,entries}}))];
 }
@@ -28,8 +28,8 @@ const fileUrl = document && documentFileUrl(document, import.meta.env.DEV);
   <section class="container content-section">{selected ? <>{news && <NewsMedia entry={news} />}<div class="prose">{Content && <Content />}</div>{news && <NewsMedia entry={news} gallery />}{fileUrl && <div class="button-row"><a class="button" href={fileUrl} target="_blank" rel="noopener noreferrer">{ui.publicFile}</a></div>}{selected.entry.data.sourceUrl && <p><a class="text-link" href={selected.entry.data.sourceUrl} target="_blank" rel="noopener noreferrer">{ui.reviewSource}</a></p>}<a class="text-link" href="/revisao/">{ui.reviewBack}</a></> : <div class="link-list">{entries.map(({collection,entry}) => {
     const post=collection === 'noticias' ? entry as CollectionEntry<'noticias'> : null;
     const type=post ? postType(post.data) : null;
-    const href=post ? postDestination(post) : collection === 'documentos' ? `/documentos/${entry.id}/` : `/revisao/${collection}/${entry.id}/`;
-    const label=type ? {noticia:ui.news,projeto:ui.project,edital:ui.tender}[type] : collection;
+    const href=post ? postDestination(post) : collection === 'documentos' ? `/documentos/${entry.id}/` : collection === 'projetos' ? `/projetos/${entry.id}/` : `/revisao/${collection}/${entry.id}/`;
+    const label=type ? {noticia:ui.news,projeto:ui.project,edital:ui.tender}[type] : collection === 'projetos' ? ui.project : collection;
     return <a href={href}><span>{entry.data.title}</span><small>{label}</small></a>;
   })}</div>}</section>
 </BaseLayout>

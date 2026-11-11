@@ -1,13 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import { getInstitute } from '../../lib/content';
+import { getInstitute, getProjectsForView } from '../../lib/content';
 import '../../styles/projects.css';
 const { ui, navigation } = await getInstitute();
 const title = navigation.find(link => link.href === '/projetos/')!.label;
-const projects = (await getCollection('projetos', ({ data }) => !data.draft)).sort((a, b) => a.data.title.localeCompare(b.data.title, 'pt-BR'));
+const projects = await getProjectsForView();
 const areas = [...new Set(projects.map(project => project.data.area))].sort();
 ---
 <BaseLayout title={title} description={ui.projectsDescription} type={ui.project}>

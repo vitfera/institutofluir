@@ -46,6 +46,14 @@ test('banner preserva o título e não publica fotos de notícias ainda em revis
   for (const file of ['wp-6762.webp','wp-6601.webp']) expect((await request.get(`/imagens/noticias/${file}`)).status()).toBe(404);
 });
 
+test('portfólio em revisão e PDF de referência ficam fora do site estático', async ({page, request}) => {
+  await page.goto('/projetos/');
+  await expect(page.locator('.project-card')).toHaveCount(2);
+  for (const slug of ['laco-azul','cine-fluir','fluir-lab','batuquinho']) expect((await request.get(`/projetos/${slug}/`)).status()).toBe(404);
+  expect((await request.get('/revisao/paginas/raias-do-amanha-planejamento-2027/')).status()).toBe(404);
+  expect((await request.get('/Projetos%20Instituto%20Fluir.pdf')).status()).toBe(404);
+});
+
 test('home, projetos e transparência refluem entre 320 e 1440 pixels', async ({page}) => {
   for (const width of [320,375,768,1024,1440]) {
     await page.setViewportSize({width,height:900});

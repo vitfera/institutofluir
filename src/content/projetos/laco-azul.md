@@ -1,0 +1,28 @@
+---
+title: Laço Azul
+description: Lazer, convivência e acesso a serviços gratuitos para crianças autistas e suas famílias.
+draft: true
+area: Cultura, lazer e inclusão
+status: em-planejamento
+city: Goiânia/GO
+featured: false
+partnerships: []
+indicators: []
+gallery: []
+---
+
+O Laço Azul é uma proposta de lazer, convivência e inclusão para crianças com
+Transtorno do Espectro Autista (TEA) e suas famílias, em colaboração com
+instituições que atendem esse público.
+
+## Programação prevista
+
+- Equoterapia, recreação e brinquedoteca.
+- Apresentações circenses e oficina de culinária.
+- Atendimento odontológico e corte de cabelo.
+- Palestra sobre comportamento.
+- Transporte gratuito até o local da ação.
+
+## Previsão
+
+A realização está prevista para junho de 2027, em Goiânia.

@@ -4,6 +4,11 @@ import { validatePublicFiles } from './public-files';
 import { selectEditorial } from './migrated-assets';
 import { selectNews, postType } from './news';
 
+export async function getProjectsForView() {
+  return selectEditorial(await getCollection('projetos'), import.meta.env.DEV)
+    .sort((a,b) => a.data.title.localeCompare(b.data.title, 'pt-BR'));
+}
+
 export async function getPostsForView() {
   return selectEditorial(await getCollection('noticias'), import.meta.env.DEV)
     .sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? ''));

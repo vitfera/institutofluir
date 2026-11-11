@@ -147,3 +147,22 @@ indexou as 21 páginas nesse mesmo ambiente. Fixar 1.5.2 em package.json/lockfil
 preservando o runner e conferindo a busca no navegador. Em 09/11, o responsável
 confirmou pelo chat que a execução corrigida no servidor funcionou. Evidências em
 [DESENVOLVIMENTO.md](DESENVOLVIMENTO.md#falha-após-o-build-do-astro).
+
+## Ajustes de navegação e conteúdo — 11/11/2026
+
+Solicitação do responsável: um commit local por ajuste.
+
+- [x] Documentos institucionais antes dos grupos anuais em Transparência.
+  Conferência em navegador: 29 fichas preservadas; institucionais primeiro e
+  anos de 2026 a 2021 em ordem decrescente.
+- [ ] Remover os atalhos repetidos Documentos / Relatórios e demonstrativos da
+  página principal de Transparência, preservando suas URLs.
+- [ ] Criar Chamamentos como área geral, agrupada por projeto; retirar edital e
+  plano de trabalho de 2026 da listagem de Transparência. A organização editorial
+  não altera o caráter de rascunho nem a aprovação pendente dos arquivos.
+- [ ] Formatar Missão e Objetivos com títulos e sete itens numerados separados.
+- [ ] Rodapé: identificar o número como exclusivo para WhatsApp, abrir o WhatsApp
+  ao clicar e acrescentar `contato@institutofluir.org.br`, confirmado pelo responsável.
+
+Validar a interface em desktop e celular, os destinos dos documentos e as
+barreiras de publicação. Registrar os resultados efetivos a cada ajuste.

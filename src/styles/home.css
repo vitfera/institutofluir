@@ -1,0 +1,81 @@
+.home-page { background: #fcebd0; }
+.home-hero { overflow: hidden; color: #fffaf0; background: var(--ink); border-bottom: 8px solid var(--orange); }
+.home-hero-grid { display: grid; grid-template-columns: 1fr; align-items: center; gap: 3.5rem; min-height: 540px; padding-block: 4rem; }
+.home-hero--photos .home-hero-grid { grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); min-height: 680px; }
+.home-hero .hero-copy { min-width: 0; position: relative; z-index: 2; }
+.home-hero .hero-copy h1 { max-width: 10ch; font-size: clamp(3.5rem,6.2vw,6.5rem); line-height: 1.02; margin: 0 0 1.5rem; }
+.home-hero .eyebrow { color: #b5e9e2; margin-bottom: 1.6rem; }
+.home-hero .status-dot { background: var(--orange); }
+.home-hero .lede { max-width: 43ch; color: #e1eae9; margin-bottom: 0; }
+.home-hero .button-row { gap: 1.25rem; }
+.home-hero .button { background: var(--orange); color: var(--ink); border-color: var(--orange); gap: .8rem; font-weight: 600; }
+.home-hero .button:hover { background: #ffcf80; border-color: #ffcf80; }
+.home-hero .text-link { color: #fffaf0; gap: .65rem; }
+.home-hero:not(.home-hero--photos) .hero-copy { max-width: 56rem; margin-inline: auto; text-align: center; }
+.home-hero:not(.home-hero--photos) .hero-copy h1 { max-width: 16ch; }
+.home-hero:not(.home-hero--photos) .lede { margin-inline: auto; }
+.home-hero:not(.home-hero--photos) :is(.eyebrow,.button-row) { justify-content: center; }
+.home-hero :focus-visible, .home-projects :focus-visible { outline-color: var(--orange); }
+.home-projects .project-card :focus-visible { outline-color: var(--ink); }
+.home-transparency :focus-visible { outline-color: #fffaf0; }
+.hero-photography { position: relative; isolation: isolate; min-width: 0; padding: 1.25rem .5rem 3.8rem 2rem; }
+.hero-photography::before { content: ''; position: absolute; z-index: -1; inset: .5rem 0 5rem 3rem; background: var(--orange); transform: rotate(-4deg); }
+.hero-main-photo { position: relative; margin: 0 0 0 1rem; aspect-ratio: 1.15; border: 5px solid #fffaf0; transform: rotate(2deg); background: var(--navy); }
+.hero-main-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 65% 53%; }
+.hero-main-photo figcaption { position: absolute; bottom: 0; right: 0; max-width: 70%; display: grid; gap: .25rem; padding: 1rem 1.1rem; color: #fffaf0; background: var(--ink); border-left: 4px solid var(--orange); line-height: 1.35; }
+.hero-main-photo figcaption small { font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; color: #b5e9e2; }
+.hero-main-photo figcaption span { font-size: 1.15rem; font-weight: 600; }
+.hero-support-photo { position: absolute; z-index: 1; bottom: 0; left: 0; width: 54%; margin: 0; border: 5px solid #fffaf0; background: #fffaf0; color: var(--ink); transform: rotate(-5deg); box-shadow: 0 12px 28px #10202c40; }
+.hero-support-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; object-position: 50% 60%; }
+.hero-support-photo figcaption { padding: .7rem .8rem; font-size: .9rem; line-height: 1.3; font-weight: 600; }
+.home-purpose { background: #fcebd0; }
+.home-purpose .section-heading > p { color: var(--ink); }
+.home-purpose .area-grid { gap: 1rem; }
+.home-purpose .area { border: 0; padding: 1.5rem; background: var(--orange); color: var(--ink); }
+.home-purpose .area:nth-child(2) { background: var(--aqua); color: #102d38; }
+.home-purpose .area:nth-child(3) { background: var(--navy); color: #fffaf0; }
+.home-purpose .area:nth-child(4) { background: #fffaf0; color: var(--ink); }
+.home-purpose .area h3 { font-size: 1.3rem; }
+.home-purpose .area-number { color: inherit; margin-bottom: 2rem; }
+.home-purpose .area p { color: inherit; margin-bottom: 0; }
+.home-purpose :focus-visible, .home-partners :focus-visible { outline-color: var(--ink); }
+.home-projects .project-card { background: #fffaf0; border: 0; }
+.home-projects .project-card .eyebrow { color: var(--teal); }
+.home-projects .project-photo { height: 260px; }
+.home-transparency { background: var(--teal); color: #fffaf0; }
+.home-transparency .eyebrow { color: #fffaf0; }
+.home-transparency .lede { color: #fffaf0; }
+.home-transparency .button { margin-top: 1rem; background: #fffaf0; border-color: #fffaf0; color: var(--ink); }
+.home-transparency .button:hover { background: #ffe0a8; border-color: #ffe0a8; }
+.home-news { background: #e5efe9; }
+.home-partners { background: #f6d59e; }
+.home-partners .partner-card { background: #fffaf0; border: 0; }
+@media (max-width: 1023px) {
+  .home-hero--photos .home-hero-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1.5rem; min-height: 580px; }
+  .home-hero .hero-copy h1 { font-size: clamp(3rem,6vw,4.8rem); }
+  .hero-photography { padding-left: .5rem; }
+  .hero-main-photo { margin-left: 0; aspect-ratio: .9; }
+  .hero-main-photo figcaption { padding: .7rem; }
+  .hero-main-photo figcaption span { font-size: 1rem; }
+  .hero-support-photo { width: 65%; }
+}
+@media (max-width: 640px) {
+  .home-hero-grid, .home-hero--photos .home-hero-grid { grid-template-columns: minmax(0,1fr); gap: 2rem; min-height: 0; padding-block: 2rem 3rem; }
+  .hero-photography { width: 100%; max-width: 480px; margin: 0 auto; padding: .8rem .5rem 3.4rem 1rem; }
+  .hero-photography::before { inset: .3rem .5rem 4.5rem 1.5rem; }
+  .hero-main-photo { aspect-ratio: 1.4; margin-left: .7rem; border-width: 4px; }
+  .hero-main-photo figcaption { max-width: 58%; padding: .65rem .8rem; }
+  .hero-main-photo figcaption span { font-size: .95rem; }
+  .hero-support-photo { width: 46%; border-width: 4px; transform: rotate(-4deg); }
+  .hero-support-photo figcaption { padding: .5rem; font-size: .75rem; }
+  .home-hero .hero-copy h1 { font-size: clamp(3rem,11vw,4.2rem); max-width: 14ch; margin-bottom: 1.25rem; }
+  .home-hero .eyebrow { margin-bottom: 1rem; font-size: .65rem; }
+  .home-hero .lede { font-size: 1rem; }
+  .home-hero .button-row { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+  .home-hero .button, .home-hero .text-link { font-size: .85rem; }
+  .home-hero .button { padding-inline: 1rem; }
+  .home-purpose .area { padding: 1.1rem; }
+  .home-purpose .area h3 { font-size: 1.15rem; }
+  .home-purpose .area-number { margin-bottom: 1.2rem; }
+  .home-projects .project-photo { height: 210px; }
+}

@@ -39,6 +39,13 @@ test('chamamentos públicos preservam a exclusão de documentos ainda em revisã
   }
 });
 
+test('banner preserva o título e não publica fotos de notícias ainda em revisão', async ({page, request}) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Fluir é abrir caminhos.');
+  await expect(page.locator('.hero-photography img')).toHaveCount(0);
+  for (const file of ['wp-6762.webp','wp-6601.webp']) expect((await request.get(`/imagens/noticias/${file}`)).status()).toBe(404);
+});
+
 test('home, projetos e transparência refluem entre 320 e 1440 pixels', async ({page}) => {
   for (const width of [320,375,768,1024,1440]) {
     await page.setViewportSize({width,height:900});

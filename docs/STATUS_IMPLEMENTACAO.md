@@ -23,6 +23,10 @@ parceiros e indicadores. Nenhum backend de produção foi introduzido.
   galeria, duas páginas de 12, filtros globais por categoria/ano, histórico de
   URL e navegação sem JavaScript. Os outros posts levam a projetos/transparência.
 - Home com notícias recentes e parceiros visíveis conforme o ambiente.
+- Abertura da home com fotografias dos projetos, fundo azul-marinho e seções
+  com fundos coloridos. `homeHeroSources` seleciona as fontes no Markdown;
+  as fotos seguem a visibilidade editorial das notícias. No celular, texto e
+  chamadas aparecem antes das fotos; no desktop, elas ficam à direita.
 - RSS somente de notícias publicadas, timestamps GMT de origem, canonical,
   Open Graph/NewsArticle, sitemap, robots e busca Pagefind na lupa.
 - Chamamentos como área geral do site, agrupada por projeto e com acesso pelas
@@ -85,6 +89,12 @@ seus PDFs continuam acessíveis na revisão, com hashes conferidos. O Docker
 local foi reconstruído e subiu saudável na porta 3018. A revisão estática de
 Chamamentos não encontrou problemas acionáveis; os limites de aprovação
 editorial e acessibilidade manual continuam vigentes.
+
+Na revisão fotográfica da home, passaram check, 31 testes Node, 12 testes
+estáticos, nove de revisão e publicação sintética. Carregamento, alternativas
+textuais, recortes, foco por teclado e ausência de overflow foram conferidos.
+Fotos de fontes em rascunho permanecem ausentes do build; a abertura textual
+com fundo de cor é mantida nesse caso. Capturas em `.cache/home-20261111/`.
 
 Mapa de 161 URLs consolidado, com conflitos dos dois projetos resolvidos pela
 preservação da rota de projeto. Inscrições ficam retidas para homologação do

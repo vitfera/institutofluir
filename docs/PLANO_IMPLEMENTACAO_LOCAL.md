@@ -181,3 +181,36 @@ Solicitação do responsável: um commit local por ajuste.
 
 Validar a interface em desktop e celular, os destinos dos documentos e as
 barreiras de publicação. Registrar os resultados efetivos a cada ajuste.
+
+## Home fotográfica — 11/11/2026
+
+Direção escolhida pelo responsável: fotografias dos projetos como destaque
+principal, substituindo a gota simples e reduzindo a predominância de fundos
+brancos. Manter os textos institucionais, identidade, busca e acessibilidade.
+
+- [x] Configurar no Markdown as fontes fotográficas do banner: feira do Festival
+  das Minas (`wp-6762`) e Raias do Amanhã (`wp-6601`), já presentes no acervo local.
+  A seleção respeita a visibilidade editorial das notícias; imagens de fontes
+  em rascunho continuam restritas à revisão, como nos cards dos projetos.
+- [x] Substituir a composição de gota/órbitas por um componente de banner com
+  duas fotos, recortes responsivos, legenda de projeto, texto em fundo azul-marinho
+  e CTA destacado. Sem fonte visível, manter uma abertura textual com fundo de cor.
+  No celular, texto e botões precedem as fotografias, conforme retorno do
+  responsável; no desktop, a composição permanece à direita.
+- [x] Alternar fundos nas demais seções da home e reforçar as áreas de atuação
+  com blocos de cor. Concentrar o CSS na home, preservando as páginas internas.
+- [x] Testar carregamento, texto alternativo, prioridades e ausência de imagens
+  em rascunho no build. Conferir recortes, contraste, teclado e reflow em desktop
+  e celular, capturando antes/depois. Executar check, build e testes pertinentes.
+  Check, 31 testes Node, 12 testes estáticos, nove testes de revisão e publicação
+  sintética passaram. Cinco larguras (320–1440 px) sem overflow e axe sem violações
+  nas regras selecionadas em 375/1440 px. Foco de 3 px conferido com contrastes
+  6,05:1, 11,90:1 e 4,85:1 nas chamadas principais. Ordem móvel conferida também
+  em 640 px. Evidências e capturas em `.cache/home-20261111/`.
+- [x] Atualizar o Docker local e registrar a alteração em um commit local.
+
+A primeira prévia Docker reteve o esquema antigo da configuração durante o
+hot reload; a imagem foi reconstruída. A leitura da nova opção é tolerante à
+ausência do campo, preservando a abertura textual enquanto o conteúdo sincroniza.
+Os limites de homologação editorial, direitos de imagem e acessibilidade manual
+continuam vigentes; esta mudança não libera fotos em rascunho no build público.

@@ -25,6 +25,7 @@ export const instituteSchema = base.extend({
   ui: z.record(z.string(), z.string()).default({}),
   navigation: z.array(z.object({ label: text, href: text })).default([]),
   institutionalLinks: z.array(z.object({ label: text, href: text })).default([]),
+  homeHeroSources: z.array(text).max(2).default([]),
   areas: z.array(z.object({ title: text, description: text })).default([]),
 });
 export const projectSchema = base.extend({

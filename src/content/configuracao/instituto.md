@@ -5,6 +5,9 @@ draft: false
 telefoneE164: '+5562996440254'
 email: contato@institutofluir.org.br
 siteUrl: https://institutofluir.org.br
+homeHeroSources:
+  - festival-das-minas-2026
+  - programa-raias-do-amanha-abre-matriculas-para-aulas-gratuitas-de-natacao-em-goiania
 cnpj: 45.574.799/0001-68
 navigation:
   - { label: Início, href: / }

@@ -12,5 +12,5 @@ const contact = contactLinks(institute.telefoneE164);
       {institute.email && <a class="footer-email" href={`mailto:${institute.email}`}>{institute.email}</a>}
     </div>
   </div>
-  <div class="footer-bottom"><p>© {new Date().getFullYear()} {ui.footerLegal}{institute.cnpj && <span class="cnpj">{ui.cnpj} {institute.cnpj}</span>}</p><nav aria-label={ui.footerLegal}><a href="/parceiros/">{ui.partners}</a><a href="/faq/">{ui.faq}</a><a href="/rss.xml">{ui.rss}</a><a href="/politica-de-privacidade/">{ui.privacy}</a><a href="/acessibilidade/">{ui.accessibility}</a></nav></div>
+  <div class="footer-bottom"><p>© {new Date().getFullYear()} {ui.footerLegal}{institute.cnpj && <span class="cnpj">{ui.cnpj} {institute.cnpj}</span>}</p><nav aria-label={ui.footerLegal}><a href="/parceiros/">{ui.partners}</a><a href="/faq/">{ui.faq}</a><a href="/politica-de-privacidade/">{ui.privacy}</a><a href="/acessibilidade/">{ui.accessibility}</a></nav></div>
 </div></footer>

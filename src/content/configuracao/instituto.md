@@ -73,7 +73,6 @@ ui:
   newsPageLabel: 'Página {page} de notícias'
   rssTitle: Notícias do Instituto Fluir
   newsFeedDescription: Atualizações publicadas pelo Instituto Fluir.
-  rss: Acompanhar por RSS
   partners: Parceiros e apoios
   allPartners: Conhecer os parceiros
   importedReviewNotice: Conteúdo recuperado do site anterior para revisão local. Dados históricos e composição da equipe ainda precisam de conferência.

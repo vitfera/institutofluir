@@ -323,3 +323,11 @@ foi conferido também com eventos de toque via CDP no Chrome emulado; celular
 real permanece no checklist humano. Evidências em
 `.cache/projeto-interno-20261111/modal-qa.json` e capturas `modal-375.png` e
 `modal-1440.png`. Docker reconstruído e saudável em 3018.
+
+## Rodapé sem atalho RSS — 11/11/2026
+
+- [x] Retirar “Acompanhar por RSS”, incluído sem pedido do responsável, do
+  rodapé e remover seu texto de interface sem uso.
+- [x] Build/verificador passaram. Ausência do link conferida nos 24 HTMLs e
+  nas páginas Início, Raias e Contato do Docker local, reconstruído e saudável.
+  Correção registrada em commit específico.

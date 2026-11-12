@@ -158,6 +158,17 @@ ui:
   statusCompleted: Concluído
   projectStatus: Situação do projeto
   projectCity: Localidade
+  projectAbout: Sobre o projeto
+  projectInfo: Informações do projeto
+  projectSections: Nesta página
+  projectGalleryLink: Galeria
+  projectGalleryEyebrow: Olhares do projeto
+  projectGalleryHint: Selecione uma imagem para abrir em tamanho completo.
+  projectGalleryEmptyTitle: Novos registros em breve
+  projectGalleryEmptyDescription: Este espaço vai reunir as imagens do projeto.
+  projectNews: Notícias do projeto
+  projectResources: Acompanhe o projeto
+  projectResourcesEyebrow: Documentos e parcerias
   organization: Organização da sociedade civil
   period: Vigência
   startDate: Início

@@ -31,3 +31,4 @@ wp-config.php
 *.log
 __pycache__/
 *.py[cod]
+.gstack/

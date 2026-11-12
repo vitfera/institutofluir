@@ -18,6 +18,7 @@ featured: false
 draft: true
 partnerships: []
 gallery: []
+gallerySources: []
 indicators: []
 updatedAt: null
 ---
@@ -46,6 +47,13 @@ updatedAt: null
 ```
 
 Quando houver várias parcerias, preencher `partnerships: ["slug-parceria-a", "slug-parceria-b"]` e validar os alvos no build.
+
+`gallery` recebe imagens próprias com `src`, `alt`, `width` e `height`.
+Alternativamente, `gallerySources` seleciona os slugs das notícias cujas imagens
+devem compor a galeria. A seleção exige vínculo da notícia com o projeto e respeita
+a visibilidade editorial: fotos de notícias em rascunho só aparecem em dev.
+A galeria própria tem prioridade; arquivos repetidos são exibidos uma única vez.
+Sem imagens disponíveis, a página mantém um espaço para registros futuros.
 
 ## 2. Transparência/MROSC `src/content/parcerias/identificador.md`
 

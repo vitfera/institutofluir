@@ -40,6 +40,10 @@ parceiros e indicadores. Nenhum backend de produção foi introduzido.
   Fluir Lab e Batuquinho. Notícias e documentos relacionados por slug.
   Capas/galerias próprias, localidade, datas e situação têm campos tipados;
   a revisão local também mostra capas das notícias relacionadas.
+- Páginas internas dos projetos com abertura azul-marinho, foto panorâmica,
+  resumo amplo, quadro de informações, galeria e notícias relacionadas em cards.
+  A galeria usa imagens próprias ou fontes selecionadas em `gallerySources`;
+  projetos sem imagens mantêm uma composição para futuros registros.
 - Indicadores tipados distinguem meta e realizado e exigem fonte/período.
   Nenhum indicador real foi inventado para preencher a interface.
 - Parceiros recuperados como rascunhos; publicação exige fonte/conferência.
@@ -106,6 +110,15 @@ sintética. Cinco páginas foram conferidas em cinco larguras sem overflow;
 os filtros e o índice de revisão funcionaram, e axe não apontou violações nas
 regras selecionadas em duas páginas. Fonte e limites em
 [PROJETOS_PDF_LOCAL.md](migracao/PROJETOS_PDF_LOCAL.md).
+
+No redesenho das páginas de projeto passaram check, 35 testes Node, os 12 casos
+de revisão, 14 estáticos e publicação sintética. Foram conferidos 30 layouts
+(seis projetos em cinco larguras), carregamento das galerias e links por teclado.
+Axe sem violações nas regras selecionadas em três páginas a 375/1440 px.
+O resumo do Fluir Lab passou de duas para uma linha no desktop, mantendo reflow
+no celular. Docker local reconstruído e saudável; evidências em
+`.cache/projeto-interno-20261111/`. Galerias de fontes em rascunho permanecem
+excluídas do build, com espaço para registros futuros nesse ambiente.
 
 Mapa de 161 URLs consolidado, com conflitos dos dois projetos resolvidos pela
 preservação da rota de projeto. Inscrições ficam retidas para homologação do

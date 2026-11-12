@@ -17,5 +17,5 @@ test('chamamentos ficam agrupados por projeto e fora da transparência', async (
   await expect(page.locator('.document-group > h2').first()).toHaveText('Documentos institucionais');
   await page.goto('/projetos/festival-das-minas/');
   await expect(page.getByRole('heading', { name: 'Chamamentos do projeto', exact: true })).toBeVisible();
-  await expect(page.locator('.related-links a[href="/documentos/edital-de-cotacao-eletronica-001-2026/"]')).toBeVisible();
+  await expect(page.locator('.project-resource-groups a[href="/documentos/edital-de-cotacao-eletronica-001-2026/"]')).toBeVisible();
 });

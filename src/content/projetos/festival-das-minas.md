@@ -8,6 +8,9 @@ featured: true
 partnerships: []
 indicators: []
 gallery: []
+gallerySources:
+  - festival-das-minas-2026
+  - emenda-da-deputada-adriana-accorsi-fortalece-120-empreendedoras-no-festival-das-minas-em-goiania
 sourceUrl: https://institutofluir.org.br/projetos/festival-das-minas/
 ---
 

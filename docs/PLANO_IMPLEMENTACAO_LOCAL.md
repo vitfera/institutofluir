@@ -238,3 +238,55 @@ parlamentar, com previsões de 2027; não comprova captação ou execução conc
   sem overflow, os quatro filtros de área e os links do índice de revisão.
   Axe sem violações nas regras selecionadas em Projetos e Fluir Lab. Capturas
   por trecho no celular, captura desktop e relatório em `.cache/projetos-pdf-20261111/`.
+
+## Páginas internas dos projetos — 11/11/2026
+
+Direção solicitada: uma apresentação visual mais forte, resumo sem coluna estreita,
+galeria presente mesmo sem fotos cadastradas e notícias relacionadas em cards.
+A implementação segue a linguagem fotográfica e as cores aprovadas para a home.
+
+- [x] Criar abertura própria com título, resumo amplo, navegação para as seções e
+  imagem panorâmica após o texto. Usar apenas imagens próprias ou de notícias
+  relacionadas visíveis no ambiente; não liberar imagens em revisão no build.
+- [x] Destacar a apresentação e os dados existentes sem inventar conteúdo,
+  números ou resultados. Manter documentos, chamamentos e parcerias relacionados.
+- [x] Exibir galeria com imagens próprias ou do acervo relacionado, deduplicadas;
+  quando vazia, mostrar uma composição reservada para futuros registros, sem
+  imagens falsas, links inativos ou controles sem ação.
+- [x] Usar NewsCard nas notícias relacionadas, com foto, data, resumo e título
+  em h3 sob o título da seção. Preservar h2 nos outros usos do componente.
+- [x] Testar os estados com e sem mídia, hierarquia, destinos e barreiras de
+  publicação. Conferir reflow de 320 a 1440 px, teclado e regras axe; atualizar
+  Docker local e registrar o ajuste em um commit.
+
+Arquivos previstos: `src/pages/projetos/[slug].astro`, componentes próprios de
+abertura/galeria, `src/styles/project-detail.css`, seleção de imagens relacionada
+em `src/lib/`, `NewsCard.astro` e sua tipografia em `editorial.css`. Textos da
+interface continuam no Markdown de configuração. Verificações: testes Node e
+de navegador para seleção de mídia, estados da galeria e cards, seguidos de
+check, build/verificador e publicação sintética.
+
+Implementado com `ProjectHero`, `ProjectGallery` e seleção de mídia em
+`project-media.ts`. `gallerySources` nos Markdown seleciona três fontes do Raias
+e duas do Festival, sem transformar as demais capas ilustrativas em fotos do
+projeto. A seleção respeita os rascunhos das fontes e não altera a aprovação
+de publicação dessas imagens. Galeria própria continua com prioridade.
+
+Check sem erros, avisos ou hints e 35 testes Node passaram. Os 12 casos da
+revisão local e os 14 estáticos passaram; os quatro casos de projeto/chamamento
+foram repetidos após a seleção das galerias. Dois seletores da estrutura anterior
+foram corrigidos. Build/verificador e publicação sintética passaram; o artefato
+mantém 24 HTMLs/22 páginas Pagefind, sem imagens pendentes ou novas rotas draft.
+
+Conferidos os seis projetos em cinco larguras de 320 a 1440 px: 30 layouts sem
+overflow ou IDs repetidos. Todas as imagens das duas galerias carregaram, os
+links de seção funcionaram por teclado e não houve erros de JavaScript. Resumo
+do Fluir Lab em uma linha a 1440 px (1024 px disponíveis), com reflow no celular.
+Axe sem violações nas regras selecionadas em Raias, Festival e Fluir Lab a
+375/1440 px. Revisão estática final sem novos achados acionáveis. Capturas e
+relatório em `.cache/projeto-interno-20261111/`.
+
+Docker reconstruído e saudável em 3018. A ferramenta browse não pôde iniciar
+seu daemon por ausência de Bun; as verificações usaram Playwright/Chrome já
+instalados no projeto. A homologação manual completa de acessibilidade segue
+pendente conforme o checklist geral.

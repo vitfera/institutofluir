@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { ProjectImage } from '../lib/project-media';
+import { getInstitute } from '../lib/content';
+import { thumbnailUrl } from '../lib/migrated-assets';
+import Icon from './Icon.astro';
+interface Props { project: CollectionEntry<'projetos'>; cover?: ProjectImage; hasNews: boolean }
+const { project, cover, hasNews } = Astro.props;
+const { ui, navigation } = await getInstitute();
+const projectsLabel = navigation.find(link => link.href === '/projetos/')!.label;
+---
+<header class="project-hero">
+  <div class="container">
+    <a class="project-back" href="/projetos/"><Icon name="arrow" size={18} />{projectsLabel}</a>
+    <div class="project-hero-labels"><p class="eyebrow">{project.data.area}</p>{project.data.draft && <span class="review-badge">{ui.reviewBadge}</span>}</div>
+    <h1 data-pagefind-meta="title">{project.data.title}</h1>
+    <p class="lede" data-pagefind-meta="description">{project.data.description}</p>
+    <nav class="project-jump-links" aria-label={ui.projectSections}>
+      <a href="#sobre">{ui.projectAbout}<Icon name="arrow" size={18} /></a>
+      <a href="#galeria">{ui.projectGalleryLink}<Icon name="arrow" size={18} /></a>
+      {hasNews && <a href="#noticias">{navigation.find(link => link.href === '/noticias/')!.label}<Icon name="arrow" size={18} /></a>}
+    </nav>
+    {cover && <figure class="project-hero-photo"><img src={cover.src} srcset={cover.width > 640 ? `${thumbnailUrl(cover.src)} 640w, ${cover.src} ${cover.width}w` : undefined} sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1288px) calc(100vw - 48px), 1240px" width={cover.width} height={cover.height} alt={cover.alt} loading="eager" fetchpriority="high" decoding="async" /></figure>}
+  </div>
+</header>

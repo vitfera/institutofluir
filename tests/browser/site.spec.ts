@@ -54,6 +54,14 @@ test('portfólio em revisão e PDF de referência ficam fora do site estático',
   expect((await request.get('/Projetos%20Instituto%20Fluir.pdf')).status()).toBe(404);
 });
 
+test('página pública do projeto reserva a galeria sem publicar mídia em revisão', async ({ page }) => {
+  await page.goto('/projetos/festival-das-minas/');
+  const gallery = page.getByRole('region', { name: 'Galeria de imagens', exact: true });
+  await expect(gallery).toContainText('Novos registros em breve');
+  await expect(gallery.locator('img')).toHaveCount(0);
+  await expect(page.locator('.project-hero img, .project-news .news-card')).toHaveCount(0);
+});
+
 test('home, projetos e transparência refluem entre 320 e 1440 pixels', async ({page}) => {
   for (const width of [320,375,768,1024,1440]) {
     await page.setViewportSize({width,height:900});

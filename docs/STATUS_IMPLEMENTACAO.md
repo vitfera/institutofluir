@@ -44,6 +44,9 @@ parceiros e indicadores. Nenhum backend de produção foi introduzido.
   resumo amplo, quadro de informações, galeria e notícias relacionadas em cards.
   A galeria usa imagens próprias ou fontes selecionadas em `gallerySources`;
   projetos sem imagens mantêm uma composição para futuros registros.
+  As imagens abrem em modal na mesma página, com setas, teclado, gesto horizontal,
+  legenda e contador. Fechar restaura o foco e a rolagem; sem JavaScript, o link
+  abre a imagem na mesma aba.
 - Indicadores tipados distinguem meta e realizado e exigem fonte/período.
   Nenhum indicador real foi inventado para preencher a interface.
 - Parceiros recuperados como rascunhos; publicação exige fonte/conferência.
@@ -119,6 +122,13 @@ O resumo do Fluir Lab passou de duas para uma linha no desktop, mantendo reflow
 no celular. Docker local reconstruído e saudável; evidências em
 `.cache/projeto-interno-20261111/`. Galerias de fontes em rascunho permanecem
 excluídas do build, com espaço para registros futuros nesse ambiente.
+
+O modal da galeria passou em seis testes pertinentes e foi conferido no Docker
+em seis dimensões, incluindo celular na horizontal, sem overflow ou erros de
+JavaScript. Foco cíclico, Escape, clique fora, botões de 44 px e gesto de toque
+emulado foram verificados. Axe sem violações nas regras selecionadas a 375/1440
+px; publicação sintética verificou também a galeria com uma única imagem
+aprovada de teste. Evidências em `.cache/projeto-interno-20261111/modal-qa.json`.
 
 Mapa de 161 URLs consolidado, com conflitos dos dois projetos resolvidos pela
 preservação da rota de projeto. Inscrições ficam retidas para homologação do

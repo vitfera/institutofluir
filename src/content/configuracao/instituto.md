@@ -163,7 +163,10 @@ ui:
   projectSections: Nesta página
   projectGalleryLink: Galeria
   projectGalleryEyebrow: Olhares do projeto
-  projectGalleryHint: Selecione uma imagem para abrir em tamanho completo.
+  projectGalleryHint: Selecione uma imagem para ampliar e navegar pela galeria.
+  galleryClose: Fechar galeria
+  galleryPrevious: Imagem anterior
+  galleryNext: Próxima imagem
   projectGalleryEmptyTitle: Novos registros em breve
   projectGalleryEmptyDescription: Este espaço vai reunir as imagens do projeto.
   projectNews: Notícias do projeto

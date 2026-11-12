@@ -1,0 +1,107 @@
+---
+import type { ProjectImage } from '../lib/project-media';
+import { getInstitute } from '../lib/content';
+import Icon from './Icon.astro';
+import '../styles/gallery-modal.css';
+interface Props { initialImage: ProjectImage; count: number }
+const { initialImage, count } = Astro.props;
+const { ui } = await getInstitute();
+---
+<dialog class="gallery-modal" id="project-gallery-modal" aria-labelledby="project-gallery-modal-title">
+  <div class="gallery-modal-header"><h2 id="project-gallery-modal-title">{ui.gallery}</h2><button type="button" data-gallery-close aria-label={ui.galleryClose}><Icon name="close" /></button></div>
+  <figure class="gallery-modal-figure">
+    <div class="gallery-modal-stage" data-gallery-stage><img data-gallery-current src={initialImage.src} alt={initialImage.alt} width={initialImage.width} height={initialImage.height} loading="lazy" decoding="async" /></div>
+    <figcaption data-gallery-caption aria-live="polite" aria-atomic="true">{initialImage.alt}</figcaption>
+  </figure>
+  <div class="gallery-modal-controls">
+    <button type="button" data-gallery-previous aria-label={ui.galleryPrevious} hidden={count < 2}><Icon name="arrow" /><span>{ui.galleryPrevious}</span></button>
+    <span data-gallery-count aria-live="polite" aria-atomic="true">1 / {count}</span>
+    <button type="button" data-gallery-next aria-label={ui.galleryNext} hidden={count < 2}><span>{ui.galleryNext}</span><Icon name="arrow" /></button>
+  </div>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#project-gallery-modal');
+  const links = [...(dialog?.closest('.project-gallery')?.querySelectorAll<HTMLAnchorElement>('[data-gallery-open]') ?? [])];
+  const image = dialog?.querySelector<HTMLImageElement>('[data-gallery-current]');
+  const caption = dialog?.querySelector<HTMLElement>('[data-gallery-caption]');
+  const count = dialog?.querySelector<HTMLElement>('[data-gallery-count]');
+  const close = dialog?.querySelector<HTMLButtonElement>('[data-gallery-close]');
+  const previous = dialog?.querySelector<HTMLButtonElement>('[data-gallery-previous]');
+  const next = dialog?.querySelector<HTMLButtonElement>('[data-gallery-next]');
+  const stage = dialog?.querySelector<HTMLElement>('[data-gallery-stage]');
+  if (dialog && image && caption && count && close && previous && next && stage && links.length) {
+    let index = 0;
+    let trigger: HTMLAnchorElement | undefined;
+    let previousOverflow = '';
+    let touchStart: { x: number; y: number } | undefined;
+    function show(position: number) {
+      index = (position + links.length) % links.length;
+      const source = links[index].querySelector('img')!;
+      image!.src = links[index].href;
+      image!.alt = source.alt;
+      image!.width = source.width;
+      image!.height = source.height;
+      caption!.textContent = source.alt;
+      count!.textContent = `${index + 1} / ${links.length}`;
+    }
+    links.forEach((link, position) => {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.setAttribute('aria-controls', dialog.id);
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        trigger = link;
+        show(position);
+        if (!dialog.open) {
+          previousOverflow = document.documentElement.style.overflow;
+          document.documentElement.style.overflow = 'hidden';
+          dialog.showModal();
+          close.focus();
+        }
+      });
+    });
+    previous.addEventListener('click', () => show(index - 1));
+    next.addEventListener('click', () => show(index + 1));
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      document.documentElement.style.overflow = previousOverflow;
+      trigger?.focus({ preventScroll: true });
+      touchStart = undefined;
+    });
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'Tab') {
+        const controls = [...dialog.querySelectorAll<HTMLButtonElement>('button')].filter(button => !button.hidden && !button.disabled);
+        const first = controls[0];
+        const last = controls.at(-1)!;
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(index + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+    stage.addEventListener('touchstart', event => {
+      touchStart = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : undefined;
+    }, { passive: true });
+    stage.addEventListener('touchend', event => {
+      const start = touchStart;
+      touchStart = undefined;
+      if (!start || !event.changedTouches.length) return;
+      const dx = event.changedTouches[0].clientX - start.x;
+      const dy = event.changedTouches[0].clientY - start.y;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) show(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    stage.addEventListener('touchcancel', () => { touchStart = undefined; }, { passive: true });
+  }
+</script>

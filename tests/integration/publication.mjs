@@ -293,6 +293,20 @@ try {
     assert.deepEqual(audit.violations,[],'Violação automática de acessibilidade na ficha sintética');
     accessibility.push({route,passedRules:audit.passes.length});
   }
+  await page.goto(`${serving.baseURL}${routes.project}`);
+  const galleryTrigger = page.locator('[data-gallery-open]').first();
+  await galleryTrigger.click();
+  const galleryModal = page.getByRole('dialog', {name:'Galeria de imagens',exact:true});
+  await galleryModal.waitFor({state:'visible'});
+  assert.equal(await galleryModal.locator('[data-gallery-count]').textContent(),'1 / 1');
+  assert.equal(await galleryModal.locator('[data-gallery-previous]').isVisible(),false);
+  assert.equal(await galleryModal.locator('[data-gallery-next]').isVisible(),false);
+  await galleryModal.locator('img').evaluate(image => image.decode());
+  const galleryAudit = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+  assert.deepEqual(galleryAudit.violations,[],'Violação automática no modal da galeria publicada');
+  accessibility.push({route:`${routes.project}#galeria`,passedRules:galleryAudit.passes.length});
+  await page.keyboard.press('Escape');
+  assert.equal(await galleryTrigger.evaluate(node => node === document.activeElement),true);
   await page.goto(`${serving.baseURL}${routes.news}`);
   await page.locator('.news-gallery img').scrollIntoViewIfNeeded();
   await page.waitForFunction(() => [...document.querySelectorAll('article img')].every(image => image.complete && image.naturalWidth > 0));

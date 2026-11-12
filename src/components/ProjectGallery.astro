@@ -3,6 +3,7 @@ import type { ProjectImage } from '../lib/project-media';
 import { getInstitute } from '../lib/content';
 import { thumbnailUrl } from '../lib/migrated-assets';
 import Icon from './Icon.astro';
+import ProjectGalleryModal from './ProjectGalleryModal.astro';
 interface Props { images: ProjectImage[] }
 const { images } = Astro.props;
 const { ui } = await getInstitute();
@@ -11,12 +12,13 @@ const { ui } = await getInstitute();
   <div class="container">
     <div class="project-section-heading"><div><p class="eyebrow">{ui.projectGalleryEyebrow}</p><h2 id="galeria">{ui.gallery}</h2></div>{images.length > 0 && <p>{ui.projectGalleryHint}</p>}</div>
     {images.length > 0 ? <div class:list={['project-gallery-grid', { 'project-gallery-grid--pair': images.length === 2 }]}>{images.map(image => <figure>
-      <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`${ui.openImage}: ${image.alt}`}><img src={thumbnailUrl(image.src)} srcset={image.width > 640 ? `${thumbnailUrl(image.src)} 640w, ${image.src} ${image.width}w` : undefined} sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1000px) 45vw, 800px" width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async" /><span class="project-image-open" aria-hidden="true"><Icon name="external" size={20} /></span></a>
+      <a href={image.src} data-gallery-open aria-label={`${ui.openImage}: ${image.alt}`}><img src={thumbnailUrl(image.src)} srcset={image.width > 640 ? `${thumbnailUrl(image.src)} 640w, ${image.src} ${image.width}w` : undefined} sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1000px) 45vw, 800px" width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async" /><span class="project-image-open" aria-hidden="true"><Icon name="image" size={20} /></span></a>
       <figcaption>{image.alt}</figcaption>
     </figure>)}</div> : <div class="project-gallery-empty">
       <div class="project-gallery-message"><Icon name="image" size={40} /><h3>{ui.projectGalleryEmptyTitle}</h3><p>{ui.projectGalleryEmptyDescription}</p></div>
       <div class="project-gallery-frame" aria-hidden="true"><Icon name="image" size={36} /></div>
       <div class="project-gallery-frame" aria-hidden="true"><Icon name="image" size={36} /></div>
     </div>}
+    {images.length > 0 && <ProjectGalleryModal initialImage={images[0]} count={images.length} />}
   </div>
 </section>

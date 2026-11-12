@@ -54,6 +54,9 @@ devem compor a galeria. A seleção exige vínculo da notícia com o projeto e r
 a visibilidade editorial: fotos de notícias em rascunho só aparecem em dev.
 A galeria própria tem prioridade; arquivos repetidos são exibidos uma única vez.
 Sem imagens disponíveis, a página mantém um espaço para registros futuros.
+As imagens abrem em um modal na própria página, com setas, teclado, gesto
+horizontal no celular e retorno de foco ao fechar. Sem JavaScript, os links
+continuam dando acesso à imagem na mesma aba.
 
 ## 2. Transparência/MROSC `src/content/parcerias/identificador.md`
 

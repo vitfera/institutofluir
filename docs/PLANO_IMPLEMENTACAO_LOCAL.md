@@ -290,3 +290,36 @@ Docker reconstruído e saudável em 3018. A ferramenta browse não pôde iniciar
 seu daemon por ausência de Bun; as verificações usaram Playwright/Chrome já
 instalados no projeto. A homologação manual completa de acessibilidade segue
 pendente conforme o checklist geral.
+
+## Modal da galeria de projetos — 11/11/2026
+
+Retorno do responsável: abrir a imagem na própria página e permitir passar para
+os lados. Substituir o destino em outra aba por um modal com a imagem inteira,
+legenda e contador, setas de navegação, teclado e gesto horizontal no celular.
+
+- [x] Criar teste que confirme abertura na mesma página, mudança de foto por
+  setas/teclado e gesto de deslizar, fechamento com Escape e retorno de foco.
+- [x] Implementar com dialog nativo, sem dependências, preservando fallback
+  acessível sem JavaScript. Impedir rolagem da página atrás do modal e manter
+  os botões grandes no celular, a imagem inteira e o texto legível.
+- [x] Conferir desktop/celular, teclado, regras axe, estados vazios e barreiras
+  de publicação. Atualizar o Docker local e registrar um commit específico.
+
+Implementado em `ProjectGalleryModal.astro` e `gallery-modal.css`. A navegação é
+circular, preserva a legenda e o contador e mostra a imagem inteira. Escape,
+botão Fechar e clique fora encerram o modal; Tab/Shift+Tab percorrem seus controles
+e o fechamento restaura a rolagem e o foco na foto de origem. Galerias vazias
+não renderizam modal e uma única imagem não mostra setas sem ação.
+
+Check sem erros, avisos ou hints; build/verificador e seis testes de revisão
+pertinentes passaram. A publicação sintética verificou também o modal com uma
+imagem pública de teste, incluindo carregamento, ausência de setas, Escape,
+retorno de foco e regras axe. Rascunhos continuam fora do artefato.
+
+Modal conferido em seis dimensões entre 320x568 e 1440x1000, incluindo 812x375:
+sem overflow, botões de pelo menos 44 px e foco contido. Axe sem violações nas
+regras selecionadas a 375/1440 px, sem erros de JavaScript. O gesto horizontal
+foi conferido também com eventos de toque via CDP no Chrome emulado; celular
+real permanece no checklist humano. Evidências em
+`.cache/projeto-interno-20261111/modal-qa.json` e capturas `modal-375.png` e
+`modal-1440.png`. Docker reconstruído e saudável em 3018.

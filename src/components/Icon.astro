@@ -1,5 +1,5 @@
 ---
-interface Props { name: 'arrow' | 'search' | 'menu' | 'phone' | 'external' | 'chevron' | 'accessibility' | 'image' | 'close'; size?: number }
+interface Props { name: 'arrow' | 'search' | 'menu' | 'phone' | 'external' | 'chevron' | 'accessibility' | 'image' | 'close' | 'instagram' | 'linkedin'; size?: number }
 const { name, size = 22 } = Astro.props;
 const paths = {
   arrow: 'M4 12h16m-6-6 6 6-6 6', search: 'm16 16 5 5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
@@ -7,6 +7,8 @@ const paths = {
   external: 'M8 4h12v12M20 4 4 20', chevron: 'm6 9 6 6 6-6',
   image: 'M3 4h18v16H3ZM3 16l5-5 4 4 3-3 6 6M15 8h.01',
   close: 'm6 6 12 12M18 6 6 18',
+  instagram: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4ZM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M17.5 6.5h.01',
+  linkedin: 'M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM7 10v7M7 7v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4',
   accessibility: 'M12 7a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM6 9l6 1 6-1M12 10v5m0 0-4 5m4-5 4 5M12 23a11 11 0 1 0 0-22 11 11 0 0 0 0 22Z',
 };
 ---

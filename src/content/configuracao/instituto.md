@@ -5,6 +5,9 @@ draft: false
 telefoneE164: '+5562996440254'
 email: contato@institutofluir.org.br
 siteUrl: https://institutofluir.org.br
+socialLinks:
+  - { label: Instagram, href: 'https://www.instagram.com/fluirinstitutobr/', icon: instagram }
+  - { label: LinkedIn, href: 'https://www.linkedin.com/company/instituto-fluir/', icon: linkedin }
 homeHeroSources:
   - festival-das-minas-2026
   - programa-raias-do-amanha-abre-matriculas-para-aulas-gratuitas-de-natacao-em-goiania
@@ -33,6 +36,7 @@ ui:
   close: Fechar
   navigation: Navegação principal
   scrollProgress: Progresso da página
+  socialLinks: Redes sociais
   institutional: O Instituto
   search: Pesquisar no site
   searchLabel: O que você procura?

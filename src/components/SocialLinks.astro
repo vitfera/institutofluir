@@ -1,0 +1,8 @@
+---
+import '../styles/social-links.css';
+import { getInstitute } from '../lib/content';
+import Icon from './Icon.astro';
+const institute = await getInstitute();
+const links = institute.socialLinks ?? [];
+---
+{links.length > 0 && <nav class="social-links" aria-label={institute.ui.socialLinks}>{links.map(link => <a class="social-link" href={link.href} aria-label={link.label} title={link.label} target="_blank" rel="noopener noreferrer"><Icon name={link.icon} size={23} /></a>)}</nav>}

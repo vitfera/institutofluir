@@ -2,6 +2,7 @@
 import { getInstitute, contactLinks } from '../lib/content';
 import Icon from './Icon.astro';
 import SectionScenery from './SectionScenery.astro';
+import SocialLinks from './SocialLinks.astro';
 const institute = await getInstitute(); const { ui } = institute;
 const contact = contactLinks(institute.telefoneE164);
 ---
@@ -11,6 +12,7 @@ const contact = contactLinks(institute.telefoneE164);
     <div class="footer-contacts">
       <a class="footer-phone" href={contact.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`${ui.whatsappOnly}: ${contact.display}`}><span><small>{ui.whatsappOnly}</small>{contact.display}</span><Icon name="external" size={30} /></a>
       {institute.email && <a class="footer-email" href={`mailto:${institute.email}`}>{institute.email}</a>}
+      <SocialLinks />
     </div>
   </div>
   <div class="footer-bottom"><p>© {new Date().getFullYear()} {ui.footerLegal}{institute.cnpj && <span class="cnpj">{ui.cnpj} {institute.cnpj}</span>}</p><nav aria-label={ui.footerLegal}><a href="/parceiros/">{ui.partners}</a><a href="/faq/">{ui.faq}</a><a href="/politica-de-privacidade/">{ui.privacy}</a><a href="/acessibilidade/">{ui.accessibility}</a></nav></div>

@@ -1,7 +1,7 @@
 # Estado do projeto — Instituto Fluir
 
-Atualizado em 11/11/2026, após os ajustes de interface. O aceite final pelo
-responsável continua pendente.
+Atualizado em 13/11/2026, após autorização dos commits de decoração e movimento.
+O aceite final pelo responsável continua pendente.
 Staging e hospedagem ficam para depois da validação local, por decisão do responsável.
 
 Plano de referência: [PLANO_IMPLEMENTACAO_LOCAL.md](PLANO_IMPLEMENTACAO_LOCAL.md),
@@ -15,6 +15,11 @@ Coleções: configuração, páginas, projetos, notícias, FAQ, documentos, parc
 parceiros e indicadores. Nenhum backend de produção foi introduzido.
 
 - Home, navegação mobile/desktop, Projetos no primeiro nível e contato único.
+- Formas abstratas e degradês, parallax nos fundos,
+  cards com contorno/sombra e inclinação ao mouse, menu com realce de interação
+  e barra de progresso fixa no topo. Movimento reduzido e toque mantêm fundos
+  e cards estáveis. Instagram e LinkedIn confirmados pelo responsável, com
+  ícones interativos no rodapé e destinos na configuração Markdown.
 - Botão Libras fixo em todas as páginas, integrado ao VLibras oficial sob
   demanda; teclado, ajuda em falhas e instruções sem JavaScript. Ver
   [integração e evidências](INTEGRACAO_VLIBRAS.md).
@@ -135,6 +140,19 @@ preservação da rota de projeto. Inscrições ficam retidas para homologação 
 fluxo; arquivos legados e destinos pendentes têm ações por URL. O gerador rejeita
 rascunhos, caminhos inseguros, ciclos e mudanças indevidas em projetos, incluindo
 URLs sem barra. Nenhuma regra 301 foi aprovada/ativada.
+
+Na prévia de movimento de 12/11 passaram check, 35 testes Node, 14 estáticos,
+os 20 casos de revisão e publicação sintética. Foram conferidos 35 layouts e
+oito verificações axe, sem overflow ou violações nas regras selecionadas.
+Capturas e relatório em `.cache/visual-movimento-20261112/`. O Docker local não
+respondeu; aquela conferência usou o Astro em `http://localhost:4330/`.
+A prévia permaneceu sem commit em 12/11, conforme pedido inicial. Em 13/11,
+o responsável autorizou commits locais por etapa. As mudanças de código foram
+registradas em `0feaa00`, `8ecfcb3`, `76a3b05` e `ca0bdce`; a documentação tem
+commit próprio. Check, 35 testes Node, 20 de revisão, 14 estáticos e
+build/verificador foram repetidos com sucesso em 13/11 após separar os estilos
+por componente. Artefatos de navegador em `.cache/commits-20261113/`.
+Sem push ou deploy; a operação do Docker não foi repetida nesta etapa.
 
 ## Git e operação
 

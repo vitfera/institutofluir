@@ -33,3 +33,22 @@
 ## 4. Limitações do acervo capturado
 
 As capturas são desktop e comprimidas em PDFs de uma página. A estrutura de código HTML, o comportamento de menu/formulários, os assets originais, as respostas fechadas do FAQ, os demonstrativos e as notícias completas **ainda dependem de exportação WordPress/cPanel**.
+
+## 5. Formas e movimento — 12–13/11/2026
+
+Pedido do responsável: complementar a linguagem fotográfica com arcos, faixas
+curvas, pontos e degradês da paleta existente. Prévia preparada em 12/11, com
+registro em commits por etapa autorizado em 13/11. O aceite visual final segue
+pendente.
+As camadas ficam atrás do conteúdo, recortadas por seção, sem receber cliques.
+Cards recebem contorno, sombra e inclinação limitada a dois graus por eixo.
+O menu usa sublinhado e deslocamentos curtos; redes sociais usam alvos de 48 px.
+
+Parallax e inclinação funcionam apenas com mouse, hover, largura a partir de
+768 px e preferência de movimento normal. Com toque ou movimento reduzido,
+as formas e os cards ficam estáveis. Não há animação contínua em repouso.
+A barra de progresso permanece funcional em todos esses modos e acompanha
+mudanças de altura do conteúdo. Preservar a leitura, o foco e a ordem móvel.
+
+Instagram e LinkedIn foram confirmados pelo responsável e têm fonte única no
+Markdown de configuração. Não acrescentar outros perfis por suposição.

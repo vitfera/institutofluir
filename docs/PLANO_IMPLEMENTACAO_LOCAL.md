@@ -331,3 +331,81 @@ real permanece no checklist humano. Evidências em
 - [x] Build/verificador passaram. Ausência do link conferida nos 24 HTMLs e
   nas páginas Início, Raias e Contato do Docker local, reconstruído e saudável.
   Correção registrada em commit específico.
+
+## Formas, profundidade e movimento — 12–13/11/2026
+
+Pedido do responsável: fundos abstratos com cores/degradês da paleta e parallax,
+cards com contorno/sombra e interação com o mouse, progresso da rolagem acima
+do header, movimento no menu e nos ícones das redes sociais. A prévia foi
+preparada sem commit em 12/11; em 13/11, o responsável autorizou registrar
+as alterações em commits por etapa.
+
+Direção: arcos, faixas curvas e pontos nas bordas das seções, em camadas atrás
+do conteúdo; inclinação pequena nos cards; menu com sublinhado e deslocamento
+de ícones; redes sociais com botões de 48 px. Sem animação contínua em repouso.
+Manter fotos, textos, destinos e ordem móvel da home.
+
+- [x] Implementar camadas decorativas em CSS/HTML na home, projetos, aberturas
+  internas e rodapé, com variações de paleta e movimento de fundo por rolagem/mouse.
+- [x] Acrescentar profundidade e realce aos cards e interação no menu, preservando
+  foco, submenus, toque e links. Ícones sociais com destinos em configuração Markdown.
+- [x] Adicionar indicador de progresso, atualizando em rolagem e mudanças de
+  altura da página. Desativar inclinação/parallax com movimento reduzido e toque.
+- [x] Testar progresso, interação, movimento reduzido, reflow, galeria, busca e
+  menu; conferir a prévia local e registrar evidências antes dos commits.
+  Docker local não respondeu; a conferência usou o Astro em 4330, conforme abaixo.
+
+Componentes de decoração e progresso, CSS e controlador de movimento ficam
+separados da seleção editorial de conteúdo. Os estilos de fundos e de redes
+sociais são importados por seus próprios componentes, permitindo etapas
+independentes no histórico. O controlador usa requestAnimationFrame
+sob demanda e observa somente seções visíveis, sem dependências de animação.
+
+Implementados `SectionScenery`, `VisualEffects`, `SocialLinks` e o controlador
+`src/scripts/visual-effects.ts`. As fotos, o conteúdo editorial e as barreiras
+de publicação permanecem sob as regras existentes. Instagram `@fluirinstitutobr`
+e LinkedIn `/company/instituto-fluir` foram confirmados pelo responsável neste
+ajuste e cadastrados em `src/content/configuracao/instituto.md`.
+
+Check sem erros/avisos/hints; 35 testes Node, 14 estáticos, os 20 casos de revisão
+(incluindo quatro de movimento) e publicação sintética passaram. O build continua
+com 24 HTMLs e 22 páginas Pagefind. A checagem também corrigiu a anotação
+HTMLImageElement de um teste de galeria existente. A revisão estática não apontou
+problemas acionáveis.
+
+Conferidos 35 layouts: sete páginas em cinco larguras (320–1440 px), sem overflow
+ou IDs repetidos. Axe sem violações nas regras selecionadas em Home, Raias,
+Transparência e Contato a 375/1440 px. Inclinação, fundo por rolagem, efeitos de
+menu/redes, Escape no submenu, progresso após filtro, toque e movimento reduzido
+foram conferidos. A ordem móvel do banner foi preservada. Evidências e capturas
+em `.cache/visual-movimento-20261112/`, com relatório `qa.json`.
+
+Artefatos de Playwright passaram a ser ignorados pelo watcher do Vite, evitando
+recarregamentos por arquivos de QA gerados em .cache/, test-results/ e
+playwright-report/. A prévia visual foi conferida em `http://localhost:4330/` via Astro.
+O Docker local não respondeu ao compose nem ao HTTP em 3018; foi interrompido
+somente o comando compose pendente, sem reiniciar o Docker ou outros containers.
+A prévia de 12/11 permaneceu sem staging Git, commit ou push, conforme pedido
+inicial. Em 13/11, o registro local passou a ser autorizado; sem push ou deploy.
+
+### Registro em etapas — 13/11/2026
+
+Autorização do responsável: “faça commit por etapas”. Registro local separado em:
+
+1. `0feaa00` — preparação das verificações: watcher ignora artefatos de QA e
+   anotação de tipo corrigida no teste de galeria.
+2. `8ecfcb3` — fundos abstratos e degradês nas seções da home, projetos,
+   aberturas internas e rodapé, com CSS importado pelo componente de decoração.
+3. `76a3b05` — parallax, profundidade e inclinação dos cards, interação no menu
+   e barra de progresso, com quatro testes de movimento.
+4. `ca0bdce` — Instagram e LinkedIn confirmados, ícones interativos, estilos
+   próprios e configuração tipada em Markdown.
+5. Documentação — atualização deste plano, do status e das diretrizes visuais.
+
+Verificações repetidas em 13/11 após a separação dos estilos: check sem erros,
+avisos ou hints; 35 testes Node, 20 de revisão e 14 estáticos passaram.
+Build e verificador passaram com 24 HTMLs e 22 páginas no Pagefind, preservando
+a exclusão dos rascunhos e do PDF local. Os testes de navegador usam os scripts
+`test:review` e `test:browser`; seus artefatos ficam ignorados em
+`.cache/commits-20261113/`. O PDF de referência continua ignorado no Git.
+Sem push, deploy ou nova tentativa de operação do Docker neste registro.

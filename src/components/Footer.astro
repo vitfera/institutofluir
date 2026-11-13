@@ -1,10 +1,11 @@
 ---
 import { getInstitute, contactLinks } from '../lib/content';
 import Icon from './Icon.astro';
+import SectionScenery from './SectionScenery.astro';
 const institute = await getInstitute(); const { ui } = institute;
 const contact = contactLinks(institute.telefoneE164);
 ---
-<footer class="site-footer" data-pagefind-ignore><div class="container">
+<footer class="site-footer motion-scene" data-pagefind-ignore><SectionScenery variant="dots" /><div class="container">
   <div class="footer-top">
     <div><p class="eyebrow">{institute.title}</p><h2>{ui.footerTitle}</h2><p>{ui.footerDescription}</p></div>
     <div class="footer-contacts">

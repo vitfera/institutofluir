@@ -8,6 +8,7 @@ import NewsCard from '../components/NewsCard.astro';
 import PartnerList from '../components/PartnerList.astro';
 import IndicatorList from '../components/IndicatorList.astro';
 import HomeHero from '../components/HomeHero.astro';
+import SectionScenery from '../components/SectionScenery.astro';
 import { selectEditorial } from '../lib/migrated-assets';
 import '../styles/projects.css';
 import '../styles/home.css';
@@ -29,12 +30,12 @@ const indicators=await getCollection('indicadores',({data}) => !data.draft);
 <BaseLayout title={page.data.title} description={page.data.description}>
   <div class="home-page">
     <HomeHero photos={heroPhotos} />
-    <section class="home-purpose"><div class="section container"><div class="section-heading"><div><p class="eyebrow">{ui.institutional}</p><h2>{ui.purposeTitle}</h2></div><p>{ui.purposeDescription}</p></div><div class="area-grid">{areas.map((area, index) => <article class="area"><span class="area-number" aria-hidden="true">0{index + 1}</span><h3>{area.title}</h3><p>{area.description}</p></article>)}</div><a class="text-link" href="/institucional/">{ui.instituteCta}<Icon name="arrow" /></a></div></section>
-    <section class="project-callout home-projects"><div class="container callout-grid"><div><p class="eyebrow">{ui.projectsEyebrow}</p><h2>{ui.projectsTitle}</h2></div><div><p class="lede">{ui.projectsDescription}</p><a class="button button-outline" href="/projetos/">{ui.allProjects}<Icon name="arrow" /></a></div></div><div class="container project-grid home-projects-grid">{projects.map(project => <ProjectCard project={project} />)}</div></section>
-    <section class="home-transparency"><div class="section container transparency-home"><p class="eyebrow">{ui.transparencyEyebrow}</p><h2>{ui.transparencyTitle}</h2><p class="lede">{ui.transparencyDescription}</p><a class="button" href="/transparencia/">{ui.transparencyCta}<Icon name="arrow" /></a></div></section>
-    {news.length>0 && <section class="home-news"><div class="section container"><div class="section-heading"><h2>{ui.latestNews}</h2><a class="text-link" href="/noticias/">{ui.allNews}<Icon name="arrow" /></a></div><div class="news-grid">{news.map(entry => <NewsCard entry={entry} />)}</div></div></section>}
-    {indicators.length>0 && <section class="section container"><IndicatorList indicators={indicators} title={ui.homeIndicatorsTitle} /></section>}
-    {partners.length>0 && <section class="home-partners"><div class="section container"><div class="section-heading"><h2>{ui.partners}</h2><a class="text-link" href="/parceiros/">{ui.allPartners}<Icon name="arrow" /></a></div><PartnerList partners={partners} /></div></section>}
+    <section class="home-purpose motion-scene"><SectionScenery variant="ribbon" /><div class="section container"><div class="section-heading"><div><p class="eyebrow">{ui.institutional}</p><h2>{ui.purposeTitle}</h2></div><p>{ui.purposeDescription}</p></div><div class="area-grid">{areas.map((area, index) => <article class="area"><span class="area-number" aria-hidden="true">0{index + 1}</span><h3>{area.title}</h3><p>{area.description}</p></article>)}</div><a class="text-link" href="/institucional/">{ui.instituteCta}<Icon name="arrow" /></a></div></section>
+    <section class="project-callout home-projects motion-scene"><SectionScenery tone="dark" /><div class="container callout-grid"><div><p class="eyebrow">{ui.projectsEyebrow}</p><h2>{ui.projectsTitle}</h2></div><div><p class="lede">{ui.projectsDescription}</p><a class="button button-outline" href="/projetos/">{ui.allProjects}<Icon name="arrow" /></a></div></div><div class="container project-grid home-projects-grid">{projects.map(project => <ProjectCard project={project} />)}</div></section>
+    <section class="home-transparency motion-scene"><SectionScenery tone="dark" variant="ribbon" /><div class="section container transparency-home"><p class="eyebrow">{ui.transparencyEyebrow}</p><h2>{ui.transparencyTitle}</h2><p class="lede">{ui.transparencyDescription}</p><a class="button" href="/transparencia/">{ui.transparencyCta}<Icon name="arrow" /></a></div></section>
+    {news.length>0 && <section class="home-news motion-scene"><SectionScenery variant="dots" /><div class="section container"><div class="section-heading"><h2>{ui.latestNews}</h2><a class="text-link" href="/noticias/">{ui.allNews}<Icon name="arrow" /></a></div><div class="news-grid">{news.map(entry => <NewsCard entry={entry} />)}</div></div></section>}
+    {indicators.length>0 && <section class="section container motion-scene"><SectionScenery /><IndicatorList indicators={indicators} title={ui.homeIndicatorsTitle} /></section>}
+    {partners.length>0 && <section class="home-partners motion-scene"><SectionScenery variant="ribbon" /><div class="section container"><div class="section-heading"><h2>{ui.partners}</h2><a class="text-link" href="/parceiros/">{ui.allPartners}<Icon name="arrow" /></a></div><PartnerList partners={partners} /></div></section>}
   </div>
 </BaseLayout>
 <style>.home-projects-grid { margin-top: 3rem; color: var(--ink); }</style>

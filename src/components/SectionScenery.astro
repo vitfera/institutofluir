@@ -1,0 +1,8 @@
+---
+import '../styles/section-scenery.css';
+interface Props { variant?: 'orbit' | 'ribbon' | 'dots'; tone?: 'light' | 'dark' }
+const { variant = 'orbit', tone = 'light' } = Astro.props;
+---
+<div class:list={['section-scenery', `scenery--${variant}`, `scenery--${tone}`]} aria-hidden="true">
+  <div class="scenery-drift"><span class="scenery-glow"></span><span class="scenery-orbit"></span><span class="scenery-ribbon"></span><span class="scenery-dots"></span></div>
+</div>

@@ -4,11 +4,13 @@ import { getInstitute } from '../lib/content';
 import { thumbnailUrl } from '../lib/migrated-assets';
 import Icon from './Icon.astro';
 import ProjectGalleryModal from './ProjectGalleryModal.astro';
+import SectionScenery from './SectionScenery.astro';
 interface Props { images: ProjectImage[] }
 const { images } = Astro.props;
 const { ui } = await getInstitute();
 ---
-<section class="project-gallery section" aria-labelledby="galeria">
+<section class="project-gallery section motion-scene" aria-labelledby="galeria">
+  <SectionScenery variant="ribbon" />
   <div class="container">
     <div class="project-section-heading"><div><p class="eyebrow">{ui.projectGalleryEyebrow}</p><h2 id="galeria">{ui.gallery}</h2></div>{images.length > 0 && <p>{ui.projectGalleryHint}</p>}</div>
     {images.length > 0 ? <div class:list={['project-gallery-grid', { 'project-gallery-grid--pair': images.length === 2 }]}>{images.map(image => <figure>

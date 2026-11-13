@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import SectionScenery from './SectionScenery.astro';
 import { getInstitute } from '../lib/content';
 import { thumbnailUrl } from '../lib/migrated-assets';
 interface Photo { src: string; alt: string; width: number; height: number; title: string; area?: string }
@@ -9,7 +10,8 @@ const [primary, secondary] = photos;
 const { ui, navigation } = await getInstitute();
 const transparencyLabel = navigation.find(link => link.href === '/transparencia/')?.label ?? ui.transparencyCta;
 ---
-<section class:list={['home-hero', { 'home-hero--photos': Boolean(primary) }]}>
+<section class:list={['home-hero', 'motion-scene', { 'home-hero--photos': Boolean(primary) }]}>
+  <SectionScenery tone="dark" />
   <div class="container home-hero-grid">
     <div class="hero-copy">
       <p class="eyebrow"><span class="status-dot" />{ui.heroEyebrow}</p>

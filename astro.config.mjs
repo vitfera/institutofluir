@@ -11,5 +11,8 @@ export default defineConfig({
     allowedHosts: ['institutofluir.victor.ferreira.nom.br'],
   },
   integrations: [sitemap({ filter: page => !['/404', '/busca', '/revisao'].some(path => new URL(page).pathname.startsWith(path)) })],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    server: { watch: { ignored: ['**/.cache/**', '**/test-results/**', '**/playwright-report/**'] } },
+  },
 });

@@ -63,7 +63,7 @@ test('modal mantém a imagem e os controles dentro de telas baixas', async ({ pa
     await page.goto('/projetos/raias-do-amanha/');
     await page.locator('[data-gallery-open]').first().click();
     const modal = page.locator('.gallery-modal');
-    await modal.locator('img').evaluate(image => image.decode());
+    await modal.locator('img').evaluate((image: HTMLImageElement) => image.decode());
     expect(await modal.evaluate(node => node.scrollHeight <= node.clientHeight)).toBe(true);
     const controls = await modal.locator('.gallery-modal-controls').boundingBox();
     expect(controls!.y + controls!.height).toBeLessThanOrEqual(viewport.height);

@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchResults from '../components/SearchResults.astro';
 import AccessibilityControl from '../components/AccessibilityControl.astro';
+import VisualEffects from '../components/VisualEffects.astro';
 import { getInstitute, validateSiteContent } from '../lib/content';
 interface Props { title: string; description: string; type?: string; noindex?: boolean; image?: string | null; imageAlt?: string; article?: {publishedAt?:string} }
 const { title, description, type = 'Institucional', noindex = false, image, imageAlt, article } = Astro.props;
@@ -43,7 +44,7 @@ const jsonLd=article ? [structuredData,{
   <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
   <script is:inline type="module" src="/pagefind/pagefind-component-ui.js"></script>
 </head><body>
-  <a class="skip-link" href="#conteudo">{institute.ui.skip}</a><Header />
+  <a class="skip-link" href="#conteudo">{institute.ui.skip}</a><VisualEffects /><Header />
   {import.meta.env.DEV && <aside class="review-banner" aria-label={institute.ui.reviewTitle}>{institute.ui.localReviewNotice} <a href="/revisao/">{institute.ui.reviewTitle}</a></aside>}
   <main id="conteudo" tabindex="-1" data-pagefind-body={noindex ? undefined : ''} data-pagefind-filter={`tipo:${type}`} data-pagefind-meta={`tipo:${type}`}><slot /></main><Footer />
   <pagefind-config bundle-path="/pagefind/" lang="pt"></pagefind-config>

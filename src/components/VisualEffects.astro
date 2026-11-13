@@ -1,0 +1,9 @@
+---
+import { getInstitute } from '../lib/content';
+import '../styles/visual-effects.css';
+const { ui } = await getInstitute();
+---
+<div class="page-progress" role="progressbar" aria-label={ui.scrollProgress} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden data-pagefind-ignore><span></span></div>
+<script>
+  import '../scripts/visual-effects';
+</script>

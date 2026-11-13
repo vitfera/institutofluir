@@ -32,6 +32,7 @@ ui:
   menu: Menu
   close: Fechar
   navigation: Navegação principal
+  scrollProgress: Progresso da página
   institutional: O Instituto
   search: Pesquisar no site
   searchLabel: O que você procura?

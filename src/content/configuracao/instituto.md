@@ -9,8 +9,8 @@ socialLinks:
   - { label: Instagram, href: 'https://www.instagram.com/fluirinstitutobr/', icon: instagram }
   - { label: LinkedIn, href: 'https://www.linkedin.com/company/instituto-fluir/', icon: linkedin }
 homeHeroSources:
-  - festival-das-minas-2026
   - programa-raias-do-amanha-abre-matriculas-para-aulas-gratuitas-de-natacao-em-goiania
+  - festival-das-minas-2026
 cnpj: 45.574.799/0001-68
 navigation:
   - { label: Início, href: / }

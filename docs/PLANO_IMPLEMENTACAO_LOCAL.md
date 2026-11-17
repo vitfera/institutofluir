@@ -409,3 +409,33 @@ a exclusão dos rascunhos e do PDF local. Os testes de navegador usam os scripts
 `test:review` e `test:browser`; seus artefatos ficam ignorados em
 `.cache/commits-20261113/`. O PDF de referência continua ignorado no Git.
 Sem push, deploy ou nova tentativa de operação do Docker neste registro.
+
+
+## Destaque da home e fotos dos projetos — 17/11/2026
+
+Pedido do responsável: inverter Raias do Amanhã e Festival das Minas no destaque
+fotográfico da home e aproveitar os registros da pasta local `fotos/`, copiando
+somente os arquivos selecionados para dentro do projeto.
+
+- [x] Etapa 1: inverter a ordem em `homeHeroSources`, preservar a composição e
+  conferir o resultado no teste de home; registrar um commit específico.
+- [ ] Etapa 2: conferir as 18 imagens de Raias e Laço Azul, selecionar registros
+  úteis sem duplicação, gerar WebP de até 1600 px e miniaturas de 640 px sem
+  metadados em `src/assets/noticias/`, usando o fluxo atual de mídia.
+- [ ] Cadastrar imagens e descrições nos Markdown dos projetos, preservando
+  Laço Azul em rascunho; ignorar a pasta original no Git e mantê-la fora do
+  contexto Docker. Não depender de `fotos/` para executar ou compilar o site.
+- [ ] Conferir home, galerias, modal, responsividade e exclusão de rascunhos;
+  registrar a origem das imagens em docs/ e criar o segundo commit local.
+
+Sem alteração de textos institucionais, datas de execução ou situação dos
+projetos. A home mantém texto antes das fotos no celular. Sem push ou deploy.
+
+
+Etapa 1 conferida: Raias na foto principal e Festival das Minas na foto de
+apoio, sem mudança de layout. Teste da home passou contra a prévia em 4330.
+O servidor adicional do Playwright excedeu 30 segundos na inicialização após
+a mudança da pasta para o volume externo; a verificação usou a prévia já
+ativa, com configuração temporária ignorada em `.cache/fotos-20261117/`.
+O teste passou a usar a origem configurada em `baseURL` para detectar imagens
+externas, permitindo a mesma verificação em qualquer porta local.

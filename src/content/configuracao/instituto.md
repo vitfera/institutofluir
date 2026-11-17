@@ -9,7 +9,7 @@ socialLinks:
   - { label: Instagram, href: 'https://www.instagram.com/fluirinstitutobr/', icon: instagram }
   - { label: LinkedIn, href: 'https://www.linkedin.com/company/instituto-fluir/', icon: linkedin }
 homeHeroSources:
-  - programa-raias-do-amanha-abre-matriculas-para-aulas-gratuitas-de-natacao-em-goiania
+  - raias-do-amanha
   - festival-das-minas-2026
 cnpj: 45.574.799/0001-68
 navigation:

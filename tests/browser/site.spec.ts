@@ -39,10 +39,12 @@ test('chamamentos públicos preservam a exclusão de documentos ainda em revisã
   }
 });
 
-test('banner preserva o título e não publica fotos de notícias ainda em revisão', async ({page, request}) => {
+test('banner usa foto própria do Raias e preserva a exclusão de notícias em revisão', async ({page, request}) => {
   await page.goto('/');
   await expect(page.getByRole('heading',{level:1})).toHaveText('Fluir é abrir caminhos.');
-  await expect(page.locator('.hero-photography img')).toHaveCount(0);
+  await expect(page.locator('.hero-main-photo img')).toHaveAttribute('src', '/imagens/noticias/raias-do-amanha-natacao.webp');
+  await expect(page.locator('.hero-main-photo figcaption')).toContainText('Raias do Amanhã');
+  await expect(page.locator('.hero-support-photo img')).toHaveCount(0);
   for (const file of ['wp-6762.webp','wp-6601.webp']) expect((await request.get(`/imagens/noticias/${file}`)).status()).toBe(404);
 });
 
@@ -99,4 +101,17 @@ test('navegação e acesso à busca permanecem disponíveis sem JavaScript', asy
   await expect(page.locator('#primary-nav').getByRole('link',{name:'Projetos',exact:true})).toBeVisible();
   await expect(page.getByRole('link',{name:'Pesquisar no site',exact:true})).toBeVisible();
   await context.close();
+});
+
+
+test('galeria própria do Raias é pública e fotos do Laço Azul continuam em revisão', async ({ page, request }) => {
+  await page.goto('/projetos/raias-do-amanha/');
+  await expect(page.locator('[data-gallery-open]')).toHaveCount(6);
+  for (const slug of ['raias-do-amanha-natacao', 'raias-do-amanha-vista-aerea']) {
+    for (const suffix of ['.webp', '-640.webp']) expect((await request.get(`/imagens/noticias/${slug}${suffix}`)).status()).toBe(200);
+  }
+  for (const slug of ['laco-azul-encontro', 'laco-azul-pintura']) {
+    for (const suffix of ['.webp', '-640.webp']) expect((await request.get(`/imagens/noticias/${slug}${suffix}`)).status()).toBe(404);
+  }
+  expect((await request.get('/fotos/raias/342A3368.jpg')).status()).toBe(404);
 });

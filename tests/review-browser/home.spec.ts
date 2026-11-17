@@ -9,6 +9,7 @@ test('home destaca fotografias locais dos projetos com prioridade e textos alter
   expect(await page.locator('.hero-main-photo img').count()).toBe(1);
   const main = page.locator('.hero-main-photo img');
   await expect(main).toHaveAttribute('alt', /\S+/);
+  await expect(main).toHaveAttribute('src', '/imagens/noticias/raias-do-amanha-natacao.webp');
   await expect(main).toHaveAttribute('fetchpriority', 'high');
   await expect(main).toHaveAttribute('loading', 'eager');
   await expect.poll(() => main.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);

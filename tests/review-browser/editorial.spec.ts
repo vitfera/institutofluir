@@ -38,10 +38,10 @@ test('home, parceiros, FAQ e organograma permitem revisão das fontes recuperada
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex, nofollow');
 });
 
-test('paginação de notícias permanece operável sem JavaScript',async ({browser}) => {
-  const context=await browser.newContext({javaScriptEnabled:false});
+test('paginação de notícias permanece operável sem JavaScript',async ({browser,baseURL}) => {
+  const context=await browser.newContext({javaScriptEnabled:false,baseURL});
   const page=await context.newPage();
-  await page.goto('http://127.0.0.1:4323/noticias/');
+  await page.goto('/noticias/');
   await expect(page.locator('[data-news-item]:visible')).toHaveCount(12);
   await page.getByRole('link',{name:'Página 2 de notícias',exact:true}).click();
   await expect(page.locator('[data-news-item]:visible')).toHaveCount(12);

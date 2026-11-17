@@ -419,13 +419,13 @@ somente os arquivos selecionados para dentro do projeto.
 
 - [x] Etapa 1: inverter a ordem em `homeHeroSources`, preservar a composição e
   conferir o resultado no teste de home; registrar um commit específico.
-- [ ] Etapa 2: conferir as 18 imagens de Raias e Laço Azul, selecionar registros
+- [x] Etapa 2: conferir as 18 imagens de Raias e Laço Azul, selecionar registros
   úteis sem duplicação, gerar WebP de até 1600 px e miniaturas de 640 px sem
   metadados em `src/assets/noticias/`, usando o fluxo atual de mídia.
-- [ ] Cadastrar imagens e descrições nos Markdown dos projetos, preservando
+- [x] Cadastrar imagens e descrições nos Markdown dos projetos, preservando
   Laço Azul em rascunho; ignorar a pasta original no Git e mantê-la fora do
   contexto Docker. Não depender de `fotos/` para executar ou compilar o site.
-- [ ] Conferir home, galerias, modal, responsividade e exclusão de rascunhos;
+- [x] Conferir home, galerias, modal, responsividade e exclusão de rascunhos;
   registrar a origem das imagens em docs/ e criar o segundo commit local.
 
 Sem alteração de textos institucionais, datas de execução ou situação dos
@@ -439,3 +439,36 @@ a mudança da pasta para o volume externo; a verificação usou a prévia já
 ativa, com configuração temporária ignorada em `.cache/fotos-20261117/`.
 O teste passou a usar a origem configurada em `baseURL` para detectar imagens
 externas, permitindo a mesma verificação em qualquer porta local.
+
+
+Etapa 1 registrada no commit `efc2fdd`. Na etapa 2 foram incorporadas seis
+fotos de Raias e seis de Laço Azul: 24 WebP, com versões grandes e de 640 px,
+sem metadados, somando 4.310.698 bytes. A capa própria do Raias alimenta também
+a home, mantendo Festival das Minas como foto de apoio na revisão local.
+`homeHeroSources` aceita slugs de projetos publicados em destaque ou de notícias
+visíveis no ambiente. Laço Azul preserva `draft: true`.
+
+`fotos/` está ignorada no Git e já é excluída pela lista permitida do Docker.
+Os originais selecionados foram conferidos por SHA-256 e permanecem intactos.
+A aplicação utiliza somente as cópias em src/assets/noticias/. A seleção e os
+nomes de origem estão em [FOTOS_PROJETOS.md](migracao/FOTOS_PROJETOS.md).
+
+Check sem erros, avisos ou hints; 35 testes Node, 22 casos de revisão e 15
+estáticos passaram. Na revisão, 20 passaram na rodada completa e dois foram
+repetidos após ajustar a quantidade dinâmica de fotos no teste de modal e a
+origem configurável no teste de paginação sem JavaScript. Os novos testes
+confirmam carregamento das duas galerias, navegação e retorno de foco.
+
+Build/verificador passaram: 24 HTMLs, 22 páginas Pagefind e as 12 versões WebP
+do Raias. Todas as 12 versões de Laço Azul continuam fora de dist/, assim como
+fotos/, o PDF local e as demais mídias em rascunho.
+
+Conferidos 15 layouts (home, Raias e Laço Azul, em 320, 375, 768, 1024 e 1440 px),
+sem overflow ou IDs repetidos; seis verificações axe sem violações nas regras
+selecionadas e nenhum erro de JavaScript. Fotos verticais inteiras no modal,
+fechamento e foco conferidos em 375/1440 px; no celular, o texto da home precede
+as fotografias. As 24 imagens responderam como WebP na revisão. Evidências em
+`.cache/fotos-20261117/qa.json`, capturas e `arquivos-verificados.json`.
+
+Prévia Astro mantida em `http://localhost:4330/`, conforme pedido do responsável.
+Sem push, deploy ou alteração de Docker nesta etapa.

@@ -1,6 +1,6 @@
 # Estado do projeto — Instituto Fluir
 
-Atualizado em 13/11/2026, após autorização dos commits de decoração e movimento.
+Atualizado em 17/11/2026, após a inversão do destaque da home e a seleção de fotos.
 O aceite final pelo responsável continua pendente.
 Staging e hospedagem ficam para depois da validação local, por decisão do responsável.
 
@@ -30,7 +30,9 @@ parceiros e indicadores. Nenhum backend de produção foi introduzido.
 - Home com notícias recentes e parceiros visíveis conforme o ambiente.
 - Abertura da home com fotografias dos projetos, fundo azul-marinho e seções
   com fundos coloridos. `homeHeroSources` seleciona as fontes no Markdown;
-  as fotos seguem a visibilidade editorial das notícias. No celular, texto e
+  Raias ocupa a imagem principal e Festival das Minas a imagem de apoio. As
+  fontes aceitam projetos publicados em destaque ou notícias visíveis no ambiente.
+  A nova capa própria do Raias aparece também no build estático. No celular, texto e
   chamadas aparecem antes das fotos; no desktop, elas ficam à direita.
 - RSS somente de notícias publicadas, timestamps GMT de origem, canonical,
   Open Graph/NewsArticle, sitemap, robots e busca Pagefind na lupa.
@@ -52,6 +54,11 @@ parceiros e indicadores. Nenhum backend de produção foi introduzido.
   As imagens abrem em modal na mesma página, com setas, teclado, gesto horizontal,
   legenda e contador. Fechar restaura o foco e a rolagem; sem JavaScript, o link
   abre a imagem na mesma aba.
+- Seis fotos próprias de Raias do Amanhã e seis de Laço Azul em capas e
+  galerias, selecionadas da pasta local `fotos/`. Os 24 WebP (grandes e miniaturas)
+  ficam em src/assets/noticias/, sem metadados e sem depender dos originais.
+  Laço Azul continua em rascunho, com suas fotos excluídas do build estático.
+  Fonte e seleção: [FOTOS_PROJETOS.md](migracao/FOTOS_PROJETOS.md).
 - Indicadores tipados distinguem meta e realizado e exigem fonte/período.
   Nenhum indicador real foi inventado para preencher a interface.
 - Parceiros recuperados como rascunhos; publicação exige fonte/conferência.
@@ -63,7 +70,9 @@ WordPress 6948. O global pactuado é R$ 200.000,00; repasses, contas e equipe
 continuam em conferência. Datas/locais divergem entre os documentos. Isso está
 expresso no cadastro local, sem converter pendência em zero ou não aplicável.
 
-O acervo selecionado tem 99 arquivos e 83.601.088 bytes: 70 WebP e 29 PDFs.
+O acervo selecionado tem 123 arquivos e 87.911.786 bytes: 94 WebP e 29 PDFs.
+Inclui 24 WebP de 12 fotos fornecidas em 17/11, somando 4.310.698 bytes;
+a recuperação anterior do WordPress tinha 99 arquivos e 83.601.088 bytes.
 Quinze PDFs são cópias de consulta saneadas; 14 permanecem originais pendentes
 de aprovação. Hashes, origem, variante e tamanho estão no catálogo e nos MD.
 Os 27 PDFs iniciais/111 páginas e os dois instrumentos/59 páginas foram
@@ -73,7 +82,8 @@ preservam assinatura digital nem estrutura acessível do original.
 Todos esses rascunhos são exibidos somente na revisão local. O build atual
 contém 24 HTMLs, RSS e índice Pagefind de 22 páginas; não contém PDFs ou imagens
 pendentes, rotas de revisão ou dados de formulários. As fontes originais WXR e
-public_html/ permanecem ignoradas e intactas. Não são necessárias para executar
+public_html/ permanecem ignoradas e intactas, assim como a pasta local fotos/.
+Essas fontes não são necessárias para executar
 o aplicativo com os arquivos selecionados.
 
 Contato oficial: fonte única em src/content/configuracao/instituto.md.
@@ -153,6 +163,15 @@ commit próprio. Check, 35 testes Node, 20 de revisão, 14 estáticos e
 build/verificador foram repetidos com sucesso em 13/11 após separar os estilos
 por componente. Artefatos de navegador em `.cache/commits-20261113/`.
 Sem push ou deploy; a operação do Docker não foi repetida nesta etapa.
+
+
+Em 17/11, a home passou a priorizar Raias e foram incorporadas 12 fotos próprias
+em capas e galerias, com os originais fora do Git. Check, 35 testes Node, 22 casos
+de revisão e 15 estáticos passaram, além de build/verificador. Quinze layouts,
+seis verificações axe e 24 imagens foram conferidos, sem overflow, violações nas
+regras selecionadas ou erros de JavaScript. Laço Azul e suas 12 versões WebP
+continuam excluídos do build público. Evidências em `.cache/fotos-20261117/`.
+A prévia solicitada pelo responsável está no Astro em `http://localhost:4330/`.
 
 ## Git e operação
 

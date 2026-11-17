@@ -19,10 +19,12 @@ const projects = await getCollection('projetos', ({data}) => !data.draft && data
 const visibleNews = await getNewsForView();
 const news = visibleNews.slice(0,3);
 const heroPhotos = (institute.homeHeroSources ?? []).flatMap(id => {
+  const project = projects.find(item => item.id === id);
   const entry = visibleNews.find(item => item.id === id);
-  if (!entry?.data.cover || !entry.data.coverAlt || !entry.data.coverWidth || !entry.data.coverHeight) return [];
-  const related = projects.find(project => entry.data.relatedProjects.includes(project.id));
-  return [{ src: entry.data.cover, alt: entry.data.coverAlt, width: entry.data.coverWidth, height: entry.data.coverHeight, title: related?.data.title ?? entry.data.title, area: related?.data.area }];
+  const photo = project?.data.cover ? project.data : entry?.data;
+  if (!photo?.cover || !photo.coverAlt || !photo.coverWidth || !photo.coverHeight) return [];
+  const related = project ?? projects.find(item => entry?.data.relatedProjects.includes(item.id));
+  return [{ src: photo.cover, alt: photo.coverAlt, width: photo.coverWidth, height: photo.coverHeight, title: related?.data.title ?? photo.title, area: related?.data.area }];
 });
 const partners=selectEditorial(await getCollection('parceiros'),import.meta.env.DEV);
 const indicators=await getCollection('indicadores',({data}) => !data.draft);

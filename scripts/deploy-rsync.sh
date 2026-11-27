@@ -46,20 +46,7 @@ ssh_options=(-F /dev/null -p "$port" -i "$key_file" -o BatchMode=yes -o StrictHo
 
 # SSH joins its command arguments in a shell. All destination components were
 # restricted above; the script itself travels on stdin, without interpolation.
-ssh "${ssh_options[@]}" "$DEPLOY_USER@$DEPLOY_HOST" /bin/sh -s -- "$DEPLOY_PATH" <<'REMOTE'
-set -eu
-destination=$1
-[ -d "$destination" ] && [ ! -L "$destination" ] || { echo 'Destino remoto ausente ou simbólico.' >&2; exit 1; }
-physical=$(cd "$destination" && pwd -P)
-[ "$physical" = "$destination" ] || { echo 'Destino remoto atravessa link simbólico.' >&2; exit 1; }
-sentinel=$destination/.fluir-static-deploy
-[ -f "$sentinel" ] && [ ! -L "$sentinel" ] && [ "$(cat "$sentinel")" = 'fluir-static-site' ] || { echo 'Sentinela remota ausente ou divergente.' >&2; exit 1; }
-for name in wp-config.php wp-admin wp-content; do
-  [ ! -e "$destination/$name" ] && [ ! -L "$destination/$name" ] || { echo 'WordPress detectado no destino; envio interrompido.' >&2; exit 1; }
-done
-links=$(find "$destination" -type l -print) || { echo 'Não foi possível conferir o destino remoto.' >&2; exit 1; }
-[ -z "$links" ] || { echo 'Link simbólico dentro do destino remoto.' >&2; exit 1; }
-REMOTE
+ssh "${ssh_options[@]}" "$DEPLOY_USER@$DEPLOY_HOST" /bin/sh -s -- "$DEPLOY_PATH" < "$script_dir/validate-deploy-target.sh"
 
 printf -v ssh_command '%q ' ssh "${ssh_options[@]}"
 rsync_options=(--archive --compress --delay-updates --safe-links --exclude=/.fluir-static-deploy)

@@ -32,7 +32,7 @@ class DeployTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name).resolve()
         (self.root / 'scripts').mkdir()
-        for file in ['deploy-rsync.sh', 'validate-deploy-artifact.py', 'smoke-deploy.py']:
+        for file in ['deploy-rsync.sh', 'validate-deploy-target.sh', 'validate-deploy-artifact.py', 'smoke-deploy.py']:
             shutil.copy2(PROJECT / 'scripts' / file, self.root / 'scripts' / file)
         self.remote = self.root / 'remote/site/staging'
         self.remote.mkdir(parents=True)

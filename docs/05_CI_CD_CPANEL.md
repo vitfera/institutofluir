@@ -7,6 +7,10 @@
 - **Nenhum Node/PHP/CMS precisa executar no cPanel** para servir o site.
 - Produção é o domínio `institutofluir.org.br`. Enquanto WordPress estiver ativo, deploy apenas em homologação separada.
 
+No VPS do Conecta, também é possível compilar pelo Git Version Control do
+cPanel e publicar manualmente a partir do clone. Veja a [configuração do
+build no painel](OPERACAO_CPANEL.md#build-pelo-git-version-control-do-cpanel).
+
 ## Eventos
 
 | Evento | Resultado |

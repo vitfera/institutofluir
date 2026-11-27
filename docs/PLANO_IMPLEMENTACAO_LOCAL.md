@@ -472,3 +472,16 @@ as fotografias. As 24 imagens responderam como WebP na revisão. Evidências em
 
 Prévia Astro mantida em `http://localhost:4330/`, conforme pedido do responsável.
 Sem push, deploy ou alteração de Docker nesta etapa.
+
+## Build no cPanel do VPS do Conecta — 27/11/2026
+
+O Fluir passou a ter uma tarefa `.cpanel.yml` para build e publicação pelo
+Git Version Control, reaproveitando a configuração de Node 24, npm e rsync
+do Conecta. O build produz `dist/` com Astro e Pagefind. A sincronização local
+exige pasta estática dedicada e usa a mesma validação de destino do fluxo
+GitHub Actions. Em produção, o acionamento pelo painel exige o hash aprovado.
+
+Validados 24 testes de deploy e o build completo com Node 24.22.3 no macOS,
+com cópia para destinos temporários de staging e produção. O caminho real da
+pasta de hospedagem e a execução no VPS ficam para a configuração do cPanel.
+[Procedimento de build e publicação](OPERACAO_CPANEL.md#build-pelo-git-version-control-do-cpanel)

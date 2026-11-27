@@ -8,8 +8,12 @@ push, alteração de DNS ou deploy foi realizado nesta preparação.
 
 - `.github/workflows/site.yml`: build, testes, artefato e jobs de deploy
   condicionados a habilitação explícita.
+- `.cpanel.yml` e `scripts/deploy-cpanel.mjs`: build e publicação manual pelo
+  Git Version Control do cPanel, seguindo a configuração do Conecta.
 - `scripts/deploy-rsync.sh`: transferência futura por SSH/rsync, sem exclusão
   remota e sem criação automática de sentinela.
+- `scripts/validate-deploy-target.sh`: conferência da pasta de destino usada
+  tanto pelo cPanel quanto pelo envio via SSH do GitHub Actions.
 - `scripts/validate-deploy-artifact.py`: valida `dist/`, formatos, ausência de
   symlinks/acervos brutos e política de indexação do ambiente.
 - `scripts/smoke-deploy.py`: confere páginas, recursos e PDFs pela origem HTTPS,
@@ -17,6 +21,67 @@ push, alteração de DNS ou deploy foi realizado nesta preparação.
   outra origem ou a HTTP.
 - `tests/deploy/`: testes offline com checkout temporário e transportes
   substituídos por processos locais. Não exigem conta, chave real ou servidor.
+
+## Build pelo Git Version Control do cPanel
+
+O mesmo VPS pode usar o Node 24, npm e rsync já usados pelo Conecta. O
+`.cpanel.yml` prioriza `/opt/alt/alt-nodejs24/root/usr/bin` no CloudLinux e usa
+os caminhos equivalentes do EasyApache como alternativas. O Fluir também
+usa `python3` para validar o artefato. Node é necessário durante o build.
+O Apache serve os arquivos estáticos de `dist/`.
+
+1. Em **Git Version Control → Create**, clone `vitfera/institutofluir` em
+   `repositories/institutofluir` ou outra pasta fora das raízes públicas.
+   Use a branch `main`. Se o acesso ao GitHub já configurado na conta tiver
+   leitura deste repositório, ele pode ser reaproveitado.
+2. Em **Domínios**, confirme a raiz e o HTTPS do domínio de homologação do
+   Fluir. Use uma pasta estática dedicada, separada do clone, do Conecta e do
+   WordPress. Crie nela `.fluir-static-deploy` com o texto `fluir-static-site`.
+3. No clone do Fluir, crie o `.env` com os valores do domínio e da pasta
+   conferidos no passo anterior. Os nomes `SITE_URL` e `DEPLOYPATH` são os
+   mesmos do Conecta. Use o caminho físico absoluto, sem barra final. A URL
+   canônica do build continua `https://institutofluir.org.br`. O `.env` do
+   clone contém apenas as configurações de publicação e fica fora do Git.
+
+   ```dotenv
+   SITE_URL=https://staging.institutofluir.org.br
+   DEPLOYPATH=/home/usuario/sites/institutofluir-staging
+   DEPLOY_ENVIRONMENT=staging
+   SITE_DEPLOY_ENABLED=false
+   ```
+
+4. Para testar somente o build no Terminal do cPanel, rode no clone:
+
+   ```bash
+   PATH="/opt/alt/alt-nodejs24/root/usr/bin:/opt/cpanel/ea-nodejs24/bin:/opt/cpanel/ea-nodejs22/bin:$PATH:/usr/bin" \
+     node scripts/deploy-cpanel.mjs --build-only
+   ```
+
+5. Quando a homologação estiver autorizada, ajuste `SITE_DEPLOY_ENABLED=true`
+   no `.env` e use **Git Version Control → Manage → Pull or Deploy → Update
+   from Remote → Deploy HEAD Commit**. O script instala pelo lockfile,
+   compila Astro e Pagefind, valida `dist/` e só então roda o `rsync` local.
+   O build usa um worker por pool para seguir a configuração do VPS e gera
+   `noindex, nofollow` em staging. O envio preserva o `.htaccess` de staging
+   e arquivos anteriores na pasta.
+6. Confira HTTPS em `/`, `/projetos/` e `/transparencia/`, além da lupa,
+   `/pagefind/pagefind.js`, `robots.txt` e os documentos aprovados.
+
+O fluxo usa o GitHub como origem e o painel para atualizar o clone e publicar.
+Um push direto ao clone gerenciado pelo cPanel dispararia o hook automático do
+painel. Use apenas um fluxo de publicação por destino. O GitHub Actions pode
+continuar fazendo o build e os testes, com os jobs de envio desabilitados se
+aquele destino for gerenciado pelo painel.
+[Publicação por Git no cPanel](https://docs.cpanel.net/knowledge-base/web-services/guide-to-git-deployment/#manual-or-pull-deployment)
+
+Após a aprovação de corte, o caminho manual de produção usa
+`DEPLOY_ENVIRONMENT=production`, `SITE_URL=https://institutofluir.org.br`,
+a raiz estática de produção em `DEPLOYPATH` e o hash completo aprovado em
+`DEPLOY_APPROVED_COMMIT`. Atualize pelo painel, confira `git rev-parse HEAD`
+no clone e acione **Deploy HEAD Commit** para a versão aprovada. O script
+recusa novos commits até que seu hash seja autorizado. Para retirar páginas
+antes publicadas, prepare uma nova raiz estática em vez de depender da
+sincronização para apagar arquivos antigos.
 
 ## Fluxo do GitHub Actions
 
@@ -159,6 +224,14 @@ e credenciais inválidos, host key, ativação, produção sem aprovação, falh
 rsync, falha HTTP e confidencialidade do transporte. Os testes HTTP usam
 respostas locais simuladas e cobrem redirecionamento externo/downgrade e tipo
 de recurso incorreto.
+
+Em 27/11/2026, 24 testes de deploy passaram. A tarefa de `.cpanel.yml` foi
+executada em uma cópia temporária no macOS com Node 24.22.3, `npm ci`, Astro,
+Pagefind e `rsync` reais. As configurações simuladas de staging e produção
+geraram 24 HTMLs, 22 páginas indexadas pelo Pagefind e 81 arquivos estáticos
+cada. A conferência confirmou as políticas de indexação, a proteção de
+`.htaccess` em staging e a exclusão dos rascunhos. A execução no VPS ainda
+precisa ser conferida com `--build-only` antes da primeira publicação.
 
 Esta evidência valida a preparação offline. O workflow ainda deve executar no
 GitHub e o transporte ainda deve ser homologado na hospedagem real, que será

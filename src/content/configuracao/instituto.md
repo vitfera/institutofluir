@@ -46,12 +46,8 @@ ui:
   projectsCta: Conheça os projetos
   transparencyCta: Acesse a transparência
   instituteCta: Conheça o Instituto
-  purposeEyebrow: Possibilidades que se conectam
-  purposeTitle: Diferentes áreas. Um olhar para a comunidade.
-  purposeDescription: Conheça as áreas de atuação do Instituto Fluir e os projetos que fazem parte de sua trajetória.
-  projectsEyebrow: Nossas iniciativas
+  purposeTitle: Áreas de atuação
   projectsTitle: Nossos projetos
-  projectsDescription: Descubra cada iniciativa, seu contexto e as informações disponíveis sobre sua realização.
   allProjects: Ver todos os projetos
   transparencyEyebrow: Informação com clareza
   transparencyTitle: Conhecer também é acompanhar.

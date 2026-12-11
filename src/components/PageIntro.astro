@@ -1,6 +1,32 @@
 ---
 import SectionScenery from './SectionScenery.astro';
-interface Props { title: string; description: string; eyebrow?: string }
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow?: string;
+}
+
 const { title, description, eyebrow } = Astro.props;
 ---
-<div class="page-intro container motion-scene"><SectionScenery variant="ribbon" />{eyebrow && <p class="eyebrow">{eyebrow}</p>}<h1 data-pagefind-meta="title">{title}</h1><p class="lede" data-pagefind-meta="description">{description}</p></div>
+
+<header class="page-intro-band motion-scene">
+  <SectionScenery variant="ribbon" />
+  <div class="page-intro container">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1 data-pagefind-meta="title">{title}</h1>
+    <p class="lede" data-pagefind-meta="description">{description}</p>
+  </div>
+</header>
+
+<style>
+  .page-intro-band {
+    background: var(--fluir-water);
+    border-bottom: .3rem solid var(--aqua);
+    margin-bottom: clamp(1.75rem, 4vw, 3.25rem);
+  }
+  .page-intro { padding-bottom: clamp(1.85rem, 4vw, 3.5rem); }
+  .eyebrow { color: var(--ink); margin-bottom: .9rem; }
+  h1 { font-weight: 700; }
+  .lede { color: var(--ink); margin-bottom: 0; }
+</style>

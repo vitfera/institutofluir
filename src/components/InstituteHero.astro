@@ -1,0 +1,88 @@
+---
+import { getEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { thumbnailUrl } from '../lib/migrated-assets';
+
+interface Props {
+  title: string;
+  photos?: { project: string; sources: string[] };
+  projectsLabel: string;
+  transparencyLabel: string;
+}
+
+const { title, photos, projectsLabel, transparencyLabel } = Astro.props;
+const project = photos && await getEntry('projetos', photos.project);
+const images = project && !project.data.draft
+  ? (photos?.sources ?? []).flatMap(src => project.data.gallery.filter(image => image.src === src))
+  : [];
+---
+
+<section class="institute-hero">
+  <div class:list={['container', 'institute-hero-inner', { 'with-photos': images.length > 0 }]}>
+    <div class="institute-hero-copy">
+      <h1 data-pagefind-meta="title">{title}</h1>
+      <div class="institute-summary" data-pagefind-meta="description"><slot /></div>
+      <div class="institute-actions">
+        <a class="button" href="/projetos/">{projectsLabel}<Icon name="arrow" size={20} /></a>
+        <a class="text-link" href="/transparencia/">{transparencyLabel}<Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+    {project && images.length > 0 && <figure class="institute-figure">
+      <div class:list={['institute-photos', { 'with-pair': images.length > 1 }]}>
+        {images.map((image, index) => <img
+          src={index ? thumbnailUrl(image.src) : image.src}
+          srcset={index || image.width <= 640 ? undefined : `${thumbnailUrl(image.src)} 640w, ${image.src} ${image.width}w`}
+          sizes={index ? undefined : '(max-width: 700px) 64vw, 38vw'}
+          width={image.width}
+          height={image.height}
+          loading={index ? 'lazy' : 'eager'}
+          fetchpriority={index ? 'auto' : 'high'}
+          decoding="async"
+          alt={image.alt}
+        />)}
+      </div>
+      <figcaption>
+        <a class="text-link" href={`/projetos/${project.id}/`}>{project.data.title}<Icon name="arrow" size={18} /></a>
+      </figcaption>
+    </figure>}
+  </div>
+</section>
+
+<style>
+  .institute-hero {
+    background: var(--fluir-sunlight);
+    border-bottom: .375rem solid var(--aqua);
+    padding-block: clamp(2.75rem, 7vw, 6rem);
+  }
+  .institute-hero-inner {
+    display: grid;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.75rem);
+  }
+  h1 {
+    font-size: clamp(3.1rem, 6vw, 5.85rem);
+    font-weight: 700;
+    line-height: .98;
+    margin: 0 0 1.5rem;
+  }
+  .institute-summary { max-width: 35ch; font-size: clamp(1.2rem, 2.15vw, 1.75rem); line-height: 1.5; }
+  .institute-summary :global(p) { margin: 0; }
+  .institute-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.45rem; margin-top: 1.75rem; }
+  .institute-actions .button { gap: .65rem; }
+  .institute-figure { min-width: 0; margin: 0; }
+  .institute-photos {
+    display: grid;
+    align-items: end;
+    gap: clamp(.4rem, 1.6vw, 1rem);
+    padding: clamp(.55rem, 1.6vw, 1.25rem);
+    background: var(--aqua);
+    border-radius: .3rem 2.75rem .3rem .3rem;
+  }
+  .institute-photos.with-pair { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); }
+  .institute-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: .2rem; }
+  .institute-photos img + img { aspect-ratio: 3 / 4; border-top-right-radius: 1.7rem; }
+  figcaption { display: flex; justify-content: flex-end; padding-inline: .2rem; }
+  @media (min-width: 701px) {
+    .institute-hero-inner.with-photos { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+  }
+</style>

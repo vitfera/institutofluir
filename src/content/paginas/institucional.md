@@ -1,8 +1,13 @@
 ---
 title: "O Instituto"
-description: "Conheça o Instituto Fluir e suas áreas de atuação."
+description: "O Instituto Fluir realiza projetos de cultura, esporte e formação em Goiás."
 draft: false
 route: "/institucional/"
+photos:
+  project: raias-do-amanha
+  sources:
+    - /imagens/noticias/raias-do-amanha-orientacao.webp
+    - /imagens/noticias/raias-do-amanha-vista-aerea.webp
 ---
 
-O Instituto Fluir reúne iniciativas nas áreas de cultura, esporte, meio ambiente e desenvolvimento comunitário.
+Realizamos projetos de cultura, esporte e formação em Goiás.

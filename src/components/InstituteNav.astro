@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string;
+  links: { label: string; href: string }[];
+}
+
+const { label, links } = Astro.props;
+---
+
+<nav class="institute-nav" aria-label={label}>
+  <ul>
+    {links.map(link => <li><a href={link.href}>{link.label}<Icon name="arrow" size={20} /></a></li>)}
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: .85rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .85rem;
+    min-height: 4.5rem;
+    padding: 1rem 1.25rem;
+    background: var(--fluir-water);
+    border-inline-start: .25rem solid var(--teal);
+    border-radius: .25rem;
+    text-decoration: none;
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    font-weight: 650;
+  }
+  li:nth-child(2n) a { background: var(--fluir-sunlight); border-color: #c66f00; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline-color: var(--ink); }
+</style>

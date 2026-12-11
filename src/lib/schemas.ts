@@ -17,7 +17,14 @@ const base = z.object({
   date: z.string().nullish(), sourceDate: z.string().nullish(), updatedAt: maybeDate,
 });
 
-export const pageSchema = base.extend({ route: z.string().optional(), eyebrow: z.string().optional() });
+export const pageSchema = base.extend({
+  route: z.string().optional(),
+  eyebrow: z.string().optional(),
+  photos: z.object({
+    project: text,
+    sources: z.array(z.string().regex(/^\/imagens\/noticias\/[a-z0-9-]+\.webp$/)).min(1).max(2),
+  }).optional(),
+});
 export const instituteSchema = base.extend({
   telefoneE164: z.literal('+5562996440254'), email: z.email().optional(),
   cnpj: z.literal('45.574.799/0001-68').optional(),

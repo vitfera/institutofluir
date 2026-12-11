@@ -6,7 +6,7 @@ import SocialLinks from './SocialLinks.astro';
 const institute = await getInstitute(); const { ui } = institute;
 const contact = contactLinks(institute.telefoneE164);
 ---
-<footer class="site-footer motion-scene" data-pagefind-ignore><SectionScenery variant="dots" /><div class="container">
+<footer class="site-footer motion-scene" data-pagefind-ignore><SectionScenery variant="dots" tone="dark" /><div class="container">
   <div class="footer-top">
     <div><p class="eyebrow">{institute.title}</p><h2>{ui.footerTitle}</h2><p>{ui.footerDescription}</p></div>
     <div class="footer-contacts">
@@ -17,3 +17,11 @@ const contact = contactLinks(institute.telefoneE164);
   </div>
   <div class="footer-bottom"><p>© {new Date().getFullYear()} {ui.footerLegal}{institute.cnpj && <span class="cnpj">{ui.cnpj} {institute.cnpj}</span>}</p><nav aria-label={ui.footerLegal}><a href="/parceiros/">{ui.partners}</a><a href="/faq/">{ui.faq}</a><a href="/politica-de-privacidade/">{ui.privacy}</a><a href="/acessibilidade/">{ui.accessibility}</a></nav></div>
 </div></footer>
+
+<style>
+  .site-footer { background: var(--ink); color: var(--paper); border-top: .375rem solid var(--orange); }
+  .site-footer :global(.footer-top p), .site-footer :global(.footer-bottom) { color: #dfeded; }
+  .site-footer :global(.footer-bottom) { border-color: #57728a; }
+  .site-footer :global(.eyebrow), .site-footer :global(.footer-phone small) { color: #a6e9e0; }
+  .site-footer :global(a:focus-visible) { outline-color: var(--orange); }
+</style>

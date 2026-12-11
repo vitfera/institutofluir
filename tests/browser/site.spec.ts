@@ -33,16 +33,24 @@ test('mobile mantém lupa visível e menu operável com Escape', async ({page}) 
   await menu.focus(); await page.keyboard.press('Escape'); await expect(menu).toHaveAttribute('aria-expanded','false'); await expect(menu).toBeFocused();
 });
 
-test('chamamentos exibem as fichas aprovadas sem expor PDFs de revisão', async ({page, request}) => {
+test('chamamentos oferecem o edital e o plano de trabalho com cópias para consulta', async ({page, request}) => {
   await page.goto('/chamamentos/');
   await expect(page.getByRole('heading',{name:'Chamamentos e Inscrições',exact:true})).toBeVisible();
   await expect(page.locator('#primary-nav').getByRole('link',{name:'Chamamentos e Inscrições',exact:true})).toHaveAttribute('href','/chamamentos/');
   await expect(page.locator('.document-catalog a')).toHaveCount(2);
   for (const slug of ['edital-de-cotacao-eletronica-001-2026','festival-das-minas-plano-de-trabalho-2026']) {
     expect((await request.get(`/documentos/${slug}/`)).status()).toBe(200);
-    expect((await request.get(`/documentos-publicos/${slug}.pdf`)).status()).toBe(404);
     expect((await request.get(`/revisao/arquivos/documentos/${slug}.pdf`)).status()).toBe(404);
+    const pdf = await request.get(`/documentos-publicos/${slug}.pdf`);
+    expect(pdf.status()).toBe(200);
+    expect(pdf.headers()['content-type']).toContain('application/pdf');
   }
+  await page.goto('/documentos/edital-de-cotacao-eletronica-001-2026/conteudo/');
+  await expect(page.locator('main table')).toHaveCount(7);
+  await expect(page.locator('main table tr')).toHaveCount(37);
+  await page.goto('/documentos/festival-das-minas-plano-de-trabalho-2026/conteudo/');
+  await expect(page.locator('main table')).toHaveCount(20);
+  await expect(page.locator('main table :is(th, td)')).toHaveCount(252);
 });
 
 test('banner mostra a foto do Raias e a foto de apoio do Festival das Minas', async ({page, request}) => {
@@ -130,7 +138,7 @@ test('canonical, contato e exclusão de rascunhos permanecem consistentes', asyn
   await expect(footer.getByRole('link',{name:'Somente WhatsApp: (62) 99644-0254',exact:true})).toHaveAttribute('href','https://wa.me/5562996440254');
   await expect(footer.locator('a[href^="tel:"]')).toHaveCount(0);
   await expect(footer.getByRole('link',{name:'contato@institutofluir.org.br',exact:true})).toHaveAttribute('href','mailto:contato@institutofluir.org.br');
-  for (const route of ['/revisao/','/documentos-publicos/parecer-do-conselho-fiscal-2024.pdf','/noticias/raias-do-amanha/']) expect((await request.get(route)).status()).toBe(404);
+  for (const route of ['/revisao/','/src/assets/documentos/parecer-do-conselho-fiscal-2024.pdf','/noticias/raias-do-amanha/']) expect((await request.get(route)).status()).toBe(404);
 });
 
 test('verificação axe automática nas páginas centrais', async ({page}) => {

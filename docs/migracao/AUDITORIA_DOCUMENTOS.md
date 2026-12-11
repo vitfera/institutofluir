@@ -2,6 +2,32 @@
 
 Data: 06/11/2026. Acervo examinado: 27 PDFs catalogados de transparência, 111 páginas. Foram combinadas a extração nativa do PDFKit e a leitura OCR do Vision em todas as páginas, sem upload. O diagnóstico não libera publicação nem certifica acessibilidade.
 
+## Aprovação das cópias para consulta em 11/12/2026
+
+O responsável autorizou a disponibilidade das cópias para consulta dos anexos
+ainda em revisão. Entraram 9 cópias no build, que reúne 29 PDFs.
+Todos os 29 anexos têm cópias para consulta e versões HTML.
+
+As três transcrições contábeis históricas preservam as datas e os valores dos
+arquivos, com as diferenças de datas e saldos registradas junto aos documentos.
+As atas eletivas conservam os atos, mandatos e nomes estritamente vinculados a
+cargos eleitos. O Relatório Técnico 2025 está em edição textual. Os painéis
+fotográficos, os dados pessoais e a assinatura foram omitidos. O edital
+preserva as sete tabelas e o modelo de proposta, com o prazo original.
+O Termo e o Plano de Trabalho foram reconstituídos a partir dos originais recuperados. Cada instrumento mantém sua data, seu local e os valores que declara.
+
+| Cópia para consulta | SHA-256 |
+| --- | --- |
+| `ata-eletiva-2021.pdf` | `2cb676b51c7a989e9f37bb71afc5e7e498f47154b502de3714ac78451b9af6b2` |
+| `ata-eletiva-2024.pdf` | `fc2f86dbdc96f5f17e09ef164d19b256b51a647033a2253e8f97e404cd8c48be` |
+| `balanco-patrimonial-2022.pdf` | `96adf0b374ae4431d07d11228fd3d3fcd5d2a78f7d87d4036a35252f5071931b` |
+| `balanco-patrimonial-2023.pdf` | `423b123377c0e64d37a953841df618d6e618bfd10d1fedd89b8252f7adde28a4` |
+| `edital-de-cotacao-eletronica-001-2026.pdf` | `250fc81f27d7cd53beebcbd923c08f0113545cd4caf1aaaa3f1c33b00305e4bf` |
+| `festival-das-minas-plano-de-trabalho-2026.pdf` | `ba4d56c5c975e5e77f3e6925d7ec0a0a8dd1a4730747f8e314eea2985096e725` |
+| `festival-das-minas-termo-de-fomento-986985-2025.pdf` | `48f163264296c1793d07a99d4dd55d3d87a0460fc92cb6cb1ba158ec89d41531` |
+| `parecer-do-conselho-fiscal-2024.pdf` | `a3c539307cb6faf20b653e9b37d0a808e7a165d798747809a7e75efa5b11f41e` |
+| `relatorio-tecnico-2025.pdf` | `62efa4ddda5148709059ebd78e8b03d35b038f5049175268c69a0dd8ebb2591a` |
+
 ## Segunda revisão
 
 Nesta rodada, 10 anexos receberam uma cópia para consulta e uma

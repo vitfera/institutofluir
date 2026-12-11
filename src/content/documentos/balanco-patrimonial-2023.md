@@ -2,16 +2,16 @@
 title: "Balanço Patrimonial 2023"
 description: "Balanço patrimonial do Instituto Fluir referente ao exercício de 2023."
 draft: false
-publication: ficha
+publication: pdf
 kind: "relatorio"
-file: null
+file: "/documentos-publicos/balanco-patrimonial-2023.pdf"
 sourceUrl: "https://institutofluir.org.br/download/balanco-patrimonial-2023/"
 previousUrl: "https://institutofluir.org.br/download/balanco-patrimonial-2023/"
 approved: true
-privacyReviewedAt: null
-accessibilityReviewedAt: null
+privacyReviewedAt: "2026-12-11"
+accessibilityReviewedAt: "2026-12-11"
 accessiblePdf: false
-htmlEquivalentUrl: null
+htmlEquivalentUrl: "/documentos/balanco-patrimonial-2023/conteudo/"
 relatedProjects: []
 relatedPartnerships: []
 keywords: []
@@ -24,3 +24,5 @@ sourceOriginalSha256: "25d8915180700d5f37407579d825e8575f2caa557ffb148c10c6d15ae
 ---
 
 Balanço patrimonial do Instituto Fluir referente ao exercício de 2023.
+
+Transcrição para consulta do documento do acervo. As datas e os valores foram preservados, com a divergência registrada na versão em HTML e no PDF.

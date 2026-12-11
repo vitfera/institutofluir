@@ -1,6 +1,6 @@
 # Estado do projeto — Instituto Fluir
 
-Atualizado em 11/12/2026, após a segunda revisão documental.
+Atualizado em 11/12/2026, após a aprovação das cópias para consulta.
 A validação de hospedagem continua pendente.
 Staging e hospedagem ficam para depois da validação local, por decisão do responsável.
 
@@ -18,10 +18,11 @@ ficam reunidos nas respectivas páginas de projeto e chamamento.
 
 As 29 fichas documentais foram liberadas em HTML. O PDF do organograma foi
 conferido integralmente em uma página e tem alternativa textual em Governança.
-As duas rodadas de conferência liberaram 19 cópias para consulta com
-versão HTML. Com o organograma, o build inclui 20 PDFs. Outros
-9 anexos continuam disponíveis apenas na prévia local.
-[Auditoria por arquivo](migracao/AUDITORIA_DOCUMENTOS.md#segunda-revisão).
+Com a última aprovação, o build inclui 29 PDFs de consulta.
+As versões HTML estão vinculadas às fichas.
+Os documentos históricos conservam as datas e os valores do acervo, com
+as divergências apontadas nas transcrições.
+[Auditoria por arquivo](migracao/AUDITORIA_DOCUMENTOS.md#aprovação-das-cópias-para-consulta-em-11122026).
 
 O termo do Festival das Minas foi liberado como resumo documental. A vigência
 e o total liberado estão referenciados no [Portal da Transparência da CGU](https://portaldatransparencia.gov.br/convenios/986985).
@@ -232,6 +233,8 @@ exigidas. Nada foi testado ou publicado numa hospedagem real neste ciclo.
 
 O responsável precisa validar conteúdo atual, mandatos, imagens e direitos,
 resolver os documentos divergentes e aprovar os dados financeiros/documentais.
-Leitor de tela real, zoom nativo e dispositivos físicos continuam explicitamente
-pendentes. Os testes não declaram conformidade integral WCAG nem jurídica.
+A etapa local de acessibilidade foi aceita com os testes de teclado, toque
+emulado e zoom nativo. O responsável dispensou a execução em aparelho físico
+e com leitor de tela nesta rodada. Os testes cobrem os critérios registrados
+no relatório de QA.
 A infraestrutura externa será tratada depois da validação local final.

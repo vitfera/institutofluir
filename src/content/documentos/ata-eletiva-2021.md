@@ -2,16 +2,16 @@
 title: "Ata Eletiva 2021"
 description: "Ata de eleição do Instituto Fluir de 2021."
 draft: false
-publication: ficha
+publication: pdf
 kind: "institucional"
-file: null
+file: "/documentos-publicos/ata-eletiva-2021.pdf"
 sourceUrl: "https://institutofluir.org.br/download/ata-eletiva-2021/"
 previousUrl: "https://institutofluir.org.br/download/ata-eletiva-2021/"
 approved: true
-privacyReviewedAt: null
-accessibilityReviewedAt: null
+privacyReviewedAt: "2026-12-11"
+accessibilityReviewedAt: "2026-12-11"
 accessiblePdf: false
-htmlEquivalentUrl: null
+htmlEquivalentUrl: "/documentos/ata-eletiva-2021/conteudo/"
 relatedProjects: []
 relatedPartnerships: []
 keywords: []
@@ -24,3 +24,5 @@ sourceOriginalSha256: "8cc79790026262f9b09e07300dfac2f1be9072bf16efd288f2cc2c770
 ---
 
 Ata de eleição do Instituto Fluir de 2021.
+
+Versão textual para consulta. Preserva os atos e cargos eleitos em 2021, com dados de qualificação pessoal, contatos e assinaturas omitidos.

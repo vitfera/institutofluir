@@ -1,5 +1,16 @@
 # Festival das Minas — instrumentos recuperados para conferência
 
+## Estado da publicação em 11/12/2026
+
+A ficha da parceria apresenta um resumo documental. O Termo de Fomento tem
+cópia textual para consulta e versão HTML. O Plano de Trabalho também tem
+cópia para consulta e versão HTML. As versões de consulta registram
+o conteúdo dos instrumentos e as diferenças de data e local.
+Os pontos sobre liberações, prestação de contas e equipe permanecem
+no resumo da parceria em `/transparencia/parcerias/festival-das-minas-986985-2025/`.
+
+O registro abaixo descreve a recuperação inicial.
+
 Estado após integração local: a parceria
 `festival-das-minas-986985-2025` e duas fichas documentais estão em rascunho.
 As cópias de consulta saneadas foram incorporadas a `src/assets/documentos/`,

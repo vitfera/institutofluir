@@ -68,7 +68,7 @@ test('transparência local lista 27 documentos e preserva as 29 fichas e PDFs do
   }
   expect((await request.get('/revisao/arquivos/documentos/inexistente.pdf')).status()).toBe(404);
   await page.goto('/documentos/edital-de-cotacao-eletronica-001-2026/');
-  await expect(page.getByRole('link',{name:'Abrir PDF para conferência'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Abrir documento PDF'})).toHaveAttribute('href','/documentos-publicos/edital-de-cotacao-eletronica-001-2026.pdf');
 });
 
 test('notícias, galeria e catálogo permanecem legíveis em mobile e passam nas regras axe selecionadas', async ({page}) => {

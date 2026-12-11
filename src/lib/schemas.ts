@@ -17,12 +17,14 @@ const base = z.object({
   date: z.string().nullish(), sourceDate: z.string().nullish(), updatedAt: maybeDate,
 });
 
+const projectImage = /^\/imagens\/projetos\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/;
+
 export const pageSchema = base.extend({
   route: z.string().optional(),
   eyebrow: z.string().optional(),
   photos: z.object({
     project: text,
-    sources: z.array(z.string().regex(/^\/imagens\/noticias\/[a-z0-9-]+\.webp$/)).min(1).max(2),
+    sources: z.array(z.string().regex(projectImage)).min(1).max(2),
   }).optional(),
 });
 export const instituteSchema = base.extend({
@@ -40,17 +42,16 @@ export const projectSchema = base.extend({
   area: text, status: z.enum(['institucional', 'em-planejamento', 'em-execucao', 'concluido']).default('institucional'),
   city: text.optional(), dateStart: maybeDate, dateEnd: maybeDate,
   featured: z.boolean().default(false), partnerships: ids, indicators: ids,
-  gallerySources: ids,
   brand: z.object({
-    src: z.string().regex(/^\/imagens\/noticias\/[a-z0-9-]+\.webp$/),
+    src: z.string().regex(projectImage),
     width: z.number().int().positive(),
     height: z.number().int().positive(),
   }).optional(),
   cover: z.string().nullable().optional(), coverAlt: z.string().optional(),
   coverWidth: z.number().int().positive().optional(), coverHeight: z.number().int().positive().optional(),
-  gallery: z.array(z.object({ src: z.string().regex(/^\/imagens\/noticias\/[a-z0-9-]+\.webp$/), alt: text, width:z.number().int().positive(), height:z.number().int().positive() })).default([]),
+  gallery: z.array(z.object({ src: z.string().regex(projectImage), alt: text, width:z.number().int().positive(), height:z.number().int().positive() })).default([]),
 }).superRefine((data,ctx) => {
-  if (data.cover && (!/^\/imagens\/noticias\/[a-z0-9-]+\.webp$/.test(data.cover) || !data.coverAlt || !data.coverWidth || !data.coverHeight))
+  if (data.cover && (!projectImage.test(data.cover) || !data.coverAlt || !data.coverWidth || !data.coverHeight))
     ctx.addIssue({code:'custom',message:'Capa do projeto exige imagem local, descrição e dimensões',path:['cover']});
 });
 export const newsSchema = base.extend({

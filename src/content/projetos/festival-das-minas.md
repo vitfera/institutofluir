@@ -8,17 +8,22 @@ featured: true
 partnerships: ["festival-das-minas-986985-2025"]
 indicators: []
 brand:
-  src: /imagens/noticias/wp-6951.webp
+  src: /imagens/projetos/festival-das-minas-marca.webp
   width: 800
   height: 800
-cover: /imagens/noticias/wp-6762.webp
+cover: /imagens/projetos/festival-das-minas-feira.webp
 coverAlt: Vista de uma feira com barracas de toldos coloridos e circulação de visitantes.
 coverWidth: 1280
 coverHeight: 853
-gallery: []
-gallerySources:
-  - festival-das-minas-2026
-  - emenda-da-deputada-adriana-accorsi-fortalece-120-empreendedoras-no-festival-das-minas-em-goiania
+gallery:
+  - src: /imagens/projetos/festival-das-minas-feira.webp
+    alt: Vista de uma feira com barracas de toldos coloridos e circulação de visitantes.
+    width: 1280
+    height: 853
+  - src: /imagens/projetos/festival-das-minas-empreendedoras.webp
+    alt: "Grupo de mulheres reunido ao ar livre, diante de uma estrutura de evento."
+    width: 1280
+    height: 960
 sourceUrl: https://institutofluir.org.br/projetos/festival-das-minas/
 ---
 

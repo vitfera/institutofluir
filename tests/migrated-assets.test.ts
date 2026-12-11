@@ -4,21 +4,27 @@ import { mkdtempSync, mkdirSync, writeFileSync, symlinkSync, rmSync } from 'node
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
-import { selectEditorial, newsImageFiles, readReviewDocument, readNewsImage, readLocalSearchFile } from '../src/lib/migrated-assets.ts';
+import { selectEditorial, imageFiles, readReviewDocument, readImage, readLocalSearchFile } from '../src/lib/migrated-assets.ts';
 
 test('local review includes drafts; static publication excludes them and their media', () => {
   const entries = [{id:'published',data:{draft:false,cover:'/imagens/noticias/wp-1.webp'}}, {id:'draft',data:{draft:true,cover:'/imagens/noticias/wp-2.webp'}}];
   assert.equal(selectEditorial(entries).length, 1);
   assert.equal(selectEditorial(entries, true).length, 2);
-  assert.deepEqual(newsImageFiles(entries), ['wp-1.webp', 'wp-1-640.webp']);
-  assert.equal(newsImageFiles(entries, true).length, 4);
-  assert.deepEqual(newsImageFiles([{id:'draft',data:{draft:true,cover:'/imagens/noticias/wp-2.webp'}}]), []);
+  assert.deepEqual(imageFiles('noticias', entries), ['wp-1.webp', 'wp-1-640.webp']);
+  assert.equal(imageFiles('noticias', entries, true).length, 4);
+  assert.deepEqual(imageFiles('noticias', [{id:'draft',data:{draft:true,cover:'/imagens/noticias/wp-2.webp'}}]), []);
 });
 
 test('gallery references are deduplicated; media URLs cannot escape the image directory', () => {
   const entries = [{id:'news',data:{draft:false,cover:'/imagens/noticias/wp-1.webp',gallery:[{src:'/imagens/noticias/wp-1.webp'},{src:'/imagens/noticias/wp-3.webp'}]}}];
-  assert.deepEqual(newsImageFiles(entries), ['wp-1.webp','wp-1-640.webp','wp-3.webp','wp-3-640.webp']);
-  assert.throws(() => newsImageFiles([{id:'bad',data:{draft:false,cover:'/imagens/noticias/../private.webp'}}]), /inválid/);
+  assert.deepEqual(imageFiles('noticias', entries), ['wp-1.webp','wp-1-640.webp','wp-3.webp','wp-3-640.webp']);
+  assert.throws(() => imageFiles('noticias', [{id:'bad',data:{draft:false,cover:'/imagens/noticias/../private.webp'}}]), /inválid/);
+});
+
+test('project media uses its own directory, including the brand and its thumbnail', () => {
+  const entries = [{id:'projeto', data:{draft:false, cover:'/imagens/projetos/capa.webp', brand:{src:'/imagens/projetos/marca.webp'}}}];
+  assert.deepEqual(imageFiles('projetos', entries), ['capa.webp','capa-640.webp','marca.webp','marca-640.webp']);
+  assert.throws(() => imageFiles('noticias', entries), /inválid/);
 });
 
 test('local PDF access checks catalog path, hash and bytes and rejects symlinks', () => {
@@ -41,12 +47,12 @@ test('image access rejects traversal, wrong signatures and a symlinked ancestor'
   try {
     mkdirSync(join(root,'src/assets/noticias'),{recursive:true});
     writeFileSync(join(root,'src/assets/noticias/wp-1.webp'),'invalid');
-    assert.throws(() => readNewsImage('../wp-1.webp',root), /inválid/);
-    assert.throws(() => readNewsImage('wp-1.webp',root), /WebP/);
+    assert.throws(() => readImage('noticias', '../wp-1.webp',root), /inválid/);
+    assert.throws(() => readImage('noticias', 'wp-1.webp',root), /WebP/);
     mkdirSync(join(root,'other'));
     mkdirSync(join(root,'linked/src/assets'),{recursive:true});
     symlinkSync(join(root,'src/assets/noticias'),join(root,'linked/src/assets/noticias'));
-    assert.throws(() => readNewsImage('wp-1.webp',join(root,'linked')), /simbólico/i);
+    assert.throws(() => readImage('noticias', 'wp-1.webp',join(root,'linked')), /simbólico/i);
   } finally { rmSync(root,{recursive:true,force:true}); }
 });
 

@@ -49,7 +49,7 @@ test('partner publication requires a source; project indicators cannot refer to 
 });
 
 test('project photos require local paths, descriptions and intrinsic dimensions', () => {
-  const base={title:'Projeto sintético',description:'Fixture',draft:false,area:'Teste',cover:'/imagens/noticias/fixture-projeto.webp'};
+  const base={title:'Projeto sintético',description:'Fixture',draft:false,area:'Teste',cover:'/imagens/projetos/fixture-projeto.webp'};
   assert(!projectSchema.safeParse(base).success);
   const data={...base,coverAlt:'Imagem sintética',coverWidth:1200,coverHeight:800};
   assert(projectSchema.safeParse(data).success);

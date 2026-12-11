@@ -10,7 +10,7 @@ socialLinks:
   - { label: LinkedIn, href: 'https://www.linkedin.com/company/instituto-fluir/', icon: linkedin }
 homeHeroSources:
   - raias-do-amanha
-  - festival-das-minas-2026
+  - festival-das-minas
 cnpj: 45.574.799/0001-68
 navigation:
   - { label: Início, href: / }

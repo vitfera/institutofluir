@@ -5,7 +5,8 @@ import { resolve, relative, sep } from 'node:path';
 type EditorialEntry = { data: { draft: boolean } };
 type ImageEntry = EditorialEntry & { id: string; data: { cover?: string | null; brand?: { src: string }; gallery?: { src: string }[] } };
 type SourceDocument = { id: string; data: { sourceFile?: string; sourceSha256?: string; sourceBytes?: number } };
-const imageUrl = /^\/imagens\/noticias\/([a-z0-9]+(?:-[a-z0-9]+)*)\.webp$/;
+export type ImageSection = 'noticias' | 'projetos';
+const imageUrl = /^\/imagens\/(noticias|projetos)\/([a-z0-9]+(?:-[a-z0-9]+)*)\.webp$/;
 
 export function selectEditorial<T extends EditorialEntry>(entries: T[], localReview = false): T[] {
   return entries.filter(entry => localReview || !entry.data.draft);
@@ -16,14 +17,15 @@ export function thumbnailUrl(src: string): string {
   return src.replace(/\.webp$/, '-640.webp');
 }
 
-export function newsImageFiles(entries: ImageEntry[], localReview = false): string[] {
+export function imageFiles(section: ImageSection, entries: ImageEntry[], localReview = false): string[] {
   const files = new Set<string>();
   for (const entry of selectEditorial(entries, localReview)) {
     for (const src of [entry.data.cover, entry.data.brand?.src, ...(entry.data.gallery ?? []).map(image => image.src)]) {
       if (!src) continue;
-      if (!imageUrl.test(src)) throw new Error('Caminho de imagem inválido');
-      files.add(src.split('/').at(-1)!);
-      files.add(thumbnailUrl(src).split('/').at(-1)!);
+      const match = imageUrl.exec(src);
+      if (!match || match[1] !== section) throw new Error('Caminho de imagem inválido');
+      files.add(`${match[2]}.webp`);
+      files.add(`${match[2]}-640.webp`);
     }
   }
   return [...files];
@@ -44,9 +46,9 @@ function readAsset(root: string, path: string): Buffer {
   return readFileSync(file);
 }
 
-export function readNewsImage(file: string, root = '.'): Uint8Array<ArrayBuffer> {
+export function readImage(section: ImageSection, file: string, root = '.'): Uint8Array<ArrayBuffer> {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/.test(file)) throw new Error('Nome de imagem inválido');
-  const bytes = readAsset(root, `src/assets/noticias/${file}`);
+  const bytes = readAsset(root, `src/assets/${section}/${file}`);
   if (bytes.subarray(0, 4).toString() !== 'RIFF' || bytes.subarray(8, 12).toString() !== 'WEBP')
     throw new Error('Imagem sem cabeçalho WebP');
   return new Uint8Array(bytes);

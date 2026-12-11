@@ -8,26 +8,25 @@ de Laço Azul, priorizando atividades e enquadramentos diferentes. Os originais
 permanecem intactos e ignorados no Git. O contexto Docker já usa lista permitida
 de fontes e exclui `fotos/`.
 
-As cópias utilizadas ficam em `src/assets/noticias/`, no fluxo compartilhado de
-imagens dos projetos e notícias. Cada foto tem WebP de até 1600 px e miniatura
-de 640 px, com orientação aplicada e sem EXIF, GPS, XMP, IPTC ou perfil ICC.
+As fotos foram tratadas inicialmente no acervo compartilhado. As cópias usadas
+por projetos ficam em `src/assets/projetos/`, com URLs em `/imagens/projetos/`. Cada foto tem WebP de até 1600 px e
+miniatura de 640 px, com orientação aplicada e sem EXIF, GPS, XMP, IPTC ou
+perfil ICC.
 Os 37,324,469 bytes dos originais selecionados deram origem a
 4,310,698 bytes nas 24 versões WebP (grande e miniatura).
 
 Raias recebe capa e galeria próprias; sua capa também é a foto principal da
-home, por referência ao slug do projeto em `homeHeroSources`. A outra fonte
-continua sendo a notícia do Festival das Minas, respeitando sua visibilidade.
-O destaque aceita slugs de projetos publicados em destaque ou de notícias
-visíveis no ambiente, sem buscar capas em notícias excluídas da publicação.
+home, por referência ao slug do projeto em `homeHeroSources`. A foto de apoio
+vem da capa cadastrada no projeto Festival das Minas. A marca, a capa e a segunda foto da galeria do
+Festival foram copiadas do acervo de notícias para a pasta dos projetos.
 
-Laço Azul permanece com `draft: true`: capa e galeria aparecem apenas na revisão
-local e não entram no build estático. A seleção não altera datas, metas, situação
-dos projetos ou textos institucionais e não atribui condições pessoais às pessoas
-fotografadas. Os registros não foram usados para afirmar execução em 2027.
+A capa e a galeria do Laço Azul passaram ao build estático com a aprovação
+editorial de 10/12/2026. As fotos do acervo não comprovam a execução da programação
+prevista para 2027.
 
 ## Arquivos selecionados
 
-Caminhos de destino relativos a `src/assets/noticias/`. Cada arquivo da tabela
+Caminhos de destino relativos a `src/assets/projetos/`. Cada arquivo da tabela
 possui também uma versão com sufixo `-640.webp`.
 
 | Projeto | Original em fotos/ | WebP | Dimensões |

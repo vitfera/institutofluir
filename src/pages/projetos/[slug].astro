@@ -24,7 +24,7 @@ const documents = projectDocuments.filter(document => document.data.section === 
 const calls = projectDocuments.filter(document => document.data.section === 'chamamentos');
 const news = (await getNewsForView()).filter(entry => entry.data.relatedProjects.includes(project.id));
 const source=await getProjectReviewPost(project.id);
-const media = projectMedia(project, [...news, ...(source ? [source] : [])], import.meta.env.DEV);
+const media = projectMedia(project.data, import.meta.env.DEV);
 const indicators = await getCollection('indicadores',({id,data}) => !data.draft && (project.data.indicators.includes(id) || data.relatedProjects.includes(project.id)));
 const statuses={institucional:ui.statusInstitutional,'em-planejamento':ui.statusPlanning,'em-execucao':ui.statusExecution,concluido:ui.statusCompleted};
 const formatDate=(date:string) => new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));

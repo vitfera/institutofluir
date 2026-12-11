@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 for (const [slug, cover] of [['raias-do-amanha', 'raias-do-amanha-natacao'], ['laco-azul', 'laco-azul-encontro']]) {
   test(`fotos próprias de ${slug} carregam e abrem na galeria da página`, async ({ page }) => {
     await page.goto(`/projetos/${slug}/`);
-    await expect(page.locator('.project-hero img')).toHaveAttribute('src', `/imagens/noticias/${cover}.webp`);
+    await expect(page.locator('.project-hero img')).toHaveAttribute('src', `/imagens/projetos/${cover}.webp`);
     const gallery = page.getByRole('region', { name: 'Galeria de imagens', exact: true });
     await expect(gallery.locator('[data-gallery-open]')).toHaveCount(6);
     for (const image of await gallery.locator('.project-gallery-grid img').all()) {

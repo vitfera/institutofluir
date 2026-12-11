@@ -52,8 +52,8 @@ test('transparência local lista 27 documentos e preserva as 29 fichas e PDFs do
   await expect(page.locator('.document-catalog a')).toHaveCount(27);
   await page.getByRole('link',{name:/DRE 2025/}).click();
   await expect(page.locator('h1')).toHaveText('DRE 2025');
-  const link = page.getByRole('link',{name:'Abrir PDF para conferência'});
-  await expect(link).toHaveAttribute('href','/revisao/arquivos/documentos/dre-2025.pdf');
+  await expect(page.getByRole('link',{name:'Abrir documento PDF'})).toHaveAttribute('href','/documentos-publicos/dre-2025.pdf');
+  await expect(page.getByRole('link',{name:'Versão HTML acessível'})).toHaveAttribute('href','/documentos/dre-2025/conteudo/');
   for (const file of readdirSync('src/assets/documentos')) {
     const slug=file.slice(0,-4);
     const response = await request.get(`/revisao/arquivos/documentos/${file}`);

@@ -2,16 +2,16 @@
 title: "ATA de Aprovação das Contas 2024"
 description: "Ata de aprovação das contas do Instituto Fluir referente a 2024."
 draft: false
-publication: ficha
+publication: pdf
 kind: "relatorio"
-file: null
+file: "/documentos-publicos/ata-de-aprovacao-das-contas-2024.pdf"
 sourceUrl: "https://institutofluir.org.br/download/ata-de-aprovacao-das-contas-2024/"
 previousUrl: "https://institutofluir.org.br/download/ata-de-aprovacao-das-contas-2024/"
 approved: true
-privacyReviewedAt: null
-accessibilityReviewedAt: null
+privacyReviewedAt: "2026-12-10"
+accessibilityReviewedAt: "2026-12-10"
 accessiblePdf: false
-htmlEquivalentUrl: null
+htmlEquivalentUrl: "/documentos/ata-de-aprovacao-das-contas-2024/conteudo/"
 relatedProjects: []
 relatedPartnerships: []
 keywords: []
@@ -22,3 +22,5 @@ sourceBytes: 810604
 ---
 
 Ata de aprovação das contas do Instituto Fluir referente a 2024.
+
+A cópia para consulta omite nomes, registros de presença e assinaturas.

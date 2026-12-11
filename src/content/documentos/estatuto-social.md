@@ -2,16 +2,16 @@
 title: "Estatuto Social"
 description: "O estatuto é o documento que estabelece as finalidades e as regras de funcionamento do Instituto Fluir."
 draft: false
-publication: ficha
+publication: pdf
 kind: "institucional"
-file: null
+file: "/documentos-publicos/estatuto-social.pdf"
 sourceUrl: "https://institutofluir.org.br/download/estatuto-social/"
 previousUrl: "https://institutofluir.org.br/download/estatuto-social/"
 approved: true
-privacyReviewedAt: null
-accessibilityReviewedAt: null
+privacyReviewedAt: "2026-12-10"
+accessibilityReviewedAt: "2026-12-10"
 accessiblePdf: false
-htmlEquivalentUrl: null
+htmlEquivalentUrl: "/documentos/estatuto-social/conteudo/"
 relatedProjects: []
 relatedPartnerships: []
 keywords: []
@@ -21,3 +21,5 @@ sourceBytes: 6112277
 ---
 
 O estatuto é o documento que estabelece as finalidades e as regras de funcionamento do Instituto Fluir.
+
+O PDF contém a transcrição dos 39 artigos para consulta. A folha de assinaturas e registro, as rubricas e os carimbos foram omitidos.

@@ -2,16 +2,16 @@
 title: "Ata - Exame dos Documentos Contábeis 2024"
 description: "Ata de exame da documentação contábil do Instituto Fluir referente a 2024."
 draft: false
-publication: ficha
+publication: pdf
 kind: "relatorio"
-file: null
+file: "/documentos-publicos/ata-exame-dos-documentos-contabeis-2024.pdf"
 sourceUrl: "https://institutofluir.org.br/download/ata-exame-dos-documentos-contabeis-2024/"
 previousUrl: "https://institutofluir.org.br/download/ata-exame-dos-documentos-contabeis-2024/"
 approved: true
-privacyReviewedAt: null
-accessibilityReviewedAt: null
+privacyReviewedAt: "2026-12-10"
+accessibilityReviewedAt: "2026-12-10"
 accessiblePdf: false
-htmlEquivalentUrl: null
+htmlEquivalentUrl: "/documentos/ata-exame-dos-documentos-contabeis-2024/conteudo/"
 relatedProjects: []
 relatedPartnerships: []
 keywords: []
@@ -22,3 +22,5 @@ sourceBytes: 811824
 ---
 
 Ata de exame da documentação contábil do Instituto Fluir referente a 2024.
+
+A cópia para consulta omite nomes, registros de presença e assinaturas.

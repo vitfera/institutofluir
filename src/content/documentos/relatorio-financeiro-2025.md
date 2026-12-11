@@ -2,16 +2,16 @@
 title: "Relatório Financeiro 2025"
 description: "Relatório financeiro do Instituto Fluir referente a 2025."
 draft: false
-publication: ficha
+publication: pdf
 kind: "relatorio"
-file: null
+file: "/documentos-publicos/relatorio-financeiro-2025.pdf"
 sourceUrl: "https://institutofluir.org.br/download/relatorio-financeiro-2025/"
 previousUrl: "https://institutofluir.org.br/download/relatorio-financeiro-2025/"
 approved: true
-privacyReviewedAt: null
-accessibilityReviewedAt: null
+privacyReviewedAt: "2026-12-10"
+accessibilityReviewedAt: "2026-12-10"
 accessiblePdf: false
-htmlEquivalentUrl: null
+htmlEquivalentUrl: "/documentos/relatorio-financeiro-2025/conteudo/"
 relatedProjects: []
 relatedPartnerships: []
 keywords: []
@@ -24,3 +24,5 @@ sourceOriginalSha256: "4c3ee3153a651bc62c68a7014d39d44866cd2de45017801402f20f6af
 ---
 
 Relatório financeiro do Instituto Fluir referente a 2025.
+
+A cópia para consulta omite os dados e a assinatura da pessoa signatária. O relatório distingue a prestação de contas original e a versão retificada.

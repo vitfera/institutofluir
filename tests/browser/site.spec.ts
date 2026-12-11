@@ -100,6 +100,16 @@ test('DRE de 2025 oferece cópia para consulta e transcrição com reflow', asyn
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test('o estatuto oferece PDF de consulta e os 39 artigos em HTML', async ({page, request}) => {
+  await page.goto('/documentos/estatuto-social/');
+  const pdf = await request.get('/documentos-publicos/estatuto-social.pdf');
+  expect(pdf.status()).toBe(200);
+  expect(pdf.headers()['content-type']).toContain('application/pdf');
+  await page.getByRole('link',{name:'Versão HTML acessível'}).click();
+  await expect(page.locator('main h3')).toHaveCount(39);
+  await expect(page.getByRole('heading',{name:'Art. 39',exact:true})).toBeVisible();
+});
+
 test('home, projetos e transparência refluem entre 320 e 1440 pixels', async ({page}) => {
   for (const width of [320,375,768,1024,1440]) {
     await page.setViewportSize({width,height:900});
@@ -120,7 +130,7 @@ test('canonical, contato e exclusão de rascunhos permanecem consistentes', asyn
   await expect(footer.getByRole('link',{name:'Somente WhatsApp: (62) 99644-0254',exact:true})).toHaveAttribute('href','https://wa.me/5562996440254');
   await expect(footer.locator('a[href^="tel:"]')).toHaveCount(0);
   await expect(footer.getByRole('link',{name:'contato@institutofluir.org.br',exact:true})).toHaveAttribute('href','mailto:contato@institutofluir.org.br');
-  for (const route of ['/revisao/','/documentos-publicos/estatuto-social.pdf','/noticias/raias-do-amanha/']) expect((await request.get(route)).status()).toBe(404);
+  for (const route of ['/revisao/','/documentos-publicos/parecer-do-conselho-fiscal-2024.pdf','/noticias/raias-do-amanha/']) expect((await request.get(route)).status()).toBe(404);
 });
 
 test('verificação axe automática nas páginas centrais', async ({page}) => {

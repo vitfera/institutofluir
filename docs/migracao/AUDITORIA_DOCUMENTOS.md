@@ -2,7 +2,47 @@
 
 Data: 06/11/2026. Acervo examinado: 27 PDFs catalogados de transparência, 111 páginas. Foram combinadas a extração nativa do PDFKit e a leitura OCR do Vision em todas as páginas, sem upload. O diagnóstico não libera publicação nem certifica acessibilidade.
 
-## Revisão de 10/12/2026
+## Segunda revisão
+
+Nesta rodada, 10 anexos receberam uma cópia para consulta e uma
+versão HTML. O acervo disponível no build tem 20 PDFs vinculados às
+fichas. Os outros 9 anexos seguem acessíveis na prévia local.
+
+Foram conferidos os registros das atas e os números dos demonstrativos.
+O Relatório Financeiro e as atas de 2025 conservam a distinção entre a
+documentação original e a retificação de setembro. O Parecer 2025 preserva
+o subtotal e as datas do documento, com observações do cotejo com a DRE e
+o log de assinaturas. O Estatuto apresenta seus 39 artigos em PDF de consulta
+e HTML. A transcrição conserva os dois parágrafos numerados 3º do art. 14
+e omite a folha de assinaturas e registro. A versão de consulta do Relatório Técnico
+2024 reproduz o texto conferido e omite os painéis fotográficos.
+
+| Cópia pública | SHA-256 |
+| --- | --- |
+| `ata-de-apreciacao-de-contas-2025.pdf` | `1b18b86b24fe740f56aede1b3c6d398a1d552cf1e4ac7af3ee3817564e0fa8ed` |
+| `ata-de-aprovacao-das-contas-2024.pdf` | `748183175ee06cd2e0574a7b0598806ae8f0534e37b269fdd3deab952b7a04c0` |
+| `ata-exame-dos-documentos-contabeis-2024.pdf` | `11ce4b0f56a50e5e9e87c7a87a49a3e633a5cd5fb3c85215175df64de81b08b1` |
+| `ata-exame-dos-documentos-contabeis-2025.pdf` | `a1f48ca10adad538d6f5bd1dd089fccbe737190a634de6a3f975c742a825f5e4` |
+| `balanco-patrimonial-2024.pdf` | `225375d010d10391135d36e936eada6a43a21ec1498f7a71a1c0f351f0b26b31` |
+| `estatuto-social.pdf` | `4b8eb9a2b296be1e03ab55e53465def4a8ac3f9ece05b1978c7f98f76e0997d5` |
+| `parecer-do-conselho-fiscal-2025.pdf` | `664ab53a4d3242bc53ab1faf6635522df56045a86c61422bc399c2b73e4711ac` |
+| `recibo-de-entrega-de-escrituracao-contabil-digital-2025.pdf` | `1b5b3fb4ce21115c2858887c2a0a126099f5bb6e352b99b0cf71eedbc737789d` |
+| `relatorio-financeiro-2025.pdf` | `d4fb71167bdfd042e84584494b0b5d8b4a80fff2e7b0cce1dd3bb8429eae47da` |
+| `relatorio-tecnico-2024.pdf` | `059be2701edd60c7855a42e1fd35722216751a3d80c3d2673cd047dc2fe64ce1` |
+
+| Anexo ainda em revisão local | Pendência |
+| --- | --- |
+| Ata Eletiva 2021 | Qualificação pessoal, contatos e endereços nas páginas 3 a 6. Falta preparar uma cópia que preserve o registro das eleições. |
+| Ata Eletiva 2024 | Endereços pessoais na primeira página. Falta preparar uma cópia que preserve o registro das eleições. |
+| Balanço Patrimonial 2022 | O ativo e o passivo identificam datas-base diferentes no mesmo arquivo. A versão correta precisa ser confirmada. |
+| Balanço Patrimonial 2023 | O saldo comparativo do ativo de 2022 diverge do balanço catalogado para 2022. A versão correta precisa ser confirmada. |
+| Edital de Cotação Eletrônica 001/2026 | O edital de 39 páginas ainda precisa de conferência de formulários, assinatura e transcrição integral com as tabelas e anexos. |
+| Plano de Trabalho — Festival das Minas 2026 | Contatos na versão de consulta e divergência de data e local em relação ao termo. |
+| Termo de Fomento 986985/2025 — Festival das Minas | Conta bancária e verificadores na cópia de consulta. Falta confirmar a versão aplicável ante a divergência entre termo e plano. |
+| Parecer do Conselho Fiscal 2024 | O parecer está datado de 15/01/2024 e recomenda a aprovação de todo o exercício de 2024. A data precisa de confirmação. |
+| Relatório Técnico 2025 | Pessoas identificáveis nas fotos das páginas 4 e 7, identificador pessoal no certificado e referências a assembleia e parecer de 2024 ainda sem correspondência nas fontes catalogadas. |
+
+## Primeira revisão de 10/12/2026
 
 Os 28 anexos então pendentes foram reavaliados com o diagnóstico anterior, a
 inspeção local de texto, OCR e metadados. Nove cópias para consulta receberam
@@ -28,7 +68,7 @@ As fichas mantêm a referência e o hash do arquivo de origem.
 | `parecer-do-conselho-fiscal-2023.pdf` | `0a2fd3b342f1e315d9e43df577745424f25be3906df946a516f499fd30535c73` |
 | `termos-de-abertura-e-encerramento-2025.pdf` | `c8d3d01c52eb9621b02dc1dd60dc0803346c652020e1b8a7ed543bd111cdad06` |
 
-| Anexos que continuam disponíveis somente na prévia local | Ponto ainda em revisão |
+| Anexos ainda pendentes ao fim da primeira revisão | Ponto em revisão naquela etapa |
 | --- | --- |
 | Atas eletivas 2021 e 2024, Ata de Apreciação de Contas 2025, Ata de Exame 2025 | Trechos de qualificação, endereços, contatos e dados de verificação remanescentes nas cópias. |
 | Ata de Aprovação das Contas 2024 e Ata de Exame 2024 | Digitalizações que ainda precisam de cotejo e transcrição integral. |

@@ -2,16 +2,16 @@
 title: "Relatório Técnico 2024"
 description: "Relatório técnico do Instituto Fluir referente a 2024."
 draft: false
-publication: ficha
+publication: pdf
 kind: "relatorio"
-file: null
+file: "/documentos-publicos/relatorio-tecnico-2024.pdf"
 sourceUrl: "https://institutofluir.org.br/download/relatorio-tecnico-2024/"
 previousUrl: "https://institutofluir.org.br/download/relatorio-tecnico-2024/"
 approved: true
-privacyReviewedAt: null
-accessibilityReviewedAt: null
+privacyReviewedAt: "2026-12-11"
+accessibilityReviewedAt: "2026-12-11"
 accessiblePdf: false
-htmlEquivalentUrl: null
+htmlEquivalentUrl: "/documentos/relatorio-tecnico-2024/conteudo/"
 relatedProjects: []
 relatedPartnerships: []
 keywords: []
@@ -24,3 +24,5 @@ sourceOriginalSha256: "d16565359cd30253c72d83035cb5e5caa4090b9f26fd8c3f7b706a4b1
 ---
 
 Relatório técnico do Instituto Fluir referente a 2024.
+
+O PDF é uma versão textual para consulta. Os painéis fotográficos, contatos históricos e a assinatura foram omitidos.

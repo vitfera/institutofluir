@@ -2,16 +2,16 @@
 title: "Recibo de Entrega de Escrituração Contábil Digital 2025"
 description: "Recibo de entrega da Escrituração Contábil Digital do Instituto Fluir referente a 2025."
 draft: false
-publication: ficha
+publication: pdf
 kind: "relatorio"
-file: null
+file: "/documentos-publicos/recibo-de-entrega-de-escrituracao-contabil-digital-2025.pdf"
 sourceUrl: "https://institutofluir.org.br/download/recibo-de-entrega-de-escrituracao-contabil-digital-2025/"
 previousUrl: "https://institutofluir.org.br/download/recibo-de-entrega-de-escrituracao-contabil-digital-2025/"
 approved: true
-privacyReviewedAt: null
-accessibilityReviewedAt: null
+privacyReviewedAt: "2026-12-10"
+accessibilityReviewedAt: "2026-12-10"
 accessiblePdf: false
-htmlEquivalentUrl: null
+htmlEquivalentUrl: "/documentos/recibo-de-entrega-de-escrituracao-contabil-digital-2025/conteudo/"
 relatedProjects: []
 relatedPartnerships: []
 keywords: []
@@ -24,3 +24,5 @@ sourceOriginalSha256: "927ac67d3d5eaa63aa11cc3d8e87f1320c21e35e29003311920eb3621
 ---
 
 Recibo de entrega da Escrituração Contábil Digital do Instituto Fluir referente a 2025.
+
+A cópia para consulta omite os dados dos signatários e os códigos de arquivo, recibo e autenticação.

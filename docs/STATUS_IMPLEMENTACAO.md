@@ -1,6 +1,6 @@
 # Estado do projeto — Instituto Fluir
 
-Atualizado em 10/12/2026, após a aprovação editorial.
+Atualizado em 11/12/2026, após a segunda revisão documental.
 A validação de hospedagem continua pendente.
 Staging e hospedagem ficam para depois da validação local, por decisão do responsável.
 
@@ -18,10 +18,10 @@ ficam reunidos nas respectivas páginas de projeto e chamamento.
 
 As 29 fichas documentais foram liberadas em HTML. O PDF do organograma foi
 conferido integralmente em uma página e tem alternativa textual em Governança.
-Na rodada seguinte, nove cópias de consulta ganharam download e alternativa
-HTML integral. São quatro DREs de 2022 a 2025, dois pareceres do Conselho Fiscal
-de 2022 e 2023, Cartão CNPJ, Balanço de 2025 e Termos de Abertura e Encerramento
-de 2025. Os outros 19 PDFs seguem disponíveis apenas na prévia local. [Auditoria por arquivo](migracao/AUDITORIA_DOCUMENTOS.md#revisão-de-10122026).
+As duas rodadas de conferência liberaram 19 cópias para consulta com
+versão HTML. Com o organograma, o build inclui 20 PDFs. Outros
+9 anexos continuam disponíveis apenas na prévia local.
+[Auditoria por arquivo](migracao/AUDITORIA_DOCUMENTOS.md#segunda-revisão).
 
 O termo do Festival das Minas foi liberado como resumo documental. A vigência
 e o total liberado estão referenciados no [Portal da Transparência da CGU](https://portaldatransparencia.gov.br/convenios/986985).

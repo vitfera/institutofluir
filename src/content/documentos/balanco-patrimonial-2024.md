@@ -2,16 +2,16 @@
 title: "Balanço Patrimonial 2024"
 description: "Balanço patrimonial do Instituto Fluir referente ao exercício de 2024."
 draft: false
-publication: ficha
+publication: pdf
 kind: "relatorio"
-file: null
+file: "/documentos-publicos/balanco-patrimonial-2024.pdf"
 sourceUrl: "https://institutofluir.org.br/download/balanco-patrimonial-2024/"
 previousUrl: "https://institutofluir.org.br/download/balanco-patrimonial-2024/"
 approved: true
-privacyReviewedAt: null
-accessibilityReviewedAt: null
+privacyReviewedAt: "2026-12-10"
+accessibilityReviewedAt: "2026-12-10"
 accessiblePdf: false
-htmlEquivalentUrl: null
+htmlEquivalentUrl: "/documentos/balanco-patrimonial-2024/conteudo/"
 relatedProjects: []
 relatedPartnerships: []
 keywords: []
@@ -24,3 +24,5 @@ sourceOriginalSha256: "6ba2f1cfb27ab96673906cc5c8ddffb4657f7d66e38ddb304d5481985
 ---
 
 Balanço patrimonial do Instituto Fluir referente ao exercício de 2024.
+
+A cópia para consulta omite o código de autenticação do SPED.

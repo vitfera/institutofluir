@@ -35,7 +35,8 @@ test('mobile mantém lupa visível e menu operável com Escape', async ({page}) 
 
 test('chamamentos exibem as fichas aprovadas sem expor PDFs de revisão', async ({page, request}) => {
   await page.goto('/chamamentos/');
-  await expect(page.getByRole('heading',{name:'Chamamentos',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Chamamentos e Inscrições',exact:true})).toBeVisible();
+  await expect(page.locator('#primary-nav').getByRole('link',{name:'Chamamentos e Inscrições',exact:true})).toHaveAttribute('href','/chamamentos/');
   await expect(page.locator('.document-catalog a')).toHaveCount(2);
   for (const slug of ['edital-de-cotacao-eletronica-001-2026','festival-das-minas-plano-de-trabalho-2026']) {
     expect((await request.get(`/documentos/${slug}/`)).status()).toBe(200);

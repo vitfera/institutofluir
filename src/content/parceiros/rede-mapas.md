@@ -1,6 +1,6 @@
 ---
 title: Rede Mapas
-description: Tecnologias abertas para o mapeamento e a gestão cultural.
+description: Tecnologias abertas para o mapeamento e a gestão cultural, em parceria com o Instituto Mutirão.
 draft: false
 category: cooperacao
 sourceUrl: "https://institutofluir.org.br/cultura/instituto-fluir-integra-e-fortalece-a-rede-mapas/"

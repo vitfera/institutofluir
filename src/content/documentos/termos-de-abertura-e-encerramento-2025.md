@@ -2,16 +2,16 @@
 title: "Termos de Abertura e Encerramento 2025"
 description: "Termos de abertura e encerramento da escrituração do Instituto Fluir referentes a 2025."
 draft: false
-publication: ficha
+publication: pdf
 kind: "institucional"
-file: null
+file: "/documentos-publicos/termos-de-abertura-e-encerramento-2025.pdf"
 sourceUrl: "https://institutofluir.org.br/download/termos-de-abertura-e-encerramento-2025/"
 previousUrl: "https://institutofluir.org.br/download/termos-de-abertura-e-encerramento-2025/"
 approved: true
-privacyReviewedAt: null
-accessibilityReviewedAt: null
+privacyReviewedAt: "2026-12-10"
+accessibilityReviewedAt: "2026-12-10"
 accessiblePdf: false
-htmlEquivalentUrl: null
+htmlEquivalentUrl: "/documentos/termos-de-abertura-e-encerramento-2025/conteudo/"
 relatedProjects: []
 relatedPartnerships: []
 keywords: []
@@ -22,3 +22,5 @@ sourceBytes: 43663
 ---
 
 Termos de abertura e encerramento da escrituração do Instituto Fluir referentes a 2025.
+
+A cópia para consulta omite o código de autenticação do SPED.

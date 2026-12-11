@@ -2,16 +2,16 @@
 title: "Cartão CNPJ"
 description: "O CNPJ do Instituto Fluir é 45.574.799/0001-68."
 draft: false
-publication: ficha
+publication: pdf
 kind: "institucional"
-file: null
+file: "/documentos-publicos/cartao-cnpj.pdf"
 sourceUrl: "https://institutofluir.org.br/download/cartao-cnpj/"
 previousUrl: "https://institutofluir.org.br/download/cartao-cnpj/"
 approved: true
-privacyReviewedAt: null
-accessibilityReviewedAt: null
+privacyReviewedAt: "2026-12-10"
+accessibilityReviewedAt: "2026-12-10"
 accessiblePdf: false
-htmlEquivalentUrl: null
+htmlEquivalentUrl: "/documentos/cartao-cnpj/conteudo/"
 relatedProjects: []
 relatedPartnerships: []
 keywords: []
@@ -21,3 +21,5 @@ sourceBytes: 84741
 ---
 
 O CNPJ do Instituto Fluir é **45.574.799/0001-68**.
+
+A cópia para consulta omite os contatos antigos que constavam no comprovante.

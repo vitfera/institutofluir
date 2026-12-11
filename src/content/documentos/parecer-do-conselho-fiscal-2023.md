@@ -2,16 +2,16 @@
 title: "Parecer do Conselho Fiscal 2023"
 description: "Parecer do Conselho Fiscal do Instituto Fluir referente a 2023."
 draft: false
-publication: ficha
+publication: pdf
 kind: "institucional"
-file: null
+file: "/documentos-publicos/parecer-do-conselho-fiscal-2023.pdf"
 sourceUrl: "https://institutofluir.org.br/download/parecer-do-conselho-fiscal-2023/"
 previousUrl: "https://institutofluir.org.br/download/parecer-do-conselho-fiscal-2023/"
 approved: true
-privacyReviewedAt: null
-accessibilityReviewedAt: null
+privacyReviewedAt: "2026-12-10"
+accessibilityReviewedAt: "2026-12-10"
 accessiblePdf: false
-htmlEquivalentUrl: null
+htmlEquivalentUrl: "/documentos/parecer-do-conselho-fiscal-2023/conteudo/"
 relatedProjects: []
 relatedPartnerships: []
 keywords: []
@@ -22,3 +22,5 @@ sourceBytes: 246095
 ---
 
 Parecer do Conselho Fiscal do Instituto Fluir referente a 2023.
+
+A cópia para consulta omite os nomes e as assinaturas manuscritas do conselho.

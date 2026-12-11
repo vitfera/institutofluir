@@ -2,6 +2,47 @@
 
 Data: 06/11/2026. Acervo examinado: 27 PDFs catalogados de transparência, 111 páginas. Foram combinadas a extração nativa do PDFKit e a leitura OCR do Vision em todas as páginas, sem upload. O diagnóstico não libera publicação nem certifica acessibilidade.
 
+## Revisão de 10/12/2026
+
+Os 28 anexos então pendentes foram reavaliados com o diagnóstico anterior, a
+inspeção local de texto, OCR e metadados. Nove cópias para consulta receberam
+uma versão HTML equivalente. O download do organograma já existia.
+
+As DREs e os pareceres de 2022 e 2023 preservam o nome usado à época e
+o mesmo CNPJ do Instituto Fluir. As transcrições identificam separadamente
+o exercício e a data do fecho. As cópias de consulta omitem dados pessoais
+e assinaturas onde havia esses campos, contatos históricos no Cartão CNPJ
+e o identificador do SPED na DRE 2024, no balanço, na DRE e nos termos
+de 2025. Os novos PDFs foram reconstruídos a partir das páginas saneadas.
+As fichas mantêm a referência e o hash do arquivo de origem.
+
+| Cópia pública | SHA-256 |
+| --- | --- |
+| `balanco-patrimonial-2025.pdf` | `6b5f592597e48916ed4f42f44eeb125ca0ece116b04edf725d66ede1b7b750d2` |
+| `cartao-cnpj.pdf` | `ac23baaeff8f0c3f1733ac0c8cc634aa377cd507c52df1ce7592b5563eaef10e` |
+| `dre-2022.pdf` | `588b622acaa3bb0c64882c42538a21b1161a812d89a17e26f8f97a53cd6433f1` |
+| `dre-2023.pdf` | `5900f45e7e907af756881f3fe4b1e3225d1076edcfe7cc1c7348273cc645db58` |
+| `dre-2024.pdf` | `4402640e85d93d341e60efadc773f0d00f3fc577fc690ddc81392a665bee286c` |
+| `dre-2025.pdf` | `572353bfa2752ab9f4fe385aacbeb81ffed5547f283dd16adfebb89e680eeeb1` |
+| `parecer-do-conselho-fiscal-2022.pdf` | `8d1b5bcd01fc5944566a9233af5e80242e9c79009ec4c1a7412e40acbe6bbef3` |
+| `parecer-do-conselho-fiscal-2023.pdf` | `0a2fd3b342f1e315d9e43df577745424f25be3906df946a516f499fd30535c73` |
+| `termos-de-abertura-e-encerramento-2025.pdf` | `c8d3d01c52eb9621b02dc1dd60dc0803346c652020e1b8a7ed543bd111cdad06` |
+
+| Anexos que continuam disponíveis somente na prévia local | Ponto ainda em revisão |
+| --- | --- |
+| Atas eletivas 2021 e 2024, Ata de Apreciação de Contas 2025, Ata de Exame 2025 | Trechos de qualificação, endereços, contatos e dados de verificação remanescentes nas cópias. |
+| Ata de Aprovação das Contas 2024 e Ata de Exame 2024 | Digitalizações que ainda precisam de cotejo e transcrição integral. |
+| Balanços 2022 e 2023 | O ativo e o passivo do arquivo de 2022 identificam datas-base diferentes. O comparativo de 2022 no balanço de 2023 também apresenta valores diferentes. |
+| Balanço 2024 e Recibo ECD 2025 | Identificadores de autenticação do SPED ainda presentes e alternativa HTML pendente. |
+| Relatório Técnico 2025 | Identificador de pessoa física no certificado de assinatura e conferência das imagens. |
+| Parecer do Conselho Fiscal 2024 | O documento recomenda a aprovação do exercício de 2024 e está datado de 15/01/2024, antes do encerramento do próprio exercício. |
+| Estatuto Social | Cotejo das 12 páginas digitalizadas, verificador do registro e transcrição integral pendentes. |
+| Parecer do Conselho Fiscal 2025 | Contatos e registros de autenticação ainda legíveis. |
+| Relatório Financeiro 2025 | Cotejo e transcrição da narrativa e das tabelas das três páginas. |
+| Relatório Técnico 2024 | Conferência dos endereços no rodapé, referências ao público atendido e alternativa HTML. |
+| Edital de Cotação 001/2026 | Conferência integral de formulários, assinaturas e leitura do documento de 39 páginas. |
+| Plano de Trabalho 2026 e Termo de Fomento do Festival | Contatos no plano, dados bancários e verificadores no termo. Ver [instrumentos](INSTRUMENTOS_PENDENTES.md). |
+
 ## Resultado do acervo original
 
 - Os 27 arquivos abriram. Quinze PDFs têm texto nativo suficiente nas páginas; 12 dependem de OCR para o corpo. A leitura integral abrangeu 111 páginas sem falha de OCR.

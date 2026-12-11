@@ -44,7 +44,7 @@ const supportingLinks = [
     <PageIntro title={entry.data.title} description={entry.data.description} eyebrow={institute.title} />
     <section class="container content-section">
       {visibleImport?.data.draft && <p class="document-review">{institute.ui.importedReviewNotice}</p>}
-      <div class="prose"><Content /></div>
+      <div class:list={["prose", { "document-transcription": entry.data.route?.startsWith("/documentos/") }]}><Content /></div>
       {isInstitutional && <div class="supporting-nav">
         <InstituteNav links={supportingLinks} label={institute.ui.institutional} />
       </div>}
@@ -60,6 +60,24 @@ const supportingLinks = [
   </>}
 </BaseLayout>
 <style>
+  .document-transcription :global(table) {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin-block: 1rem 2rem;
+    font-size: .9rem;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .document-transcription :global(th),
+  .document-transcription :global(td) {
+    padding: .55rem .45rem;
+    border: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .document-transcription :global(thead) { background: var(--fluir-water); }
+  .document-transcription :global(tbody tr:nth-child(even)) { background: var(--paper); }
+  .document-transcription :global(th) { text-align: start; }
   .overview-nav { padding-block: clamp(2rem, 5vw, 4.5rem); }
   .supporting-nav { margin-top: 3rem; }
   .contact-label { display: block; margin-bottom: .2rem; }

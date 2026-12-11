@@ -18,9 +18,10 @@ ficam reunidos nas respectivas páginas de projeto e chamamento.
 
 As 29 fichas documentais foram liberadas em HTML. O PDF do organograma foi
 conferido integralmente em uma página e tem alternativa textual em Governança.
-Os demais 28 PDFs ficam acessíveis apenas na prévia local até que cada arquivo
-tenha versão pública conferida. Aprovar a ficha não altera os metadados de
-revisão de privacidade e acessibilidade do anexo.
+Na rodada seguinte, nove cópias de consulta ganharam download e alternativa
+HTML integral. São quatro DREs de 2022 a 2025, dois pareceres do Conselho Fiscal
+de 2022 e 2023, Cartão CNPJ, Balanço de 2025 e Termos de Abertura e Encerramento
+de 2025. Os outros 19 PDFs seguem disponíveis apenas na prévia local. [Auditoria por arquivo](migracao/AUDITORIA_DOCUMENTOS.md#revisão-de-10122026).
 
 O termo do Festival das Minas foi liberado como resumo documental. A vigência
 e o total liberado estão referenciados no [Portal da Transparência da CGU](https://portaldatransparencia.gov.br/convenios/986985).

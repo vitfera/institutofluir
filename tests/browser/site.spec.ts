@@ -82,6 +82,19 @@ test('organograma disponibiliza PDF conferido e alternativa HTML', async ({page,
   expect(file.headers()['content-type']).toContain('application/pdf');
 });
 
+test('DRE de 2025 oferece cópia para consulta e transcrição com reflow', async ({page, request}) => {
+  await page.setViewportSize({width:320,height:812});
+  await page.goto('/documentos/dre-2025/');
+  const alternative = page.getByRole('link', {name:'Versão HTML acessível'});
+  await expect(alternative).toHaveAttribute('href', '/documentos/dre-2025/conteudo/');
+  const pdf = await request.get('/documentos-publicos/dre-2025.pdf');
+  expect(pdf.status()).toBe(200);
+  expect(pdf.headers()['content-type']).toContain('application/pdf');
+  await alternative.click();
+  await expect(page.getByRole('table').filter({has:page.getByRole('columnheader',{name:'Saldo atual'})})).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test('home, projetos e transparência refluem entre 320 e 1440 pixels', async ({page}) => {
   for (const width of [320,375,768,1024,1440]) {
     await page.setViewportSize({width,height:900});

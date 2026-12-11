@@ -1,7 +1,7 @@
 ---
 title: "Instituto Fluir obtém certificação 18 e 18-A do Ministério do Esporte e amplia sua atuação no incentivo ao esporte nacional"
 description: "Mais um passo importante na consolidação da atuação do Instituto Fluir em projetos esportivos foi dado: a instituição acaba de obter a Certidão de Registro C…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/esporte/instituto-fluir-obtem-certificacao-18-e-18-a-do-ministerio-do-esporte-e-amplia-sua-atuacao-no-incentivo-ao-esporte-nacional/"
 wordpressId: "5428"
 date: "2025-02-20T15:54:20"

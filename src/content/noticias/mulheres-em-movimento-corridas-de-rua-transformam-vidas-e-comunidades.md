@@ -1,7 +1,7 @@
 ---
 title: "Mulheres em Movimento: Corridas de Rua Transformam Vidas e Comunidades"
 description: "Nos últimos anos, as ruas do Brasil têm testemunhado um fenômeno inspirador: a crescente presença de mulheres de todas as idades participando de corridas de…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/esporte/mulheres-em-movimento-corridas-de-rua-transformam-vidas-e-comunidades/"
 wordpressId: "5434"
 date: "2025-05-16T23:06:29"

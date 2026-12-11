@@ -1,12 +1,13 @@
 ---
-title: "Institucional"
-description: "link removido Considerando as exigências contidas na Portaria 115, em seus artigos 18 e 18-A, declaramos que o Instituto Fluir, não custeia o quadro de pesso…"
-draft: true
+title: "Registro histórico de transparência"
+description: "Referência ao aviso de custeio do site anterior."
+draft: false
 sourceUrl: "https://institutofluir.org.br/institucional/"
 wordpressId: "4688"
 date: "2021-11-26T13:30:39"
+route: "/transparencia/registro-historico/"
 ---
 
-\[link removido\]
+O site anterior informava que o quadro de pessoal não era custeado com recursos públicos e citava a Portaria 115. O registro não informa a data de referência dessa declaração.
 
-***Considerando as exigências contidas na Portaria 115, em seus artigos 18 e 18-A, declaramos que o Instituto Fluir, não custeia o quadro de pessoal com recursos públicos até a presente data.***
+Consulte os [documentos institucionais](/transparencia/institucional/) e as [parcerias públicas](/transparencia/parcerias/) para acompanhar as informações disponíveis.

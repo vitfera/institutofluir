@@ -14,8 +14,7 @@ test('busca no cabeçalho encontra os dois projetos e devolve o foco ao fechar',
   const results = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
   expect(results.violations).toEqual([]);
   await input.fill('DRE');
-  await expect(page.locator('pagefind-modal pagefind-summary')).toContainText(/nenhum|0/i);
-  await expect(page.locator('pagefind-modal pagefind-results a')).toHaveCount(0);
+  await expect(page.locator('pagefind-modal pagefind-results a[href="/documentos/dre-2025/"]')).toBeVisible();
   await page.keyboard.press('Escape'); await expect(trigger).toBeFocused();
 });
 
@@ -28,40 +27,53 @@ test('mobile mantém lupa visível e menu operável com Escape', async ({page}) 
   await menu.focus(); await page.keyboard.press('Escape'); await expect(menu).toHaveAttribute('aria-expanded','false'); await expect(menu).toBeFocused();
 });
 
-test('chamamentos públicos preservam a exclusão de documentos ainda em revisão', async ({page, request}) => {
+test('chamamentos exibem as fichas aprovadas sem expor PDFs de revisão', async ({page, request}) => {
   await page.goto('/chamamentos/');
   await expect(page.getByRole('heading',{name:'Chamamentos',exact:true})).toBeVisible();
-  await expect(page.locator('.empty-state')).toBeVisible();
-  await expect(page.locator('.document-catalog a')).toHaveCount(0);
+  await expect(page.locator('.document-catalog a')).toHaveCount(2);
   for (const slug of ['edital-de-cotacao-eletronica-001-2026','festival-das-minas-plano-de-trabalho-2026']) {
-    expect((await request.get(`/documentos/${slug}/`)).status()).toBe(404);
+    expect((await request.get(`/documentos/${slug}/`)).status()).toBe(200);
+    expect((await request.get(`/documentos-publicos/${slug}.pdf`)).status()).toBe(404);
     expect((await request.get(`/revisao/arquivos/documentos/${slug}.pdf`)).status()).toBe(404);
   }
 });
 
-test('banner usa foto própria do Raias e preserva a exclusão de notícias em revisão', async ({page, request}) => {
+test('banner mostra a foto do Raias e a foto de apoio do Festival das Minas', async ({page, request}) => {
   await page.goto('/');
   await expect(page.getByRole('heading',{level:1})).toHaveText('Fluir é abrir caminhos.');
   await expect(page.locator('.hero-main-photo img')).toHaveAttribute('src', '/imagens/noticias/raias-do-amanha-natacao.webp');
   await expect(page.locator('.hero-main-photo figcaption')).toContainText('Raias do Amanhã');
-  await expect(page.locator('.hero-support-photo img')).toHaveCount(0);
-  for (const file of ['wp-6762.webp','wp-6601.webp']) expect((await request.get(`/imagens/noticias/${file}`)).status()).toBe(404);
+  await expect(page.locator('.hero-support-photo figcaption')).toHaveText('Festival das Minas');
+  expect((await request.get('/imagens/noticias/wp-6762.webp')).status()).toBe(200);
 });
 
-test('portfólio em revisão e PDF de referência ficam fora do site estático', async ({page, request}) => {
+test('portfólio e planejamento aprovados entram no site, com o PDF de referência privado', async ({page, request}) => {
   await page.goto('/projetos/');
-  await expect(page.locator('.project-card')).toHaveCount(2);
-  for (const slug of ['laco-azul','cine-fluir','fluir-lab','batuquinho']) expect((await request.get(`/projetos/${slug}/`)).status()).toBe(404);
+  await expect(page.locator('.project-card')).toHaveCount(6);
+  for (const slug of ['laco-azul','cine-fluir','fluir-lab','batuquinho']) expect((await request.get(`/projetos/${slug}/`)).status()).toBe(200);
+  expect((await request.get('/projetos/raias-do-amanha/planejamento-2027/')).status()).toBe(200);
   expect((await request.get('/revisao/paginas/raias-do-amanha-planejamento-2027/')).status()).toBe(404);
   expect((await request.get('/Projetos%20Instituto%20Fluir.pdf')).status()).toBe(404);
 });
 
-test('página pública do projeto reserva a galeria sem publicar mídia em revisão', async ({ page }) => {
+test('Festival das Minas traz galeria, notícias e o resumo da parceria', async ({ page }) => {
   await page.goto('/projetos/festival-das-minas/');
   const gallery = page.getByRole('region', { name: 'Galeria de imagens', exact: true });
-  await expect(gallery).toContainText('Novos registros em breve');
-  await expect(gallery.locator('img')).toHaveCount(0);
-  await expect(page.locator('.project-hero img, .project-news .news-card')).toHaveCount(0);
+  await expect(gallery.locator('[data-gallery-open]')).toHaveCount(2);
+  await expect(page.locator('.project-news .news-card')).toHaveCount(2);
+  await page.locator('main a[href="/transparencia/parcerias/festival-das-minas-986985-2025/"]').click();
+  await expect(page.locator('main')).toContainText('Resumo documental');
+  await expect(page.locator('main')).toContainText(/registra R\$\s*200.000,00 liberados/);
+  await expect(page.locator('main')).toContainText('ainda não foram confirmadas');
+  await expect(page.locator('main a[href="https://portaldatransparencia.gov.br/convenios/986985"]')).toBeVisible();
+});
+
+test('organograma disponibiliza PDF conferido e alternativa HTML', async ({page, request}) => {
+  await page.goto('/documentos/organograma-instituto-fluir/');
+  await expect(page.getByRole('link', {name:'Versão HTML acessível'})).toHaveAttribute('href','/institucional/governanca/');
+  const file = await request.get('/documentos-publicos/organograma-instituto-fluir.pdf');
+  expect(file.status()).toBe(200);
+  expect(file.headers()['content-type']).toContain('application/pdf');
 });
 
 test('home, projetos e transparência refluem entre 320 e 1440 pixels', async ({page}) => {
@@ -84,7 +96,7 @@ test('canonical, contato e exclusão de rascunhos permanecem consistentes', asyn
   await expect(footer.getByRole('link',{name:'Somente WhatsApp: (62) 99644-0254',exact:true})).toHaveAttribute('href','https://wa.me/5562996440254');
   await expect(footer.locator('a[href^="tel:"]')).toHaveCount(0);
   await expect(footer.getByRole('link',{name:'contato@institutofluir.org.br',exact:true})).toHaveAttribute('href','mailto:contato@institutofluir.org.br');
-  for (const route of ['/revisao/','/documentos/estatuto-social/','/noticias/raias-do-amanha/']) expect((await request.get(route)).status()).toBe(404);
+  for (const route of ['/revisao/','/documentos-publicos/estatuto-social.pdf','/noticias/raias-do-amanha/']) expect((await request.get(route)).status()).toBe(404);
 });
 
 test('verificação axe automática nas páginas centrais', async ({page}) => {
@@ -104,14 +116,14 @@ test('navegação e acesso à busca permanecem disponíveis sem JavaScript', asy
 });
 
 
-test('galeria própria do Raias é pública e fotos do Laço Azul continuam em revisão', async ({ page, request }) => {
+test('galerias próprias do Raias e do Laço Azul estão no site estático', async ({ page, request }) => {
   await page.goto('/projetos/raias-do-amanha/');
   await expect(page.locator('[data-gallery-open]')).toHaveCount(6);
   for (const slug of ['raias-do-amanha-natacao', 'raias-do-amanha-vista-aerea']) {
     for (const suffix of ['.webp', '-640.webp']) expect((await request.get(`/imagens/noticias/${slug}${suffix}`)).status()).toBe(200);
   }
   for (const slug of ['laco-azul-encontro', 'laco-azul-pintura']) {
-    for (const suffix of ['.webp', '-640.webp']) expect((await request.get(`/imagens/noticias/${slug}${suffix}`)).status()).toBe(404);
+    for (const suffix of ['.webp', '-640.webp']) expect((await request.get(`/imagens/noticias/${slug}${suffix}`)).status()).toBe(200);
   }
   expect((await request.get('/fotos/raias/342A3368.jpg')).status()).toBe(404);
 });

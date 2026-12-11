@@ -1,7 +1,7 @@
 ---
 title: "Arte, Afeto e Transformação"
 description: "Durante três meses de intensa dedicação e sensibilidade, o Coletivo Amor Educa realizou com sucesso um projeto gratuito de arte e cultura que atendeu 45 cria…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/social/arte-afeto-e-transformacao/"
 wordpressId: "5481"
 date: "2025-08-08T15:05:03"

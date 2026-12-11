@@ -45,6 +45,5 @@ sourceUrl: https://institutofluir.org.br/projetos/raias-do-amanha/
 
 Raias do Amanhã é uma iniciativa de natação do Instituto Fluir.
 
-Esta página reúne a apresentação institucional do projeto. Informações de
-atividades, resultados e documentação serão acrescentadas após conferência das
-fontes e aprovação para publicação.
+
+Veja o [planejamento para 2027](/projetos/raias-do-amanha/planejamento-2027/), com a proposta de aulas gratuitas e a meta de atendimento.

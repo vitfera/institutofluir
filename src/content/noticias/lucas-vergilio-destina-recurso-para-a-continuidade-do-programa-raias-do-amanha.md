@@ -1,7 +1,7 @@
 ---
 title: "Lucas Vergílio destina recurso para a continuidade do Programa Raias do Amanhã"
 description: "O vereador Lucas Vergílio apresentou emenda impositiva ao Projeto de Lei nº 614/2025 — a Lei Orçamentária Anual (LOA) de 2026 — destinando R$ 100 mil para ga…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/esporte/lucas-vergilio-destina-recurso-para-a-continuidade-do-programa-raias-do-amanha/"
 wordpressId: "6522"
 date: "2026-04-08T11:26:45"

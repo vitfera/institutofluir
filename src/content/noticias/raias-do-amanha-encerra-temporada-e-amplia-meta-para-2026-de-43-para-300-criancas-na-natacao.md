@@ -1,7 +1,7 @@
 ---
 title: "Raias do Amanhã encerra temporada e amplia meta para 2026: de 43 para 300 crianças na natação"
 description: "No próximo dia 13/12, às 8h, na ASSESGO (Goiânia), o Instituto Fluir realiza o encerramento anual do programa Raias do Amanhã, celebrando um ciclo que, em 20…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/esporte/raias-do-amanha-encerra-temporada-e-amplia-meta-para-2026-de-43-para-300-criancas-na-natacao/"
 wordpressId: "6103"
 date: "2025-12-12T14:00:23"

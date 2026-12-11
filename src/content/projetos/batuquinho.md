@@ -1,7 +1,7 @@
 ---
 title: Batuquinho
 description: Programação cultural gratuita para crianças e famílias, com atividades artísticas, lúdicas e educativas.
-draft: true
+draft: false
 area: Cultura e infância
 status: em-planejamento
 city: Goiânia/GO

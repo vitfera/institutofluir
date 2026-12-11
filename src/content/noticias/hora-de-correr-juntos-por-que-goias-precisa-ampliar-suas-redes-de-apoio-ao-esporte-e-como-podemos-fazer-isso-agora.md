@@ -1,7 +1,7 @@
 ---
 title: "Hora de Correr Juntos: Por que Goiás precisa ampliar suas redes de apoio ao esporte — e como podemos fazer isso agora"
 description: "Em um país onde o esporte transforma destinos, movimenta comunidades e inspira sonhos, a pergunta que precisamos fazer é simples: quem está ao lado de quem f…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/esporte/hora-de-correr-juntos-por-que-goias-precisa-ampliar-suas-redes-de-apoio-ao-esporte-e-como-podemos-fazer-isso-agora/"
 wordpressId: "5431"
 date: "2025-05-10T23:02:53"

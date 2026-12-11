@@ -1,7 +1,7 @@
 ---
 title: Cine Fluir
 description: Cinema gratuito ao ar livre em praças públicas de Goiânia e de cidades do interior de Goiás.
-draft: true
+draft: false
 area: Audiovisual
 status: institucional
 city: Goiânia e municípios do interior de Goiás

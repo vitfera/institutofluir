@@ -1,12 +1,13 @@
 ---
 title: "Balanço Patrimonial 2025"
-description: "Ficha documental em preparação; revisão de conteúdo e aprovação pendentes."
-draft: true
+description: "Balanço patrimonial do Instituto Fluir referente ao exercício de 2025."
+draft: false
+publication: ficha
 kind: "relatorio"
 file: null
 sourceUrl: "https://institutofluir.org.br/download/balanco-patrimonial-2025/"
 previousUrl: "https://institutofluir.org.br/download/balanco-patrimonial-2025/"
-approved: false
+approved: true
 privacyReviewedAt: null
 accessibilityReviewedAt: null
 accessiblePdf: false
@@ -20,9 +21,4 @@ sourceSha256: "90680bf335fda24dc6437f07cca1e606c34df3d70bd9812458c4c7e5acff5937"
 sourceBytes: 45828
 ---
 
-Arquivo original recuperado do catálogo de downloads do Instituto Fluir e
-copiado para o acervo versionado deste projeto. O botão abaixo abre o PDF
-para conferência local.
-
-O conteúdo e a acessibilidade do documento estão em revisão. Esta ficha não
-confirma sua atualidade nem atribui vínculo com projeto ou parceria.
+Balanço patrimonial do Instituto Fluir referente ao exercício de 2025.

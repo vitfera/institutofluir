@@ -1,7 +1,7 @@
 ---
 title: "Instituto Fluir lança programa “Raia do Amanhã” para crianças em Goiânia"
 description: "O Instituto Fluir acaba de lançar o programa “Raia do Amanhã”, uma iniciativa gratuita que promove aulas de natação e educação aquática para crianças de 1 a…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/esporte/instituto-fluir-lanca-programa-raia-do-amanha-para-criancas-em-goiania/"
 wordpressId: "5450"
 date: "2025-07-29T10:49:04"

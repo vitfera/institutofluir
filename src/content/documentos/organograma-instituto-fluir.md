@@ -1,16 +1,17 @@
 ---
 title: "Organograma Instituto Fluir"
-description: "Ficha documental em preparação; revisão de conteúdo e aprovação pendentes."
-draft: true
+description: "Organograma do acervo institucional do Fluir."
+draft: false
+publication: pdf
 kind: "institucional"
-file: null
+file: "/documentos-publicos/organograma-instituto-fluir.pdf"
 sourceUrl: "https://institutofluir.org.br/download/organograma-instituto-fluir/"
 previousUrl: "https://institutofluir.org.br/download/organograma-instituto-fluir/"
-approved: false
-privacyReviewedAt: null
-accessibilityReviewedAt: null
+approved: true
+privacyReviewedAt: "2026-12-10"
+accessibilityReviewedAt: "2026-12-10"
 accessiblePdf: false
-htmlEquivalentUrl: null
+htmlEquivalentUrl: "/institucional/governanca/"
 relatedProjects: []
 relatedPartnerships: []
 keywords: []
@@ -19,9 +20,4 @@ sourceSha256: "a6727c2dea35ecbf141424dba88875c849e208d79552e36e5715f2ce7004282f"
 sourceBytes: 92279
 ---
 
-Arquivo original recuperado do catálogo de downloads do Instituto Fluir e
-copiado para o acervo versionado deste projeto. O botão abaixo abre o PDF
-para conferência local.
-
-O conteúdo e a acessibilidade do documento estão em revisão. Esta ficha não
-confirma sua atualidade nem atribui vínculo com projeto ou parceria.
+Consulte a [transcrição do organograma](/institucional/governanca/) para ver os órgãos e as funções descritos no documento.

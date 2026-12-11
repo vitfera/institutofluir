@@ -1,7 +1,7 @@
 ---
 title: "Instituto Fluir realiza lançamento do Programa Raias do Amanhã neste sábado (11/10)"
 description: "O Instituto Fluir realiza neste sábado, 11 de outubro de 2025, o lançamento oficial do Programa Raias do Amanhã, uma iniciativa gratuita que promove saúde, i…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/esporte/instituto-fluir-realiza-lancamento-do-programa-raias-do-amanha-neste-sabado-11-10/"
 wordpressId: "5721"
 date: "2025-10-07T13:32:26"
@@ -17,6 +17,9 @@ coverHeight: 1350
 coverAlt: "Peça de divulgação do lançamento do Programa Raias do Amanhã, sobre fotografia de uma piscina."
 publishedAt: "2025-10-07T16:32:26Z"
 ---
+
+> Registro de uma edição anterior. O prazo de inscrição citado nesta notícia já encerrou.
+
 
 O Instituto Fluir realiza neste sábado, 11 de outubro de 2025, o lançamento oficial do Programa Raias do Amanhã, uma iniciativa gratuita que promove saúde, inclusão social e desenvolvimento de habilidades esportivas por meio da natação.
 

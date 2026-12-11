@@ -27,7 +27,7 @@ const accountStatuses: Record<string,string> = {
 const sourceIsWeb = d.sourceUrl?.startsWith('https://') || d.sourceUrl?.startsWith('http://');
 ---
 <BaseLayout title={d.title} description={d.description} type={ui.partnerships} noindex={d.draft}>
-  <PageIntro title={d.title} description={d.description} eyebrow={ui.partnerships} />
+  <PageIntro title={d.title} description={d.description} eyebrow={d.publication === 'resumo' ? ui.partnershipSummary : ui.partnerships} />
   <div class="container content-section"><div class="partnership-data">
     {d.draft && <p class="document-review">{ui.reviewNotice}</p>}<div class="prose"><Content /></div>
     <section><h2>{ui.instrument}</h2><dl>

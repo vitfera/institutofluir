@@ -1,7 +1,7 @@
 ---
 title: "Projeto amplia acesso à natação gratuita para crianças da rede pública"
 description: "Raias do Amanhã oferece 120 vagas gratuitas em turmas matutinas e vespertinas. Inscrições seguem até dia 22 O projeto Raias do Amanhã amplia, em 2026, o núme…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/esporte/projeto-amplia-acesso-a-natacao-gratuita-para-criancas-da-rede-publica/"
 wordpressId: "6019"
 date: "2026-01-09T11:23:56"

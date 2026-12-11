@@ -1,12 +1,13 @@
 ---
 title: "Parecer do Conselho Fiscal 2025"
-description: "Ficha documental em preparação; revisão de conteúdo e aprovação pendentes."
-draft: true
+description: "Parecer do Conselho Fiscal do Instituto Fluir referente a 2025."
+draft: false
+publication: ficha
 kind: "institucional"
 file: null
 sourceUrl: "https://institutofluir.org.br/download/parecer-do-conselho-fiscal-2025/"
 previousUrl: "https://institutofluir.org.br/download/parecer-do-conselho-fiscal-2025/"
-approved: false
+approved: true
 privacyReviewedAt: null
 accessibilityReviewedAt: null
 accessiblePdf: false
@@ -22,14 +23,4 @@ sourceVariant: "consulta-saneada"
 sourceOriginalSha256: "d362d590505c01ae60db2290023df86bdae484642f5c69328b06af296f8f6443"
 ---
 
-Esta é uma cópia para consulta com dados pessoais removidos. A assinatura
-digital e a estrutura de acessibilidade do original não são preservadas nesta
-versão. O conteúdo permanece sujeito à revisão institucional.
-
-
-Arquivo recuperado do catálogo de downloads do Instituto Fluir e
-copiado para o acervo versionado deste projeto. O botão abaixo abre o PDF
-para conferência local.
-
-O conteúdo e a acessibilidade do documento estão em revisão. Esta ficha não
-confirma sua atualidade nem atribui vínculo com projeto ou parceria.
+Parecer do Conselho Fiscal do Instituto Fluir referente a 2025.

@@ -1,7 +1,7 @@
 ---
 title: "Programa Raias do Amanhã abre matrículas para aulas gratuitas de natação em Goiânia"
 description: "Goiânia, julho de 2026. Estão abertas as matrículas para o Programa Raias do Amanhã, projeto esportivo aprovado no Edital nº 01/2025, Pró-Goiás Esporte, Cham…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/esporte/programa-raias-do-amanha-abre-matriculas-para-aulas-gratuitas-de-natacao-em-goiania/"
 wordpressId: "6598"
 date: "2026-07-01T17:03:55"
@@ -18,6 +18,9 @@ coverAlt: "Grupo reunido na borda de uma piscina ao ar livre."
 publishedAt: "2026-07-01T20:03:55Z"
 ---
 
+> Registro de uma edição anterior. O prazo de inscrição citado nesta notícia já encerrou.
+
+
 Goiânia, julho de 2026. Estão abertas as matrículas para o Programa Raias do Amanhã, projeto esportivo aprovado no Edital nº 01/2025, Pró-Goiás Esporte, Chamamento Público para Seleção de Projetos Esportivos, para realização ao longo de 2026.
 
 A iniciativa oferece aulas gratuitas de natação para crianças de 6 a 12 anos, matriculadas na rede pública de ensino. Ao todo, o projeto vai atender 300 crianças em 2026, ampliando o acesso ao esporte, à prática regular de atividade física, à segurança aquática e a experiências de convivência e desenvolvimento.
@@ -32,7 +35,7 @@ As vagas são gratuitas e limitadas.
 
 **Serviço**
 
-Programa Raias do Amanhã | Matrículas abertas Público: crianças de 6 a 12 anos, matriculadas na rede pública de ensino Beneficiados em 2026: 300 crianças Período de matrícula: 01/07/2026 a 15/07/2026 Início das aulas: 04/08/2026 Dias das aulas: terças e quintas-feiras Local: ASSESGO Endereço: Av. Ver. José Monteiro, Setor Negrão de Lima, Goiânia - GO, CEP 74650-300 Documentos necessários: comprovante de matrícula escolar e cópia do documento de identificação da criança Inscrições: [https://institutofluir.org.br/projeto-raias-do-amanha/](https://institutofluir.org.br/projeto-raias-do-amanha/)
+Programa Raias do Amanhã | Matrículas abertas Público: crianças de 6 a 12 anos, matriculadas na rede pública de ensino Beneficiados em 2026: 300 crianças Período de matrícula: 01/07/2026 a 15/07/2026 Início das aulas: 04/08/2026 Dias das aulas: terças e quintas-feiras Local: ASSESGO Endereço: Av. Ver. José Monteiro, Setor Negrão de Lima, Goiânia - GO, CEP 74650-300 Documentos necessários: comprovante de matrícula escolar e cópia do documento de identificação da criança Inscrições: [Raias do Amanhã](/projetos/raias-do-amanha/)
 
 Sobre o projeto
 

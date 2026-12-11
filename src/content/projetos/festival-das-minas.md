@@ -5,7 +5,7 @@ draft: false
 area: Cultura
 status: institucional
 featured: true
-partnerships: []
+partnerships: ["festival-das-minas-986985-2025"]
 indicators: []
 gallery: []
 gallerySources:
@@ -16,6 +16,5 @@ sourceUrl: https://institutofluir.org.br/projetos/festival-das-minas/
 
 Festival das Minas é uma iniciativa cultural do Instituto Fluir.
 
-Esta página reúne a apresentação institucional do projeto. Informações de
-atividades, resultados e documentação serão acrescentadas após conferência das
-fontes e aprovação para publicação.
+
+O festival reúne uma feira de empreendedoras, apresentações musicais e rodas de diálogo. Na página do projeto estão os chamamentos e as referências do termo de fomento relacionado.

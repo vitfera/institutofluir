@@ -1,7 +1,7 @@
 ---
 title: "Natação na Primeira Infância"
 description: "Natação de Sobrevivência: Segurança, Saúde e Desenvolvimento desde os Primeiros Mergulhos A água desperta fascínio e curiosidade nas crianças, mas também exi…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/esporte/natacao-na-primeira-infancia/"
 wordpressId: "5455"
 date: "2025-08-05T11:18:49"

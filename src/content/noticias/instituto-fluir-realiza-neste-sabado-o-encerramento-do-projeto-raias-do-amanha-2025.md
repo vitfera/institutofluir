@@ -1,7 +1,7 @@
 ---
 title: "Instituto Fluir realiza neste sábado o Encerramento do Projeto Raias do Amanhã 2025"
 description: "O Instituto Fluir realiza neste sábado (13/12) o Encerramento do Projeto Raias do Amanhã 2025, em um encontro que marca a conclusão do ciclo anual de ativida…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/sem-categoria/instituto-fluir-realiza-neste-sabado-o-encerramento-do-projeto-raias-do-amanha-2025/"
 wordpressId: "6496"
 date: "2025-12-07T11:12:16"

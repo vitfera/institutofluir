@@ -1,7 +1,7 @@
 ---
 title: Fluir Lab
 description: Formação cultural gratuita sobre produção, curadoria e mercado de festivais e eventos.
-draft: true
+draft: false
 area: Formação cultural
 status: em-planejamento
 city: Goiânia/GO

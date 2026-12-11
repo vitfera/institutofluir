@@ -1,7 +1,7 @@
 ---
 title: "Instituto Fluir apresenta assessoria completa para execução da Política Nacional Aldir Blanc"
 description: "Instituto Fluir propõe assessoria completa para execução da Política Nacional Aldir Blanc O Instituto Fluir, organização sem fins lucrativos com sede em Goiâ…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/social/instituto-fluir-apresenta-assessoria-completa-para-execucao-da-politica-nacional-aldir-blanc/"
 wordpressId: "5462"
 date: "2025-08-05T14:49:37"

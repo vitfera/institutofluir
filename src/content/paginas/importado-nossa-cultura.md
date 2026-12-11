@@ -1,7 +1,7 @@
 ---
 title: "Nossa Cultura"
 description: "Missão Promover o desenvolvimento social e comunitário por meio de iniciativas inovadoras e sustentáveis que integrem cultura, esporte, meio ambiente, turism…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/nossa-cultura/"
 wordpressId: "4056"
 date: "2021-11-16T14:37:34"

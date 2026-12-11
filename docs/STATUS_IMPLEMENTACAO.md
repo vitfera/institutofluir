@@ -1,12 +1,34 @@
 # Estado do projeto — Instituto Fluir
 
-Atualizado em 17/11/2026, após a inversão do destaque da home e a seleção de fotos.
-O aceite final pelo responsável continua pendente.
+Atualizado em 10/12/2026, após a aprovação editorial.
+A validação de hospedagem continua pendente.
 Staging e hospedagem ficam para depois da validação local, por decisão do responsável.
 
 Plano de referência: [PLANO_IMPLEMENTACAO_LOCAL.md](PLANO_IMPLEMENTACAO_LOCAL.md),
 com as cinco etapas aprovadas e a conferência de arquivos/commits por etapa.
 Os demais checklists e relatórios registram atividades e evidências complementares.
+
+## Aprovação editorial em 10/12/2026
+
+O responsável autorizou a saída dos 75 registros da revisão editorial. O site
+estático passa a exibir 24 notícias, os quatro projetos do portfólio, as seis
+respostas do FAQ, os dois parceiros, as páginas institucionais recuperadas
+e o planejamento do Raias para 2027. Os três posts que são dossiês ou edital
+ficam reunidos nas respectivas páginas de projeto e chamamento.
+
+As 29 fichas documentais foram liberadas em HTML. O PDF do organograma foi
+conferido integralmente em uma página e tem alternativa textual em Governança.
+Os demais 28 PDFs ficam acessíveis apenas na prévia local até que cada arquivo
+tenha versão pública conferida. Aprovar a ficha não altera os metadados de
+revisão de privacidade e acessibilidade do anexo.
+
+O termo do Festival das Minas foi liberado como resumo documental. A vigência
+e o total liberado estão referenciados no [Portal da Transparência da CGU](https://portaldatransparencia.gov.br/convenios/986985).
+O detalhamento das ordens bancárias, a prestação de contas e a remuneração
+da equipe não foram confirmados. O site registra a diferença de datas e local
+entre o termo e o plano de trabalho.
+
+As seções abaixo descrevem as etapas anteriores à aprovação editorial.
 
 ## Aplicativo e conteúdo
 

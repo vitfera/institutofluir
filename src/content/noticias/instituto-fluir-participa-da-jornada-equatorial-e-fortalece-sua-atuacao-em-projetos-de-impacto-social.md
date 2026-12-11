@@ -1,7 +1,7 @@
 ---
 title: "Instituto Fluir participa da Jornada Equatorial e fortalece sua atuação em projetos de impacto social"
 description: "O Instituto Fluir concluiu com êxito sua participação na Jornada Equatorial, uma formação estratégica voltada ao fortalecimento organizacional de iniciativas…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/social/instituto-fluir-participa-da-jornada-equatorial-e-fortalece-sua-atuacao-em-projetos-de-impacto-social/"
 wordpressId: "5446"
 date: "2025-05-06T16:48:37"

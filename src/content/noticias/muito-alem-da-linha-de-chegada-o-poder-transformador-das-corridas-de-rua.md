@@ -1,7 +1,7 @@
 ---
 title: "Muito Além da Linha de Chegada: o Poder Transformador das Corridas de Rua"
 description: "Imagine uma avenida fechada ao trânsito, onde no lugar do barulho dos carros ecoa o som compassado de passos, respirações ritmadas e vozes que se encorajam m…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/esporte/muito-alem-da-linha-de-chegada-o-poder-transformador-das-corridas-de-rua/"
 wordpressId: "5424"
 date: "2025-05-01T18:47:48"

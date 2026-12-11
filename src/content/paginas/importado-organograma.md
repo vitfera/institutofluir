@@ -1,13 +1,15 @@
 ---
-title: Organograma do Instituto Fluir — versão para revisão
-description: Transcrição textual do organograma recuperado, com composição ainda em conferência.
-draft: true
+title: Organograma do Instituto Fluir
+description: Transcrição do organograma do acervo institucional.
+draft: false
 sourceUrl: https://institutofluir.org.br/download/organograma-instituto-fluir/
 ---
 
-O documento recuperado apresenta os órgãos e as funções abaixo. Esta é uma
-transcrição para revisão local; a composição e a vigência ainda precisam de
-confirmação institucional.
+O documento recuperado apresenta os órgãos e as funções abaixo. O registro não informa
+a data de vigência da composição.
+
+No desenho, a Assembleia Geral aparece no topo, seguida da Presidência, da
+Secretaria e da Diretoria Financeira, e do Conselho Fiscal e seus suplentes.
 
 ## Órgãos e funções representados
 
@@ -24,4 +26,4 @@ confirmação institucional.
   - Ítalo Fernandes de Lima.
   - Tiago dos Santos Alchuffi.
 
-[Abrir a ficha do organograma original](/documentos/organograma-instituto-fluir/).
+[Ficha do organograma](/documentos/organograma-instituto-fluir/) e [registro histórico de transparência](/transparencia/registro-historico/).

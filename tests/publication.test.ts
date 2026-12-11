@@ -34,3 +34,25 @@ test('cross references reject nonexistent entities and published links to drafts
   const draft = { id: 'ausente', data: { draft: true, relatedProjects: [] } };
   assert.throws(() => validateRelations({ projetos: [project], parcerias: [draft], noticias: [], documentos: [] }), /rascunho/);
 });
+
+test('approved HTML records do not grant publication of their source PDF', () => {
+  const record = { title: 'Documento', description: 'Ficha histórica', draft: false, publication: 'ficha', approved: true };
+  assert.equal(documentSchema.safeParse(record).success, true);
+  assert.equal(documentSchema.safeParse({ ...record, approved: false }).success, false);
+  assert.equal(documentSchema.safeParse({ ...record, file: '/documentos-publicos/arquivo.pdf' }).success, false);
+});
+
+test('documentary partnership summary requires evidence and does not imply complete reporting', () => {
+  const summary = {
+    title: 'Resumo', description: 'Referências verificadas', draft: false, publication: 'resumo',
+    signedAt: '2025-12-24', instrumentType: 'Termo de Fomento', instrumentNumber: 'TESTE',
+    governmentBody: 'Órgão de teste', officialObject: 'Objeto de teste', verifiedAt: '2026-12-10',
+    verificationSource: 'Fonte de teste', sourceUrl: 'https://example.test/instrumento',
+    financial: { totalAmount: 100, notes: 'Detalhamento pendente.' },
+    accountability: { notes: 'Situação das contas pendente.' },
+    teamCompensation: { notes: 'Remuneração ainda não verificada.' },
+  };
+  assert.equal(partnershipSchema.safeParse(summary).success, true);
+  assert.equal(partnershipSchema.safeParse({ ...summary, sourceUrl: undefined }).success, false);
+  assert.equal(partnershipSchema.safeParse({ ...summary, publication: 'completa' }).success, false);
+});

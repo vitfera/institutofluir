@@ -64,7 +64,7 @@ export function readReviewDocument(document: SourceDocument, root = '.'): Uint8A
 }
 
 export function documentFileUrl(document: {id: string; data: {draft: boolean; file?: string | null; sourceFile?: string}}, localReview = false): string | undefined {
-  if (!document.data.draft) return document.data.file ?? undefined;
+  if (!document.data.draft && document.data.file) return document.data.file;
   if (localReview && document.data.sourceFile) return `/revisao/arquivos/documentos/${document.id}.pdf`;
   return undefined;
 }

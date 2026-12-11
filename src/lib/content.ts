@@ -20,7 +20,7 @@ export async function getNewsForView() {
 
 export async function getProjectReviewPost(id: string) {
   if (!import.meta.env.DEV) return undefined;
-  return (await getPostsForView()).find(entry => postType(entry.data) === 'projeto' && entry.data.relatedProjects.includes(id));
+  return (await getPostsForView()).find(entry => entry.data.draft && postType(entry.data) === 'projeto' && entry.data.relatedProjects.includes(id));
 }
 
 export async function getDocumentsForView() {
@@ -50,7 +50,7 @@ export async function validateSiteContent() {
     ]);
     validateRelations({ projetos, parcerias, noticias, documentos, parceiros, indicadores });
     const approvedDocuments = documentos.filter(entry => !entry.data.draft);
-    validatePublicFiles('./public', approvedDocuments.map(entry => entry.data.file!));
+    validatePublicFiles('./public', approvedDocuments.flatMap(({ data }) => data.file ? [data.file] : []));
     const institute = await getInstitute();
     if (parcerias.some(entry => !entry.data.draft) && !institute.cnpj) throw new Error('Parceria pública exige CNPJ institucional verificado');
     const routes = new Set(paginas.filter(entry => !entry.data.draft).map(entry => entry.data.route));

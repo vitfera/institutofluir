@@ -1,7 +1,7 @@
 ---
 title: "Festival das Minas"
 description: "Termo de fomento da Emenda Federal: 2. TERMO DE FOMENTO Plano de Trabalho: Ajuste Projeto Festival das Minas 2026 - Instituto_Fluir.docx.pdf Edital de Cotaçã…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/projetos/festival-das-minas/"
 wordpressId: "6948"
 date: "2026-09-03T11:03:09"

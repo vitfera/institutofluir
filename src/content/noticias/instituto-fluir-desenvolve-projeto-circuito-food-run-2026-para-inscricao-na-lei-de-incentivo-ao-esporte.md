@@ -1,7 +1,7 @@
 ---
 title: "Instituto Fluir desenvolve projeto “Circuito Food Run 2026” para inscrição na Lei de Incentivo ao Esporte"
 description: "O Instituto Fluir está em fase de desenvolvimento do projeto Circuito Food Run 2026, uma proposta que prevê a realização de cinco corridas de rua em Goiânia…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/esporte/instituto-fluir-desenvolve-projeto-circuito-food-run-2026-para-inscricao-na-lei-de-incentivo-ao-esporte/"
 wordpressId: "5412"
 date: "2025-04-30T01:01:50"

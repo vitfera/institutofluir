@@ -1,7 +1,7 @@
 ---
 title: "Instituto Fluir abre inscrições para o Programa Raias do Amanhã"
 description: "O Instituto Fluir anuncia a abertura das inscrições para o Programa Raias do Amanhã, iniciativa gratuita que visa promover saúde física e mental, inclusão so…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/esporte/instituto-fluir-abre-inscricoes-para-o-programa-raias-do-amanha/"
 wordpressId: "5494"
 date: "2025-09-26T12:47:26"
@@ -17,6 +17,9 @@ coverAlt: "Criança ajusta os óculos de natação dentro da piscina."
 gallery: [{"src": "/imagens/noticias/wp-5497.webp", "alt": "Criança sorri na água durante uma atividade na piscina.", "width": 1600, "height": 1067}]
 publishedAt: "2025-09-26T15:47:26Z"
 ---
+
+> Registro de uma edição anterior. O prazo de inscrição citado nesta notícia já encerrou.
+
 
 O Instituto Fluir anuncia a abertura das inscrições para o Programa Raias do Amanhã, iniciativa gratuita que visa promover saúde física e mental, inclusão social e desenvolvimento de habilidades esportivas por meio da natação. A primeira fase do projeto contemplará 40 crianças de 6 a 10 anos matriculadas na rede pública de ensino de Goiânia, entre os meses de outubro e dezembro de 2025.
 

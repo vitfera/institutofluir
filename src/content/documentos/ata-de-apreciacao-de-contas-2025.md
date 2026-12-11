@@ -1,12 +1,13 @@
 ---
 title: "Ata de Apreciação de Contas 2025"
-description: "Ficha documental em preparação; revisão de conteúdo e aprovação pendentes."
-draft: true
+description: "Ata de apreciação das contas do Instituto Fluir referente a 2025."
+draft: false
+publication: ficha
 kind: "relatorio"
 file: null
 sourceUrl: "https://institutofluir.org.br/download/ata-de-apreciacao-de-contas-2025/"
 previousUrl: "https://institutofluir.org.br/download/ata-de-apreciacao-de-contas-2025/"
-approved: false
+approved: true
 privacyReviewedAt: null
 accessibilityReviewedAt: null
 accessiblePdf: false
@@ -22,14 +23,4 @@ sourceVariant: "consulta-saneada"
 sourceOriginalSha256: "179a06a9196f9d653b59034f55e2899674e0fa7baea8cafd9fdb8065bfb260d2"
 ---
 
-Esta é uma cópia para consulta com dados pessoais removidos. A assinatura
-digital e a estrutura de acessibilidade do original não são preservadas nesta
-versão. O conteúdo permanece sujeito à revisão institucional.
-
-
-Arquivo recuperado do catálogo de downloads do Instituto Fluir e
-copiado para o acervo versionado deste projeto. O botão abaixo abre o PDF
-para conferência local.
-
-O conteúdo e a acessibilidade do documento estão em revisão. Esta ficha não
-confirma sua atualidade nem atribui vínculo com projeto ou parceria.
+Ata de apreciação das contas do Instituto Fluir referente a 2025.

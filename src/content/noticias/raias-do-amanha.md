@@ -1,7 +1,7 @@
 ---
 title: "Raias do Amanhã"
 description: "Tipo de Recurso: Patrocínio privado Origem do Recurso: Doações Situação de Execução: Em Execução Documentos Fiscais: - Recibos e Comprovantes das Doações: Re…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/projetos/raias-do-amanha/"
 wordpressId: "6945"
 date: "2026-09-03T11:02:20"

@@ -1,7 +1,7 @@
 ---
 title: "Emenda da deputada Adriana Accorsi fortalece 120 empreendedoras no Festival das Minas em Goiânia"
 description: "O Festival das Minas reúne uma Feira de Empreendedorismo Feminino com 120 expositoras, apresentações musicais compostas exclusivamente por mulheres, rodas de…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/cultura/emenda-da-deputada-adriana-accorsi-fortalece-120-empreendedoras-no-festival-das-minas-em-goiania/"
 wordpressId: "6501"
 date: "2026-01-27T10:33:42"

@@ -1,7 +1,7 @@
 ---
 title: "Festival das Minas 2026"
 description: "Realizado pelo Instituto Fluir em parceria com a Associação Feira das Minas e o Instituto Skambau, o evento reúne cultura, empreendedorismo feminino, formaçã…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/social/festival-das-minas-2026/"
 wordpressId: "6761"
 date: "2026-07-06T00:42:20"

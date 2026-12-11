@@ -1,7 +1,7 @@
 ---
 title: "Instituto Fluir firma parceria com a Flow Esportes para realização das corridas Food Run até 2027"
 description: "Instituto Fluir firma parceria com a Flow Esportes Firmada em março de 2024, a parceria tem como objetivo elevar o padrão técnico e organizacional do evento,…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/esporte/instituto-fluir-firma-parceria-com-a-flow-esportes-para-realizacao-das-corridas-food-run-ate-2027/"
 wordpressId: "180"
 date: "2025-04-05T12:35:03"

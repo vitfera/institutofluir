@@ -1,7 +1,7 @@
 ---
 title: "Instituto Fluir integra e fortalece a Rede Mapas"
 description: "No dia 12 de setembro de 2025, em Fortaleza, o Instituto Fluir e o Instituto Mutirão assinaram um Memorando de Entendimento para colaboração no fortaleciment…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/cultura/instituto-fluir-integra-e-fortalece-a-rede-mapas/"
 wordpressId: "5536"
 date: "2025-09-13T16:13:54"

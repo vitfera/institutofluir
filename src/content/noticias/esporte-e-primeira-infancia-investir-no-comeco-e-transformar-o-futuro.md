@@ -1,7 +1,7 @@
 ---
 title: "Esporte e Primeira Infância: investir no começo é transformar o futuro"
 description: "Quando falamos de esporte, muitas vezes pensamos em competição, alto rendimento ou superação física. Mas o esporte também pode — e deve — ser compreendido co…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/esporte/esporte-e-primeira-infancia-investir-no-comeco-e-transformar-o-futuro/"
 wordpressId: "5437"
 date: "2025-05-25T15:10:14"

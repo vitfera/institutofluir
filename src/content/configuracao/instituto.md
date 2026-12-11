@@ -130,6 +130,11 @@ ui:
   source: Fonte
   updated: Última conferência
   publicFile: Abrir documento PDF
+  reviewFile: Abrir PDF para conferência
+  documentRecord: Ficha HTML
+  pendingPdf: O PDF ainda não está disponível para download nesta página.
+  partnershipSummary: Resumo documental
+  emptyReview: Não há rascunhos editoriais pendentes.
   alternative: Versão HTML acessível
   officialObject: Objeto da parceria
   signedAt: Data de assinatura
@@ -186,12 +191,12 @@ ui:
   accountabilityRejected: Rejeitada
   reports: Relatórios e demonstrativos
   reviewTitle: Revisão editorial local
-  reviewDescription: Conteúdos em rascunho, disponíveis apenas durante o desenvolvimento local.
+  reviewDescription: Rascunhos do site disponíveis apenas na prévia local.
   reviewNotice: Rascunho pendente de revisão. Este conteúdo não integra o build público nem o índice de busca.
   reviewSource: Abrir página de origem
   reviewBack: Voltar à lista de revisão
   reviewBadge: Em revisão
-  localReviewNotice: Prévia local com conteúdos em revisão.
+  localReviewNotice: Prévia local do Instituto Fluir.
   gallery: Galeria de imagens
   openImage: Abrir imagem completa
   institutionalDocuments: Documentos institucionais

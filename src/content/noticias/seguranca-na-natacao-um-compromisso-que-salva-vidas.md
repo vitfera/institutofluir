@@ -1,7 +1,7 @@
 ---
 title: "Segurança na Natação: Um compromisso que salva vidas"
 description: "A natação é muito mais do que um esporte: é uma ferramenta de proteção e uma habilidade essencial para a vida. No Brasil, o afogamento é uma das principais c…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/esporte/seguranca-na-natacao-um-compromisso-que-salva-vidas/"
 wordpressId: "5754"
 date: "2025-10-15T15:31:01"

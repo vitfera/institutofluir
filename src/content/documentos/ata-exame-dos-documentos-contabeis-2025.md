@@ -1,12 +1,13 @@
 ---
 title: "Ata - Exame dos Documentos Contábeis 2025"
-description: "Ficha documental em preparação; revisão de conteúdo e aprovação pendentes."
-draft: true
+description: "Ata de exame da documentação contábil do Instituto Fluir referente a 2025."
+draft: false
+publication: ficha
 kind: "relatorio"
 file: null
 sourceUrl: "https://institutofluir.org.br/download/ata-exame-dos-documentos-contabeis-2025/"
 previousUrl: "https://institutofluir.org.br/download/ata-exame-dos-documentos-contabeis-2025/"
-approved: false
+approved: true
 privacyReviewedAt: null
 accessibilityReviewedAt: null
 accessiblePdf: false
@@ -22,14 +23,4 @@ sourceVariant: "consulta-saneada"
 sourceOriginalSha256: "9b8905ebdfcb4afe05caa477576279d7bb104289705d269c7b6c6ecf1e592591"
 ---
 
-Esta é uma cópia para consulta com dados pessoais removidos. A assinatura
-digital e a estrutura de acessibilidade do original não são preservadas nesta
-versão. O conteúdo permanece sujeito à revisão institucional.
-
-
-Arquivo recuperado do catálogo de downloads do Instituto Fluir e
-copiado para o acervo versionado deste projeto. O botão abaixo abre o PDF
-para conferência local.
-
-O conteúdo e a acessibilidade do documento estão em revisão. Esta ficha não
-confirma sua atualidade nem atribui vínculo com projeto ou parceria.
+Ata de exame da documentação contábil do Instituto Fluir referente a 2025.

@@ -89,6 +89,7 @@ export const indicatorSchema = base.extend({
 export const documentSchema = base.extend({
   section: z.enum(['transparencia', 'chamamentos']).default('transparencia'),
   kind: z.string().default('institucional'), referenceYear: z.number().int().nullish(),
+  publication: z.enum(['pdf', 'ficha']).default('pdf'),
   file: z.string().nullable().optional(), publicationDate: maybeDate,
   sourceFile: z.string().regex(/^src\/assets\/documentos\/[a-z0-9-]+\.pdf$/).optional(),
   sourceSha256: z.string().regex(/^[a-f0-9]{64}$/).optional(), sourceBytes: z.number().int().positive().optional(),
@@ -100,6 +101,11 @@ export const documentSchema = base.extend({
   htmlEquivalentUrl: z.string().nullish(), previousUrl: z.url().optional(),
 }).superRefine((data, ctx) => {
   if (data.draft) return;
+  if (data.publication === 'ficha') {
+    if (!data.approved || data.file)
+      ctx.addIssue({ code: 'custom', message: 'Ficha pública exige aprovação e não pode liberar PDF sem revisão' });
+    return;
+  }
   if (!data.file?.match(/^\/documentos-publicos\/[a-z0-9/-]+\.pdf$/) || data.file.includes('..'))
     ctx.addIssue({ code: 'custom', message: 'Documento publicado exige PDF público com caminho seguro', path: ['file'] });
   if (!data.approved || !data.privacyReviewedAt || !data.accessibilityReviewedAt)
@@ -109,6 +115,7 @@ export const documentSchema = base.extend({
 });
 
 export const partnershipSchema = base.extend({
+  publication: z.enum(['completa', 'resumo']).default('completa'),
   signedAt: maybeDate, dateStart: maybeDate, dateEnd: maybeDate,
   instrumentType: text.nullish(), instrumentNumber: text.nullish(),
   governmentBody: text.nullish(), officialObject: text.nullish(),
@@ -137,12 +144,18 @@ export const partnershipSchema = base.extend({
   const issue = (message: string) => ctx.addIssue({ code: 'custom', message });
   if (!d.signedAt || !d.instrumentType || !d.instrumentNumber || !d.governmentBody || !d.officialObject || !d.verifiedAt || !d.verificationSource)
     issue('Parceria publicada exige instrumento, órgão, assinatura, objeto e verificação documental');
-  if (d.financial.totalAmount == null || d.financial.releasedStatus === 'a-verificar' || !d.financial.notes)
-    issue('Parceria publicada exige situação financeira verificada, valor global e fonte/contexto');
   if (d.financial.releasedStatus === 'com-liberacoes' && !d.financial.releases.length)
     issue('Liberações declaradas exigem lançamentos com data, valor e fonte');
   if (d.financial.releasedStatus === 'sem-liberacao-confirmada' && d.financial.releases.length)
     issue('Situação financeira incompatível com liberações registradas');
+  if (d.dateStart && d.dateEnd && d.dateEnd < d.dateStart) issue('Vigência final anterior à inicial');
+  if (d.publication === 'resumo') {
+    if (!d.sourceUrl || d.financial.totalAmount == null || !d.financial.notes || !d.accountability.notes || !d.teamCompensation.notes)
+      issue('Resumo público exige fonte, valor global e explicação dos dados de execução ainda não verificados');
+    return;
+  }
+  if (d.financial.totalAmount == null || d.financial.releasedStatus === 'a-verificar' || !d.financial.notes)
+    issue('Parceria publicada exige situação financeira verificada, valor global e fonte/contexto');
   const a = d.accountability;
   if (a.applicability === 'a-verificar' || a.status === 'a-verificar') issue('Prestação de contas exige aplicabilidade e situação verificadas');
   if (a.applicability === 'nao-aplicavel' && (!a.notes || a.status !== 'nao-aplicavel')) issue('Não aplicabilidade das contas exige justificativa');
@@ -155,7 +168,6 @@ export const partnershipSchema = base.extend({
   if (t.applicability === 'nao-aplicavel' && !t.notes) issue('Não aplicabilidade da remuneração exige justificativa');
   if (t.applicability === 'nao-aplicavel' && (t.totalAmount != null || t.roles.length)) issue('Equipe não aplicável não pode ocultar remuneração ou funções');
   if (t.applicability === 'aplicavel' && (!t.fiscalYear || t.totalAmount == null || !t.roles.length)) issue('Equipe remunerada exige exercício, total, funções e remunerações');
-  if (d.dateStart && d.dateEnd && d.dateEnd < d.dateStart) issue('Vigência final anterior à inicial');
 });
 
 type RelationEntry = { id: string; data: { draft: boolean; partnerships?: string[]; indicators?: string[]; relatedProjects?: string[]; relatedPartnerships?: string[]; publicDocumentIds?: string[] } };

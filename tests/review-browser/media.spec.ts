@@ -3,15 +3,14 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
-test('lupa funciona na revisão local usando o índice público sem incluir rascunhos', async ({page}) => {
+test('lupa permite encontrar projetos e fichas aprovadas na prévia', async ({page}) => {
   await page.goto('/noticias/');
   await page.getByRole('button',{name:'Pesquisar no site',exact:true}).click();
   const input=page.locator('pagefind-modal input[type="search"]');
   await input.fill('Raias');
   await expect(page.locator('pagefind-modal pagefind-results a').filter({hasText:'Raias do Amanhã'}).first()).toBeVisible();
   await input.fill('DRE');
-  await expect(page.locator('pagefind-modal pagefind-summary')).toContainText(/nenhum|0/i);
-  await expect(page.locator('pagefind-modal pagefind-results a')).toHaveCount(0);
+  await expect(page.locator('pagefind-modal pagefind-results a[href="/documentos/dre-2025/"]')).toBeVisible();
 });
 
 test('notícias locais exibem 24 matérias e 23 capas, preservando os outros posts em seus destinos', async ({page, request}) => {
@@ -26,9 +25,7 @@ test('notícias locais exibem 24 matérias e 23 capas, preservando os outros pos
     expect((await request.get(`/noticias/${slug}/`)).status()).toBe(404);
   }
   await page.goto('/revisao/');
-  await expect(page.locator('main a[href="/projetos/festival-das-minas/"]')).toBeVisible();
-  await expect(page.locator('main a[href="/projetos/raias-do-amanha/"]')).toBeVisible();
-  await expect(page.locator('main a[href="/documentos/edital-de-cotacao-eletronica-001-2026/"]')).toHaveCount(2);
+  await expect(page.locator('main .empty-state')).toHaveText('Não há rascunhos editoriais pendentes.');
   await expect(page.locator('.review-banner')).toBeVisible();
   await page.goto('/noticias/instituto-fluir-firma-parceria-com-a-flow-esportes-para-realizacao-das-corridas-food-run-ate-2027/');
   await expect(page.locator('.news-cover img')).toBeVisible();
@@ -55,7 +52,7 @@ test('transparência local lista 27 documentos e preserva as 29 fichas e PDFs do
   await expect(page.locator('.document-catalog a')).toHaveCount(27);
   await page.getByRole('link',{name:/DRE 2025/}).click();
   await expect(page.locator('h1')).toHaveText('DRE 2025');
-  const link = page.getByRole('link',{name:'Abrir documento PDF'});
+  const link = page.getByRole('link',{name:'Abrir PDF para conferência'});
   await expect(link).toHaveAttribute('href','/revisao/arquivos/documentos/dre-2025.pdf');
   for (const file of readdirSync('src/assets/documentos')) {
     const slug=file.slice(0,-4);
@@ -71,7 +68,7 @@ test('transparência local lista 27 documentos e preserva as 29 fichas e PDFs do
   }
   expect((await request.get('/revisao/arquivos/documentos/inexistente.pdf')).status()).toBe(404);
   await page.goto('/documentos/edital-de-cotacao-eletronica-001-2026/');
-  await expect(page.getByRole('link',{name:'Abrir documento PDF'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Abrir PDF para conferência'})).toBeVisible();
 });
 
 test('notícias, galeria e catálogo permanecem legíveis em mobile e passam nas regras axe selecionadas', async ({page}) => {

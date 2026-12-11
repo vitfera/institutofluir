@@ -1,12 +1,13 @@
 ---
 title: "Parecer do Conselho Fiscal 2022"
-description: "Ficha documental em preparação; revisão de conteúdo e aprovação pendentes."
-draft: true
+description: "Parecer do Conselho Fiscal do Instituto Fluir referente a 2022."
+draft: false
+publication: ficha
 kind: "institucional"
 file: null
 sourceUrl: "https://institutofluir.org.br/download/parecer-do-conselho-fiscal-2022/"
 previousUrl: "https://institutofluir.org.br/download/parecer-do-conselho-fiscal-2022/"
-approved: false
+approved: true
 privacyReviewedAt: null
 accessibilityReviewedAt: null
 accessiblePdf: false
@@ -20,9 +21,4 @@ sourceSha256: "30c6bc6376f7f316e753070a77e61ec7f1b6ab2d8dc1a1fab1132df6746e7a69"
 sourceBytes: 242510
 ---
 
-Arquivo original recuperado do catálogo de downloads do Instituto Fluir e
-copiado para o acervo versionado deste projeto. O botão abaixo abre o PDF
-para conferência local.
-
-O conteúdo e a acessibilidade do documento estão em revisão. Esta ficha não
-confirma sua atualidade nem atribui vínculo com projeto ou parceria.
+Parecer do Conselho Fiscal do Instituto Fluir referente a 2022.

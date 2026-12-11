@@ -1,7 +1,8 @@
 ---
 title: Raias do Amanhã — planejamento para 2027
-description: Proposta de atendimento do Raias do Amanhã para 2027, em revisão.
-draft: true
+description: Proposta de atendimento do Raias do Amanhã para 2027.
+draft: false
+route: "/projetos/raias-do-amanha/planejamento-2027/"
 ---
 
 O planejamento do Raias do Amanhã prevê aulas gratuitas de natação para

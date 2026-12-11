@@ -1,12 +1,13 @@
 ---
 title: "Relatório Técnico 2025"
-description: "Ficha documental em preparação; revisão de conteúdo e aprovação pendentes."
-draft: true
+description: "Relatório técnico do Instituto Fluir referente a 2025."
+draft: false
+publication: ficha
 kind: "relatorio"
 file: null
 sourceUrl: "https://institutofluir.org.br/download/relatorio-tecnico-2025/"
 previousUrl: "https://institutofluir.org.br/download/relatorio-tecnico-2025/"
-approved: false
+approved: true
 privacyReviewedAt: null
 accessibilityReviewedAt: null
 accessiblePdf: false
@@ -20,9 +21,4 @@ sourceSha256: "5e5708839684e373eda434e5811071a023d5d58c11df7735948139d01b28639b"
 sourceBytes: 4697579
 ---
 
-Arquivo original recuperado do catálogo de downloads do Instituto Fluir e
-copiado para o acervo versionado deste projeto. O botão abaixo abre o PDF
-para conferência local.
-
-O conteúdo e a acessibilidade do documento estão em revisão. Esta ficha não
-confirma sua atualidade nem atribui vínculo com projeto ou parceria.
+Relatório técnico do Instituto Fluir referente a 2025.

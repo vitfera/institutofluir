@@ -318,10 +318,10 @@ try {
   assert.equal(rssResponse.status(),200);
   const rssText=await rssResponse.text();
   assert.ok(rssText.includes('/noticias/noticia-sintetica/') && rssText.includes('Sun, 02 Aug 2026 12:00:00 GMT'));
-  assert.ok(!rssText.includes('arte-afeto-e-transformacao'),'RSS não pode conter notícia pendente');
+  assert.ok(rssText.includes('/noticias/arte-afeto-e-transformacao/'),'RSS deve conter a matéria aprovada');
   const partnerResponse=await context.request.get(`${serving.baseURL}/parceiros/`);
   assert.ok((await partnerResponse.text()).includes('Parceiro sintético exclusivo de teste'));
-  for (const path of ['/revisao/arquivos/documentos/dre-2025.pdf','/imagens/noticias/wp-5380.webp','/documentos/dre-2025/']) {
+  for (const path of ['/revisao/arquivos/documentos/dre-2025.pdf','/documentos-publicos/dre-2025.pdf','/noticias/raias-do-amanha/']) {
     assert.equal((await context.request.get(`${serving.baseURL}${path}`)).status(),404,'Mídia ou ficha pendente no build');
   }
   const searchResults = await page.evaluate(async () => {

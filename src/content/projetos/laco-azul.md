@@ -1,7 +1,7 @@
 ---
 title: Laço Azul
 description: Lazer, convivência e acesso a serviços gratuitos para crianças autistas e suas famílias.
-draft: true
+draft: false
 area: Cultura, lazer e inclusão
 status: em-planejamento
 city: Goiânia/GO

@@ -1,29 +1,25 @@
 ---
 title: "Festival das Minas — Termo de Fomento 986985/2025"
-description: "Instrumento recuperado para revisão documental local; execução financeira e prestação de contas pendentes de conferência."
-draft: true
+description: "Resumo do instrumento e dos dados oficiais do Festival das Minas."
+draft: false
+publication: resumo
 signedAt: "2025-12-24"
-dateStart: null
-dateEnd: null
+dateStart: "2025-12-24"
+dateEnd: "2027-01-27"
 instrumentType: "Termo de Fomento"
 instrumentNumber: "986985/2025"
 governmentBody: "Ministério da Cultura — Secretaria de Articulação Federativa e Comitês de Cultura"
 officialObject: "Realização do Festival das Minas, evento cultural multilinguagens com foco na valorização da mulher na cultura e no empreendedorismo criativo, composto por feira de empreendedoras, shows musicais exclusivamente femininos, rodas de diálogo e ações de sustentabilidade e inclusão. O evento ocorrerá nos dias 7 e 8 de março de 2026 no Hub Goiás, em Goiânia (GO), com acesso gratuito e programação aberta ao público."
-financial: {"totalAmount": 200000, "releasedStatus": "a-verificar", "releases": [], "notes": "O instrumento pactua R$ 200.000,00 e prevê uma parcela. Não foi localizado comprovante de liberação nos dois arquivos; parcela prevista não comprova repasse."}
-accountability: {"applicability": "a-verificar", "status": "a-verificar", "expectedSubmissionDate": null, "submittedAt": null, "analysisDeadline": null, "conclusion": null, "notes": "Há cláusulas de prestação de contas e prazos relativos, mas não há evidência de situação efetiva nem data final consolidada de vigência."}
-teamCompensation: {"applicability": "a-verificar", "fiscalYear": null, "totalAmount": null, "roles": [], "notes": "Plano prevê profissionais contratados com recursos do projeto (p.26–34): coordenação geral, coordenação executiva, coordenação de produção e produção executiva. Confirmar aplicabilidade, exercício e valores de remuneração."}
+financial: {"totalAmount": 200000, "releasedStatus": "a-verificar", "releases": [], "notes": "O Portal da Transparência registra R$ 200.000,00 liberados. O detalhamento por ordem bancária ainda não consta nesta ficha."}
+accountability: {"applicability": "aplicavel", "status": "a-verificar", "notes": "O termo prevê prestação de contas. As datas de apresentação e análise e a situação das contas ainda não foram confirmadas."}
+teamCompensation: {"applicability": "a-verificar", "notes": "O plano prevê contratação de equipe. Os valores efetivamente pagos e a composição da equipe remunerada ainda não foram confirmados."}
 relatedProjects: ["festival-das-minas"]
 publicDocumentIds: ["festival-das-minas-termo-de-fomento-986985-2025", "festival-das-minas-plano-de-trabalho-2026"]
-verifiedAt: null
-verificationSource: "Termo recuperado do link do post WordPress 6948: p.1–2 e24; plano de trabalho p.2–3 e26–34. Conferência técnica em06/11/2026, sem aprovação institucional."
-sourceUrl: "https://drive.google.com/file/d/1UvIiaxffRpFOpDed6ERio5FYs6PY4l7C/view?usp=sharing"
+verifiedAt: "2026-12-10"
+verificationSource: "Termo de Fomento 986985/2025 e Portal da Transparência da CGU."
+sourceUrl: "https://portaldatransparencia.gov.br/convenios/986985"
 ---
 
-Cadastro de trabalho preparado a partir do Termo de Fomento 986985/2025.
+O Termo de Fomento 986985/2025 trata do Festival das Minas. O Portal da Transparência registra a parceria em execução e informa a vigência exibida abaixo.
 
-O termo e o plano recuperados apresentam divergência nas datas e no local do
-evento. A alteração precisa de comprovação documental antes da publicação.
-
-O valor global é o pactuado no instrumento; a liberação efetiva não foi
-confirmada. A situação financeira, a prestação de contas e a remuneração da
-equipe permanecem em conferência.
+O termo menciona 7 e 8 de março de 2026 no Hub Goiás. A versão do plano de trabalho do acervo menciona 8 e 9 de agosto de 2026 na Praça do Imigrante Italiano, em Goiânia. Os registros consultados não comprovam a aprovação dessa alteração nem as datas efetivas de realização.

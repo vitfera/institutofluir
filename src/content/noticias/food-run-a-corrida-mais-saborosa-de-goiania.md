@@ -1,7 +1,7 @@
 ---
 title: "Food Run: A Corrida Mais Saborosa de Goiânia"
 description: "Instituto Fluir firma parceria com a Flow Esportes A Food Run é um evento que combina esporte, gastronomia e sustentabilidade, tornando-se um dos destaques n…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/esporte/food-run-a-corrida-mais-saborosa-de-goiania/"
 wordpressId: "5417"
 date: "2025-03-09T22:41:52"

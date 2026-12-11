@@ -1,12 +1,13 @@
 ---
 title: "Ata Eletiva 2024"
-description: "Ficha documental em preparação; revisão de conteúdo e aprovação pendentes."
-draft: true
+description: "Ata de eleição do Instituto Fluir de 2024."
+draft: false
+publication: ficha
 kind: "institucional"
 file: null
 sourceUrl: "https://institutofluir.org.br/download/ata-eletiva-2024/"
 previousUrl: "https://institutofluir.org.br/download/ata-eletiva-2024/"
-approved: false
+approved: true
 privacyReviewedAt: null
 accessibilityReviewedAt: null
 accessiblePdf: false
@@ -22,14 +23,4 @@ sourceVariant: "consulta-saneada"
 sourceOriginalSha256: "046c7fe35c5a0a083e437dc7eb27c439c4cfe82fcdb3e5fd0defd63d44aef30d"
 ---
 
-Esta é uma cópia para consulta com dados pessoais removidos. A assinatura
-digital e a estrutura de acessibilidade do original não são preservadas nesta
-versão. O conteúdo permanece sujeito à revisão institucional.
-
-
-Arquivo recuperado do catálogo de downloads do Instituto Fluir e
-copiado para o acervo versionado deste projeto. O botão abaixo abre o PDF
-para conferência local.
-
-O conteúdo e a acessibilidade do documento estão em revisão. Esta ficha não
-confirma sua atualidade nem atribui vínculo com projeto ou parceria.
+Ata de eleição do Instituto Fluir de 2024.

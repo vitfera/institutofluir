@@ -1,13 +1,13 @@
 ---
 title: "Nosso Time"
 description: "Nosso Time Turismóloga por formação, cursando Pós-Graduação em Produção Cultural e Indústria Criativa na PUC-Rio. Fundadora e Diretora Executiva da Fluir Exp…"
-draft: true
+draft: false
 sourceUrl: "https://institutofluir.org.br/nosso-time/"
 wordpressId: "3999"
 date: "2021-11-15T17:58:44"
 ---
 
-Nosso Time
+O acervo institucional reúne os três perfis profissionais abaixo.
 
 Turismóloga por formação, cursando Pós-Graduação em Produção Cultural e Indústria Criativa na PUC-Rio. Fundadora e Diretora Executiva da Fluir Experiências, empresa criada em 2019, liderando a gestão e execução de projetos culturais, esportivos, ambientais e sociais. Em sua gestão na empresa, nos anos de 2022, 2023 e 2024, coordenou a execução de importantes projetos como Tim Music Goiás, Festival Música no Prato, Festival Parada Beer, Festival Burger Time, Circuito Gastrô, Festival Deu Praia, Happy Land, Blokinho Aê, Coleção Elementos de Moda da Thear Vestuário na SPFW (moda), Coleção Todas a Coras da Thear Vestuário na SPFW (moda), entre outros. Entre 2020 e 2022, integrou a equipe da Gerência de Programas e Projetos Culturais da Secretaria de Estado de Cultura, contribuindo na administração da Lei Aldir Blanc, e atuou como Coordenadora de Turismo do Festival Internacional de Cinema e Vídeo Ambiental de Goiás em 2021. Sua experiência inclui contribuição na Agência Estadual de Turismo, de 2015 a 2019, com atuação na coordenação do “Programa Experiências na Natureza” do Governo de Goiás, na liderança da implementação do Caminho de Cora Coralina, além de ter produzidoeventos como: Circuito Gastronômico Goiás, Arraiá do Cerrado, Aruanã EmCanto, Réveillon de Goiânia, entre outros.
 

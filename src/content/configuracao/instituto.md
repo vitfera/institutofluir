@@ -40,6 +40,7 @@ ui:
   search: Pesquisar no site
   searchLabel: O que você procura?
   searchDescription: Encontre projetos, notícias e informações institucionais.
+  searchPageLinks: Atalhos para páginas do site
   heroEyebrow: Instituto Fluir · Goiânia, GO
   heroTitle: Fluir é abrir caminhos.
   heroDescription: Cultura, esporte e desenvolvimento comunitário. Conheça nossas iniciativas e acompanhe as informações do Instituto.

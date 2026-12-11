@@ -35,6 +35,18 @@ de desenvolvimento. Nenhum staging, deploy ou formulário externo foi acionado.
   Xcode ou por USB. A leitura com tecnologia assistiva real e os testes em
   celulares físicos permanecem pendentes.
 
+## Aceite da rodada seguinte
+
+O responsável autorizou prosseguir com a etapa de acessibilidade aceita
+com base nas verificações de teclado, toque emulado e zoom nativo registradas.
+A execução com leitor de tela real e em celulares físicos foi dispensada
+nesta rodada. Esses testes permanecem sem evidência de execução.
+
+A nova conferência de teclado e árvore de acessibilidade cobriu 14 cenários.
+A página de busca recebeu um nome próprio para a navegação dos atalhos.
+O Chrome passou a distinguir os atalhos do menu principal na árvore
+de acessibilidade.
+
 ## Resultado final
 
 Rodada `2026-11-06T08-00-16-396Z`: **131 verificações passaram, zero falhas**.

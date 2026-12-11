@@ -1,0 +1,123 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+
+interface Props {
+  members: NonNullable<CollectionEntry<'paginas'>['data']['team']>;
+}
+
+const { members } = Astro.props;
+---
+
+<ul class="team-profiles" role="list" aria-label="Perfis da equipe">
+  {members.map(member => (
+    <li class="team-profile">
+      <div class="team-portrait">
+        {member.photo
+          ? <img src={member.photo} alt="" width="112" height="112" loading="lazy" decoding="async" />
+          : <div class="team-portrait-placeholder"><Icon name="image" size={28} /><span>Foto</span></div>}
+      </div>
+      <h2>{member.name}</h2>
+      <p class:list={['team-role', { 'team-role-placeholder': !member.role }]}>{member.role ?? 'Função'}</p>
+      {member.biography && (
+        <details class="team-biography">
+          <summary aria-label={`Ler biografia de ${member.name}`}>Ler biografia</summary>
+          <p>{member.biography}</p>
+        </details>
+      )}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .team-profiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .team-profile {
+    --profile-tint: var(--fluir-water);
+    --profile-accent: var(--teal);
+    min-width: 0;
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    background: linear-gradient(155deg, var(--profile-tint), transparent 13rem) white;
+    border: 1px solid var(--line);
+    border-top: .25rem solid var(--profile-accent);
+    border-radius: .6rem;
+    box-shadow: 0 12px 24px #20364d0d;
+  }
+
+  .team-profile:nth-child(even) {
+    --profile-tint: var(--fluir-sunlight);
+    --profile-accent: var(--orange);
+  }
+
+  .team-portrait {
+    display: grid;
+    place-items: center;
+    width: 7rem;
+    max-width: 100%;
+    aspect-ratio: 1;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+    color: var(--navy);
+    background: var(--profile-tint);
+    border: 1px solid var(--profile-accent);
+    border-radius: .75rem;
+  }
+
+  .team-portrait-placeholder {
+    display: grid;
+    justify-items: center;
+    gap: .35rem;
+    font-size: .85rem;
+    font-weight: 600;
+  }
+
+  .team-portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .team-role { margin: .5rem 0 0; color: var(--muted); }
+  .team-role-placeholder {
+    width: fit-content;
+    padding: .2rem .65rem;
+    border: 1px dashed var(--muted);
+    border-radius: .3rem;
+    font-size: .9rem;
+  }
+
+  .team-biography { margin-top: .5rem; }
+  .team-biography summary {
+    width: fit-content;
+    min-height: 44px;
+    padding-block: .6rem;
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  .team-biography p { margin: .5rem 0 0; }
+
+  @media (max-width: 900px) {
+    .team-profiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 560px) {
+    .team-profiles { grid-template-columns: 1fr; }
+  }
+</style>

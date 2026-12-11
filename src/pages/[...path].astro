@@ -5,6 +5,7 @@ import PageIntro from '../components/PageIntro.astro';
 import Icon from '../components/Icon.astro';
 import InstituteHero from '../components/InstituteHero.astro';
 import InstituteNav from '../components/InstituteNav.astro';
+import TeamProfiles from '../components/TeamProfiles.astro';
 import { getInstitute, contactLinks } from '../lib/content';
 export async function getStaticPaths() {
   const reserved = ['/', '/noticias/', '/faq/'];
@@ -12,8 +13,9 @@ export async function getStaticPaths() {
     .map(entry => ({ params: { path: entry.data.route!.replace(/^\/|\/$/g, '') }, props: { entry } }));
 }
 const { entry } = Astro.props;
+const team = entry.data.team;
 const importedIds: Record<string,string> = {historia:'importado-nossa-historia',cultura:'importado-nossa-cultura',equipe:'importado-nosso-time',governanca:'importado-organograma'};
-const imported = importedIds[entry.id] ? await getEntry('paginas', importedIds[entry.id]) : undefined;
+const imported = !team && importedIds[entry.id] ? await getEntry('paginas', importedIds[entry.id]) : undefined;
 const visibleImport = imported && (!imported.data.draft || import.meta.env.DEV) ? imported : undefined;
 const { Content } = await render(visibleImport ?? entry);
 const institute = await getInstitute();
@@ -44,7 +46,8 @@ const supportingLinks = [
     <PageIntro title={entry.data.title} description={entry.data.description} eyebrow={institute.title} />
     <section class="container content-section">
       {visibleImport?.data.draft && <p class="document-review">{institute.ui.importedReviewNotice}</p>}
-      <div class:list={["prose", { "document-transcription": entry.data.route?.startsWith("/documentos/") }]}><Content /></div>
+      {team ? <TeamProfiles members={team} /> :
+        <div class:list={["prose", { "document-transcription": entry.data.route?.startsWith("/documentos/") }]}><Content /></div>}
       {isInstitutional && <div class="supporting-nav">
         <InstituteNav links={supportingLinks} label={institute.ui.institutional} />
       </div>}

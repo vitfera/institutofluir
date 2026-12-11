@@ -64,9 +64,14 @@ Responsável: direção administrativa. Os campos de endereço e horário depend
 | [Institucional](../src/content/paginas/importado-institucional.md) | Declaração “não custeia ... com recursos públicos até a presente data” e referência Portaria 115 exigem documento, data e revisão contábil/jurídica atuais. Não migrar a frase como situação vigente. |
 | [Nossa Cultura](../src/content/paginas/importado-nossa-cultura.md) | Revisar missão e sete objetivos com o responsável; o conteúdo é editorial, mas a data de criação do post não comprova a aprovação vigente da missão. |
 | [Nossa História](../src/content/paginas/importado-nossa-historia.md) | Cruzar fundação em 2022 e gestão a partir de 2024 com documentos; criação do post em 2021 é anterior à fundação citada e não deve ser tratada como data de validação do texto. |
-| [Nosso Time](../src/content/paginas/importado-nosso-time.md) | A extração concatenou biografias e perdeu títulos/identificação de blocos. Reconstituir pessoas, cargos, ordem e mandatos com ata vigente, sem inferir a autoria de cada biografia. |
+| [Nosso Time](../src/content/paginas/importado-nosso-time.md) | O XML do WordPress recuperou a identificação dos três perfis originais. A página Equipe exibe esses perfis e os nomes de Ítalo e Tiago. Ainda faltam os retratos, a confirmação da composição atual e os demais dados dos perfis. |
 
 Responsáveis: direção para missão, história, equipe e mandato; contabilidade/jurídico para a declaração institucional e sua aplicabilidade.
+
+Os perfis ficam em [equipe.md](../src/content/paginas/equipe.md). Quando houver
+retratos autorizados, salve os WebP em `public/imagens/equipe/` e preencha o
+campo `photo` com a URL correspondente, como `/imagens/equipe/perfil.webp`.
+
 
 ## Parceiros — apresentação e conferência
 

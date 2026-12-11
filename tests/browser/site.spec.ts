@@ -88,6 +88,32 @@ test('Festival das Minas traz galeria, notícias e o resumo da parceria', async 
   await expect(page.locator('main a[href="https://portaldatransparencia.gov.br/convenios/986985"]')).toBeVisible();
 });
 
+test('Equipe identifica as biografias existentes e reserva retratos para os cinco perfis', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/institucional/equipe/');
+  const profiles = page.getByRole('list', { name: 'Perfis da equipe' });
+  await expect(profiles.getByRole('listitem')).toHaveCount(5);
+  const biographies = [
+    ['Gabrielle Carvalho', 'Turismóloga por formação'],
+    ['Bruno Roberto', 'Especialista em Marketing'],
+    ['Anne Borges', 'Formada em Turismo'],
+  ];
+  for (const [name, excerpt] of biographies) {
+    const profile = profiles.getByRole('listitem').filter({ has: page.getByRole('heading', { name, exact: true }) });
+    await profile.getByText('Ler biografia', { exact: true }).click();
+    await expect(profile.getByText(excerpt, { exact: false })).toBeVisible();
+  }
+  for (const name of ['Ítalo Fernandes de Lima', 'Tiago dos Santos Alchuffi']) {
+    const profile = profiles.getByRole('listitem').filter({ has: page.getByRole('heading', { name, exact: true }) });
+    await expect(profile.getByText('Foto', { exact: true })).toBeVisible();
+    await expect(profile.getByText('Função', { exact: true })).toBeVisible();
+    await expect(profile.locator('details')).toHaveCount(0);
+    await expect(profile).toHaveText(`Foto ${name} Função`, { useInnerText: true });
+  }
+  await expect(profiles.locator('.team-portrait')).toHaveCount(5);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+});
+
 test('organograma disponibiliza PDF conferido e alternativa HTML', async ({page, request}) => {
   await page.goto('/documentos/organograma-instituto-fluir/');
   await expect(page.getByRole('link', {name:'Versão HTML acessível'})).toHaveAttribute('href','/institucional/governanca/');

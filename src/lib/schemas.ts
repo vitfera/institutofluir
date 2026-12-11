@@ -26,6 +26,12 @@ export const pageSchema = base.extend({
     project: text,
     sources: z.array(z.string().regex(projectImage)).min(1).max(2),
   }).optional(),
+  team: z.array(z.object({
+    name: text,
+    role: text.optional(),
+    biography: text.optional(),
+    photo: z.string().regex(/^\/imagens\/equipe\/[a-z0-9-]+\.webp$/).optional(),
+  })).min(1).optional(),
 });
 export const instituteSchema = base.extend({
   telefoneE164: z.literal('+5562996440254'), email: z.email().optional(),

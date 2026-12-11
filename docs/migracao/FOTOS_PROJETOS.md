@@ -17,8 +17,7 @@ Os 37,324,469 bytes dos originais selecionados deram origem a
 
 Raias recebe capa e galeria próprias; sua capa também é a foto principal da
 home, por referência ao slug do projeto em `homeHeroSources`. A foto de apoio
-vem da capa cadastrada no projeto Festival das Minas. A marca, a capa e a segunda foto da galeria do
-Festival foram copiadas do acervo de notícias para a pasta dos projetos.
+vem da capa cadastrada no projeto Festival das Minas.
 
 A capa e a galeria do Laço Azul passaram ao build estático com a aprovação
 editorial de 10/12/2026. As fotos do acervo não comprovam a execução da programação
@@ -46,3 +45,19 @@ possui também uma versão com sufixo `-640.webp`.
 
 A execução e os resultados dos testes ficam no plano local e no status do
 projeto. A aplicação não depende da pasta original para rodar ou gerar `dist/`.
+
+## Atualização do Festival das Minas em 11/12/2026
+
+A roda de conversa é a nova capa do projeto e a foto de apoio na home. A galeria
+usa a mesma disposição de seis fotos do Raias do Amanhã. As fotos foram
+selecionadas em `fotos/festival das minas/` e convertidas em WebP de 1600 × 1067
+com miniaturas de 640 px. Os originais continuam na pasta ignorada pelo Git.
+
+| Original | WebP em `src/assets/projetos/` |
+| --- | --- |
+| `@fotocomalma_-7567.jpg` | `festival-das-minas-roda-de-conversa.webp` |
+| `@fotocomalma_-7320.jpg` | `festival-das-minas-oficina.webp` |
+| `@fotocomalma_-8888.jpg` | `festival-das-minas-show.webp` |
+| `@fotocomalma_-0104.jpg` | `festival-das-minas-feira-noturna.webp` |
+| `@fotocomalma_-6748.jpg` | `festival-das-minas-mesa-de-conversa.webp` |
+| `@fotocomalma_-9608.jpg` | `festival-das-minas-area-infantil.webp` |

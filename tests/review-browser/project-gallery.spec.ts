@@ -38,7 +38,7 @@ test('galeria passa fotos com gesto horizontal no celular e fecha pelo botão', 
   const stage = modal.locator('[data-gallery-stage]');
   await stage.dispatchEvent('touchstart', { touches: [{ identifier: 0, clientX: 280, clientY: 300 }] });
   await stage.dispatchEvent('touchend', { changedTouches: [{ identifier: 0, clientX: 70, clientY: 315 }] });
-  await expect(modal.locator('[data-gallery-count]')).toHaveText('2 / 2');
+  await expect(modal.locator('[data-gallery-count]')).toHaveText('2 / 6');
   await modal.getByRole('button', { name: 'Fechar galeria', exact: true }).click();
   await expect(modal).not.toBeVisible();
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).not.toBe('hidden');

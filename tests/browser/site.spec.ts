@@ -59,7 +59,7 @@ test('banner mostra a foto do Raias e a foto de apoio do Festival das Minas', as
   await expect(page.locator('.hero-main-photo img')).toHaveAttribute('src', '/imagens/projetos/raias-do-amanha-natacao.webp');
   await expect(page.locator('.hero-main-photo figcaption')).toContainText('Raias do Amanhã');
   await expect(page.locator('.hero-support-photo figcaption')).toHaveText('Festival das Minas');
-  await expect(page.locator('.hero-support-photo img')).toHaveAttribute('src', '/imagens/projetos/festival-das-minas-feira-640.webp');
+  await expect(page.locator('.hero-support-photo img')).toHaveAttribute('src', '/imagens/projetos/festival-das-minas-roda-de-conversa-640.webp');
   expect((await request.get('/imagens/noticias/wp-6762.webp')).status()).toBe(200);
 });
 
@@ -75,10 +75,11 @@ test('portfólio e planejamento aprovados entram no site, com o PDF de referênc
 test('Festival das Minas traz galeria, notícias e o resumo da parceria', async ({ page }) => {
   await page.goto('/projetos/festival-das-minas/');
   const gallery = page.getByRole('region', { name: 'Galeria de imagens', exact: true });
-  await expect(gallery.locator('[data-gallery-open]')).toHaveCount(2);
+  await expect(gallery.locator('[data-gallery-open]')).toHaveCount(6);
+  await expect(page.locator('.project-hero-photo img')).toHaveAttribute('src', '/imagens/projetos/festival-das-minas-roda-de-conversa.webp');
   await expect(page.locator('.project-hero-brand img')).toHaveAttribute('src', '/imagens/projetos/festival-das-minas-marca-640.webp');
-  await expect(gallery.locator('[data-gallery-open]').first()).toHaveAttribute('href', '/imagens/projetos/festival-das-minas-feira.webp');
-  await expect(gallery.locator('[data-gallery-open]').last()).toHaveAttribute('href', '/imagens/projetos/festival-das-minas-empreendedoras.webp');
+  await expect(gallery.locator('[data-gallery-open]').first()).toHaveAttribute('href', '/imagens/projetos/festival-das-minas-roda-de-conversa.webp');
+  await expect(gallery.locator('[data-gallery-open]').last()).toHaveAttribute('href', '/imagens/projetos/festival-das-minas-area-infantil.webp');
   await expect(page.locator('.project-news .news-card')).toHaveCount(2);
   await page.locator('main a[href="/transparencia/parcerias/festival-das-minas-986985-2025/"]').click();
   await expect(page.locator('main')).toContainText('Resumo documental');

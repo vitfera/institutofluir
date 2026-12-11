@@ -48,6 +48,6 @@ const jsonLd=article ? [structuredData,{
   {import.meta.env.DEV && <aside class="review-banner" aria-label={institute.ui.reviewTitle}>{institute.ui.localReviewNotice} <a href="/revisao/">{institute.ui.reviewTitle}</a></aside>}
   <main id="conteudo" tabindex="-1" data-pagefind-body={noindex ? undefined : ''} data-pagefind-filter={`tipo:${type}`} data-pagefind-meta={`tipo:${type}`}><slot /></main><Footer />
   <pagefind-config bundle-path="/pagefind/" lang="pt"></pagefind-config>
-  <pagefind-modal><pagefind-modal-header><pagefind-input placeholder={institute.ui.searchLabel}></pagefind-input></pagefind-modal-header><pagefind-modal-body><pagefind-summary></pagefind-summary><SearchResults /></pagefind-modal-body><pagefind-modal-footer><pagefind-keyboard-hints></pagefind-keyboard-hints></pagefind-modal-footer></pagefind-modal>
+  <pagefind-modal><pagefind-modal-header><pagefind-input placeholder={institute.ui.searchLabel}></pagefind-input></pagefind-modal-header><pagefind-modal-body><pagefind-summary role="status" aria-live="polite" aria-atomic="true"></pagefind-summary><SearchResults /></pagefind-modal-body><pagefind-modal-footer><pagefind-keyboard-hints></pagefind-keyboard-hints></pagefind-modal-footer></pagefind-modal>
   <AccessibilityControl />
 </body></html>

@@ -7,6 +7,10 @@ test('busca no cabeçalho encontra os dois projetos e devolve o foco ao fechar',
   await expect(trigger).toBeVisible(); await trigger.click();
   const input = page.locator('pagefind-modal input[type="search"]');
   await expect(input).toBeFocused(); await input.fill('Raias');
+  const status = page.getByRole('dialog').getByRole('status');
+  await expect(status).toHaveAttribute('aria-live','polite');
+  await expect(status).toHaveAttribute('aria-atomic','true');
+  await expect(status).toContainText(/resultados encontrados para Raias/i);
   await expect(page.locator('pagefind-modal pagefind-results a').filter({hasText:'Raias do Amanhã'}).first()).toBeVisible();
   await expect(page.locator('pagefind-modal .result-type').filter({hasText:'Projeto'}).first()).toBeVisible();
   await input.fill('Festival');
@@ -15,6 +19,8 @@ test('busca no cabeçalho encontra os dois projetos e devolve o foco ao fechar',
   expect(results.violations).toEqual([]);
   await input.fill('DRE');
   await expect(page.locator('pagefind-modal pagefind-results a[href="/documentos/dre-2025/"]')).toBeVisible();
+  await input.fill('zzzxxyyinvalid');
+  await expect(status).toContainText(/nenhum resultado encontrado/i);
   await page.keyboard.press('Escape'); await expect(trigger).toBeFocused();
 });
 

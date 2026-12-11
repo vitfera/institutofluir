@@ -19,6 +19,22 @@ Data: 06/11/2026. Auditoria local com Chrome real em modo headless, Playwright e
 axe-core. Escopo: site estático de preview e conteúdos em revisão no servidor
 de desenvolvimento. Nenhum staging, deploy ou formulário externo foi acionado.
 
+## Conferência de 10/12/2026
+
+- O zoom nativo do Chrome foi ajustado em um perfil temporário. As 12 rotas
+  conferidas passaram a 200% e 400%, com larguras úteis de 640 e 320 pixels
+  CSS e sem rolagem horizontal da página.
+- Foram executados 14 cenários de teclado, árvore de acessibilidade e toque
+  emulado. Busca, menu, FAQ e galeria responderam aos controles de teclado.
+- O modal de busca agora contém uma região de status para a contagem e a
+  ausência de resultados. Os anunciadores globais ficavam fora do diálogo
+  ativo e eram ignorados pelo Chrome. A conferência da árvore encontrou o
+  texto do resumo na região de status dentro do diálogo.
+- O VoiceOver instalado estava desativado e a sessão não tinha acesso para
+  automação de teclado ou captura no macOS. Nenhum celular foi detectado pelo
+  Xcode ou por USB. A leitura com tecnologia assistiva real e os testes em
+  celulares físicos permanecem pendentes.
+
 ## Resultado final
 
 Rodada `2026-11-06T08-00-16-396Z`: **131 verificações passaram, zero falhas**.

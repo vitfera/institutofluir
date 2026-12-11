@@ -30,7 +30,7 @@
 .hero-support-photo figcaption { padding: .7rem .8rem; font-size: .9rem; line-height: 1.3; font-weight: 600; }
 .home-purpose { background: #fcebd0; }
 .home-purpose .section-heading > p { color: var(--ink); }
-.home-purpose .area-grid { gap: 1rem; }
+.home-purpose .area-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
 .home-purpose .area { border: 1px solid #20364d24; padding: 1.5rem; background: var(--orange); color: var(--ink); }
 .home-purpose .area:nth-child(2) { background: var(--aqua); color: #102d38; }
 .home-purpose .area:nth-child(3) { background: var(--navy); color: #fffaf0; }

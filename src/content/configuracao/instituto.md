@@ -28,7 +28,6 @@ institutionalLinks:
 areas:
   - { title: Cultura, description: Expressões artísticas, memória e identidade cultural. }
   - { title: Esporte, description: Práticas esportivas e inclusão social. }
-  - { title: Meio ambiente, description: Educação ambiental e sustentabilidade. }
   - { title: Formação, description: Capacitação profissional e desenvolvimento comunitário. }
 ui:
   skip: Pular para o conteúdo

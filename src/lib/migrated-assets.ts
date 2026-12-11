@@ -3,7 +3,7 @@ import { lstatSync, readFileSync, realpathSync } from 'node:fs';
 import { resolve, relative, sep } from 'node:path';
 
 type EditorialEntry = { data: { draft: boolean } };
-type NewsEntry = EditorialEntry & { id: string; data: { cover?: string | null; gallery?: { src: string }[] } };
+type ImageEntry = EditorialEntry & { id: string; data: { cover?: string | null; brand?: { src: string }; gallery?: { src: string }[] } };
 type SourceDocument = { id: string; data: { sourceFile?: string; sourceSha256?: string; sourceBytes?: number } };
 const imageUrl = /^\/imagens\/noticias\/([a-z0-9]+(?:-[a-z0-9]+)*)\.webp$/;
 
@@ -16,10 +16,10 @@ export function thumbnailUrl(src: string): string {
   return src.replace(/\.webp$/, '-640.webp');
 }
 
-export function newsImageFiles(entries: NewsEntry[], localReview = false): string[] {
+export function newsImageFiles(entries: ImageEntry[], localReview = false): string[] {
   const files = new Set<string>();
   for (const entry of selectEditorial(entries, localReview)) {
-    for (const src of [entry.data.cover, ...(entry.data.gallery ?? []).map(image => image.src)]) {
+    for (const src of [entry.data.cover, entry.data.brand?.src, ...(entry.data.gallery ?? []).map(image => image.src)]) {
       if (!src) continue;
       if (!imageUrl.test(src)) throw new Error('Caminho de imagem inválido');
       files.add(src.split('/').at(-1)!);

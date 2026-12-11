@@ -7,6 +7,7 @@ import '../styles/projects.css';
 interface Props { project: CollectionEntry<'projetos'> }
 const { project } = Astro.props;
 const { ui } = await getInstitute();
+const { brand } = project.data;
 const source=await getProjectReviewPost(project.id);
 const review=source?.data.cover ? source : import.meta.env.DEV ? (await getNewsForView()).find(entry => entry.data.relatedProjects.includes(project.id) && entry.data.cover) : undefined;
 const image=project.data.cover ?? review?.data.cover;
@@ -15,6 +16,15 @@ const height=project.data.cover ? project.data.coverHeight : review?.data.coverH
 const statuses={institucional:ui.statusInstitutional,'em-planejamento':ui.statusPlanning,'em-execucao':ui.statusExecution,concluido:ui.statusCompleted};
 ---
 <article class="project-card" data-project-area={project.data.area}>
-  {image ? <div class="project-photo" aria-hidden="true"><img src={thumbnailUrl(image)} width={width} height={height} alt="" loading="lazy" decoding="async" /></div> : <div class:list={['project-art', project.data.area === 'Esporte' ? 'project-art-sport' : 'project-art-culture']} aria-hidden="true"><span></span><i></i></div>}
+  {image || brand ? (
+    <div class:list={['project-photo', { 'project-photo--brand-only': !image }]} aria-hidden="true">
+      {image && <img src={thumbnailUrl(image)} width={width} height={height} alt="" loading="lazy" decoding="async" />}
+      {brand && (
+        <span class="project-card-brand">
+          <img src={thumbnailUrl(brand.src)} width={brand.width} height={brand.height} alt="" loading="lazy" decoding="async" />
+        </span>
+      )}
+    </div>
+  ) : <div class:list={['project-art', project.data.area === 'Esporte' ? 'project-art-sport' : 'project-art-culture']} aria-hidden="true"><span></span><i></i></div>}
   <div class="project-card-copy"><p class="eyebrow">{project.data.area}</p><h2><a href={`/projetos/${project.id}/`}>{project.data.title}</a></h2><p>{project.data.description}</p><p class="project-meta">{statuses[project.data.status]}{project.data.city && ` · ${project.data.city}`}{project.data.draft && <> · <span class="review-badge">{ui.reviewBadge}</span></>}</p><a class="text-link" href={`/projetos/${project.id}/`} aria-label={`${ui.readMore}: ${project.data.title}`}>{ui.readMore}<Icon name="arrow" /></a></div>
 </article>

@@ -41,6 +41,11 @@ export const projectSchema = base.extend({
   city: text.optional(), dateStart: maybeDate, dateEnd: maybeDate,
   featured: z.boolean().default(false), partnerships: ids, indicators: ids,
   gallerySources: ids,
+  brand: z.object({
+    src: z.string().regex(/^\/imagens\/noticias\/[a-z0-9-]+\.webp$/),
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+  }).optional(),
   cover: z.string().nullable().optional(), coverAlt: z.string().optional(),
   coverWidth: z.number().int().positive().optional(), coverHeight: z.number().int().positive().optional(),
   gallery: z.array(z.object({ src: z.string().regex(/^\/imagens\/noticias\/[a-z0-9-]+\.webp$/), alt: text, width:z.number().int().positive(), height:z.number().int().positive() })).default([]),

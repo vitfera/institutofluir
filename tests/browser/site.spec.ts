@@ -53,13 +53,23 @@ test('chamamentos oferecem o edital e o plano de trabalho com cópias para consu
   await expect(page.locator('main table :is(th, td)')).toHaveCount(252);
 });
 
-test('banner mostra a foto do Raias e a foto de apoio do Festival das Minas', async ({page, request}) => {
+test('home apresenta o Instituto, os projetos e o acesso às oportunidades', async ({ page, request }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading',{level:1})).toHaveText('Fluir é abrir caminhos.');
-  await expect(page.locator('.hero-main-photo img')).toHaveAttribute('src', '/imagens/projetos/raias-do-amanha-natacao.webp');
-  await expect(page.locator('.hero-main-photo figcaption')).toContainText('Raias do Amanhã');
-  await expect(page.locator('.hero-support-photo figcaption')).toHaveText('Festival das Minas');
-  await expect(page.locator('.hero-support-photo img')).toHaveAttribute('src', '/imagens/projetos/festival-das-minas-roda-de-conversa-640.webp');
+  const hero = page.locator('.home-hero');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Cultura, esporte e formação em Goiás.');
+  await expect(hero.getByRole('link', { name: 'Ver projetos' })).toHaveAttribute('href', '/projetos/');
+  await expect(hero.getByRole('link', { name: 'Ver inscrições' })).toHaveAttribute('href', '/chamamentos/');
+  await expect(hero.locator('img')).toHaveCount(1);
+  await expect(hero.locator('img')).toHaveAttribute('src', '/imagens/projetos/raias-do-amanha-orientacao.webp');
+  const access = page.getByRole('navigation', { name: 'Acesso rápido' });
+  await expect(access.getByRole('link', { name: 'Consultar transparência' })).toHaveAttribute('href', '/transparencia/');
+  await expect(access.getByRole('link', { name: 'Apoiar o Instituto' })).toHaveAttribute('href', '/contato/');
+  const projects = page.getByRole('region', { name: 'Nossos projetos' });
+  await expect(projects.getByRole('heading', { name: 'Festival das Minas' })).toBeVisible();
+  await expect(projects.getByRole('heading', { name: 'Raias do Amanhã' })).toBeVisible();
+  for (const name of ['Laço Azul', 'Cine Fluir', 'Fluir Lab', 'Batuquinho']) {
+    await expect(projects.getByRole('link', { name, exact: true })).toBeVisible();
+  }
   expect((await request.get('/imagens/noticias/wp-6762.webp')).status()).toBe(200);
 });
 

@@ -11,6 +11,15 @@ socialLinks:
 homeHeroSources:
   - raias-do-amanha
   - festival-das-minas
+homeHeroPhoto: /imagens/projetos/raias-do-amanha-orientacao.webp
+homeProjectHighlights:
+  - project: festival-das-minas
+    photo: /imagens/projetos/festival-das-minas-feira-noturna.webp
+    accent: orange
+    description: Feira de empreendedoras, shows, oficinas, rodas de conversa e atividades para crianças.
+  - project: raias-do-amanha
+    accent: teal
+    description: Uma iniciativa de natação e acesso ao esporte.
 cnpj: 45.574.799/0001-68
 navigation:
   - { label: Início, href: / }
@@ -41,9 +50,21 @@ ui:
   searchLabel: O que você procura?
   searchDescription: Encontre projetos, notícias e informações institucionais.
   searchPageLinks: Atalhos para páginas do site
-  heroEyebrow: Instituto Fluir · Goiânia, GO
-  heroTitle: Fluir é abrir caminhos.
-  heroDescription: Cultura, esporte e desenvolvimento comunitário. Conheça nossas iniciativas e acompanhe as informações do Instituto.
+  heroTitle: Cultura, esporte e formação em Goiás.
+  heroDescription: O Instituto Fluir é uma organização da sociedade civil que realiza projetos culturais, esportivos e formativos.
+  heroProjects: Ver projetos
+  heroCalls: Ver inscrições
+  homeQuickAccess: Acesso rápido
+  homeSupport: Apoiar o Instituto
+  homeInstitutionTitle: O Instituto Fluir
+  homeInstitutionDescription: O Fluir promove feiras de empreendedoras, oficinas culturais e atividades de natação em Goiás.
+  homeParticipationTitle: Quer participar de um projeto?
+  homeParticipationDescription: Consulte as inscrições, os chamamentos e as oportunidades publicadas pelo Instituto Fluir.
+  homeCalls: Inscrições e editais
+  homeCallsCta: Ver inscrições e editais
+  homeTransparency: Consultar transparência
+  homeTransparencyTitle: Transparência e prestação de contas
+  homeDocuments: Documentos institucionais
   projectsCta: Conheça os projetos
   transparencyCta: Acesse a transparência
   instituteCta: Conheça o Instituto
@@ -61,7 +82,7 @@ ui:
   news: Notícia
   tender: Edital
   reviewProjectDocuments: Documentação histórica em revisão
-  latestNews: Acontece no Fluir
+  latestNews: Notícias do Fluir
   allNews: Ver todas as notícias
   newsFilters: Filtrar notícias
   newsCategory: Categoria

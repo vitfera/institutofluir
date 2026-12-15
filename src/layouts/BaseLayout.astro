@@ -44,7 +44,7 @@ const jsonLd=article ? [structuredData,{
   <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
   <script is:inline type="module" src="/pagefind/pagefind-component-ui.js"></script>
 </head><body>
-  <a class="skip-link" href="#conteudo">{institute.ui.skip}</a><VisualEffects /><Header />
+  <a class="skip-link" href="#conteudo">{institute.ui.skip}</a>{Astro.url.pathname !== '/' && <VisualEffects />}<Header />
   {import.meta.env.DEV && <aside class="review-banner" aria-label={institute.ui.reviewTitle}>{institute.ui.localReviewNotice} <a href="/revisao/">{institute.ui.reviewTitle}</a></aside>}
   <main id="conteudo" tabindex="-1" data-pagefind-body={noindex ? undefined : ''} data-pagefind-filter={`tipo:${type}`} data-pagefind-meta={`tipo:${type}`}><slot /></main><Footer />
   <pagefind-config bundle-path="/pagefind/" lang="pt"></pagefind-config>

@@ -1,61 +1,178 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeHero from '../components/HomeHero.astro';
 import Icon from '../components/Icon.astro';
-import { getInstitute, getPublicPage, getNewsForView } from '../lib/content';
-import ProjectCard from '../components/ProjectCard.astro';
 import NewsCard from '../components/NewsCard.astro';
 import PartnerList from '../components/PartnerList.astro';
 import IndicatorList from '../components/IndicatorList.astro';
-import HomeHero from '../components/HomeHero.astro';
-import SectionScenery from '../components/SectionScenery.astro';
-import { selectEditorial } from '../lib/migrated-assets';
-import '../styles/projects.css';
+import { getInstitute, getNewsForView, getPublicPage } from '../lib/content';
+import { selectEditorial, thumbnailUrl } from '../lib/migrated-assets';
+import { projectMedia } from '../lib/project-media';
 import '../styles/home.css';
+
 const institute = await getInstitute();
 const { ui, areas } = institute;
 const page = await getPublicPage('inicio');
-const projects = await getCollection('projetos', ({data}) => !data.draft && data.featured);
+const projects = await getCollection('projetos', ({ data }) => !data.draft);
 const visibleNews = await getNewsForView();
-const news = visibleNews.slice(0,3);
-const heroPhotos = (institute.homeHeroSources ?? []).flatMap(id => {
-  const project = projects.find(item => item.id === id);
+const [leadNews, ...otherNews] = visibleNews.slice(0, 4);
+const partners = selectEditorial(await getCollection('parceiros'), import.meta.env.DEV);
+const indicators = await getCollection('indicadores', ({ data }) => !data.draft);
+const projectsById = new Map(projects.map(project => [project.id, project]));
+
+const heroPhoto = institute.homeHeroSources.flatMap(id => {
+  const project = projectsById.get(id);
+  if (project) {
+    const { cover, gallery } = projectMedia(project.data);
+    const image = gallery.find(photo => photo.src === institute.homeHeroPhoto) ?? cover;
+    return image ? [{ ...image, title: project.data.title }] : [];
+  }
   const entry = visibleNews.find(item => item.id === id);
-  const photo = project?.data.cover ? project.data : entry?.data;
-  if (!photo?.cover || !photo.coverAlt || !photo.coverWidth || !photo.coverHeight) return [];
-  const related = project ?? projects.find(item => entry?.data.relatedProjects.includes(item.id));
-  return [{ src: photo.cover, alt: photo.coverAlt, width: photo.coverWidth, height: photo.coverHeight, title: related?.data.title ?? photo.title, area: related?.data.area }];
+  const data = entry?.data;
+  if (!data?.cover || !data.coverAlt || !data.coverWidth || !data.coverHeight) return [];
+  return [{
+    src: data.cover, alt: data.coverAlt, width: data.coverWidth, height: data.coverHeight,
+    title: data.title,
+  }];
+})[0];
+
+const placements = institute.homeProjectHighlights ?? projects.filter(({ data }) => data.featured)
+  .slice(0, 2).map(({ id }, index) => ({
+    project: id, accent: index === 0 ? 'orange' : 'teal', photo: undefined, description: undefined,
+  }));
+const highlights = placements.flatMap(placement => {
+  const project = projectsById.get(placement.project);
+  if (!project) return [];
+  const { cover, gallery } = projectMedia(project.data);
+  return [{
+    project, accent: placement.accent,
+    description: placement.description ?? project.data.description,
+    photo: gallery.find(photo => photo.src === placement.photo) ?? cover,
+  }];
 });
-const partners=selectEditorial(await getCollection('parceiros'),import.meta.env.DEV);
-const indicators=await getCollection('indicadores',({data}) => !data.draft);
+const featured = new Set(highlights.map(({ project }) => project.id));
+const otherProjects = projects.filter(project => !featured.has(project.id));
+const formatter = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium', timeZone: 'UTC' });
+const fastLinks = [
+  { label: ui.homeCalls, href: '/chamamentos/' },
+  { label: ui.homeTransparency, href: '/transparencia/' },
+  { label: ui.homeSupport, href: '/contato/' },
+];
+const transparencyLinks = [
+  { label: ui.homeDocuments, href: '/transparencia/institucional/' },
+  { label: ui.partnerships, href: '/transparencia/parcerias/' },
+  { label: ui.homeTransparency, href: '/transparencia/' },
+];
 ---
-<BaseLayout title={page.data.title} description={page.data.description}>
+
+<BaseLayout title={page.data.title} description={page.data.description} image={heroPhoto?.src} imageAlt={heroPhoto?.alt}>
   <div class="home-page">
-    <HomeHero photos={heroPhotos} />
-    <section class="home-purpose motion-scene">
-      <SectionScenery variant="ribbon" />
-      <div class="section container">
-        <h2>{ui.purposeTitle}</h2>
-        <div class="area-grid">
-          {areas.map(area => <article class="area"><h3>{area.title}</h3><p>{area.description}</p></article>)}
+    <HomeHero photo={heroPhoto} />
+
+    <nav class="home-quick-access" aria-label={ui.homeQuickAccess}>
+      <ul class="container">
+        {fastLinks.map(link => <li><a href={link.href}>{link.label}<Icon name="arrow" size={20} /></a></li>)}
+      </ul>
+    </nav>
+
+    <section class="container home-section home-institute" aria-labelledby="home-institute">
+      <h2 id="home-institute">{ui.homeInstitutionTitle}</h2>
+      <div>
+        <p class="home-standfirst">{ui.homeInstitutionDescription}</p>
+        <ul class="home-areas" role="list">
+          {areas.map(area => <li>{area.title}</li>)}
+        </ul>
+        <a class="home-text-link" href="/institucional/">{ui.instituteCta}<Icon name="arrow" size={18} /></a>
+      </div>
+    </section>
+
+    <section class="container home-section home-projects" aria-labelledby="home-projects">
+      <div class="home-section-heading">
+        <h2 id="home-projects">{ui.projectsTitle}</h2>
+        <a class="home-text-link" href="/projetos/">{ui.allProjects}<Icon name="arrow" size={18} /></a>
+      </div>
+      {highlights.map(({ project, accent, description, photo }, index) => (
+        <article class:list={['home-feature', `home-feature--${accent}`, {
+          'home-feature--text-first': index % 2 === 1,
+          'home-feature--has-photo': photo,
+        }]}>
+          {photo && (
+            <img class="home-feature-photo" src={photo.src}
+              srcset={photo.width > 640 ? `${thumbnailUrl(photo.src)} 640w, ${photo.src} ${photo.width}w` : undefined}
+              sizes="(max-width: 800px) calc(100vw - 40px), (max-width: 1280px) 55vw, 704px"
+              width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
+          )}
+          <div class="home-feature-copy">
+            <h3>{project.data.title}</h3>
+            <p>{description}</p>
+            <a class="home-text-link" href={`/projetos/${project.id}/`}>{ui.readMore}<Icon name="arrow" size={18} /></a>
+          </div>
+        </article>
+      ))}
+      {otherProjects.length > 0 && (
+        <ul class="home-project-index" role="list">
+          {otherProjects.map(project => <li><a href={`/projetos/${project.id}/`}>{project.data.title}<Icon name="arrow" size={18} /></a></li>)}
+        </ul>
+      )}
+    </section>
+
+    <section class="home-participation" aria-labelledby="home-participation">
+      <div class="container home-band">
+        <div>
+          <h2 id="home-participation">{ui.homeParticipationTitle}</h2>
+          <p>{ui.homeParticipationDescription}</p>
         </div>
-        <a class="text-link" href="/institucional/">{ui.instituteCta}<Icon name="arrow" /></a>
+        <a class="home-button home-button--blue" href="/chamamentos/">{ui.homeCallsCta}<Icon name="arrow" size={20} /></a>
       </div>
     </section>
-    <section class="project-callout home-projects motion-scene">
-      <SectionScenery tone="dark" />
-      <div class="container home-projects-heading">
-        <h2>{ui.projectsTitle}</h2>
-        <a class="button button-outline" href="/projetos/">{ui.allProjects}<Icon name="arrow" /></a>
-      </div>
-      <div class="container project-grid home-projects-grid">
-        {projects.map(project => <ProjectCard project={project} />)}
+
+    {leadNews && (
+      <section class="container home-section home-news" aria-labelledby="home-news">
+        <div class="home-section-heading">
+          <h2 id="home-news">{ui.latestNews}</h2>
+          <a class="home-text-link" href="/noticias/">{ui.allNews}<Icon name="arrow" size={18} /></a>
+        </div>
+        <div class="home-news-layout">
+          <NewsCard entry={leadNews} headingLevel="h3" largePhoto />
+          {otherNews.length > 0 && (
+            <ul class="home-news-list" role="list">
+              {otherNews.map(entry => {
+                const date = entry.data.date?.slice(0, 10);
+                return (
+                  <li>
+                    {date && <time datetime={date}>{formatter.format(new Date(`${date}T12:00:00Z`))}</time>}
+                    <h3><a href={`/noticias/${entry.id}/`}>{entry.data.title}</a></h3>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      </section>
+    )}
+
+    <section class="home-transparency" aria-labelledby="home-transparency">
+      <div class="container home-section home-transparency-layout">
+        <div>
+          <h2 id="home-transparency">{ui.homeTransparencyTitle}</h2>
+          <p>{ui.transparencyDescription}</p>
+        </div>
+        <ul role="list">
+          {transparencyLinks.map(link => <li><a href={link.href}>{link.label}<Icon name="arrow" size={20} /></a></li>)}
+        </ul>
       </div>
     </section>
-    <section class="home-transparency motion-scene"><SectionScenery tone="dark" variant="ribbon" /><div class="section container transparency-home"><p class="eyebrow">{ui.transparencyEyebrow}</p><h2>{ui.transparencyTitle}</h2><p class="lede">{ui.transparencyDescription}</p><a class="button" href="/transparencia/">{ui.transparencyCta}<Icon name="arrow" /></a></div></section>
-    {news.length>0 && <section class="home-news motion-scene"><SectionScenery variant="dots" /><div class="section container"><div class="section-heading"><h2>{ui.latestNews}</h2><a class="text-link" href="/noticias/">{ui.allNews}<Icon name="arrow" /></a></div><div class="news-grid">{news.map(entry => <NewsCard entry={entry} />)}</div></div></section>}
-    {indicators.length>0 && <section class="section container motion-scene"><SectionScenery /><IndicatorList indicators={indicators} title={ui.homeIndicatorsTitle} /></section>}
-    {partners.length>0 && <section class="home-partners motion-scene"><SectionScenery variant="ribbon" /><div class="section container"><div class="section-heading"><h2>{ui.partners}</h2><a class="text-link" href="/parceiros/">{ui.allPartners}<Icon name="arrow" /></a></div><PartnerList partners={partners} /></div></section>}
+    {indicators.length > 0 && <section class="container home-section"><IndicatorList indicators={indicators} title={ui.homeIndicatorsTitle} /></section>}
+
+    {partners.length > 0 && (
+      <section class="container home-section home-partners" aria-labelledby="home-partners">
+        <div class="home-section-heading">
+          <h2 id="home-partners">{ui.partners}</h2>
+          <a class="home-text-link" href="/parceiros/">{ui.allPartners}<Icon name="arrow" size={18} /></a>
+        </div>
+        <PartnerList partners={partners} headingLevel="h3" />
+      </section>
+    )}
   </div>
 </BaseLayout>
-<style>.home-projects-grid { margin-top: 3rem; color: var(--ink); }</style>

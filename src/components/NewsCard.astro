@@ -2,14 +2,14 @@
 import type { CollectionEntry } from 'astro:content';
 import { thumbnailUrl } from '../lib/migrated-assets';
 import { getInstitute } from '../lib/content';
-interface Props { entry: CollectionEntry<'noticias'>; headingLevel?: 'h2' | 'h3' }
-const { entry, headingLevel: Heading = 'h2' } = Astro.props;
+interface Props { entry: CollectionEntry<'noticias'>; headingLevel?: 'h2' | 'h3'; largePhoto?: boolean }
+const { entry, headingLevel: Heading = 'h2', largePhoto = false } = Astro.props;
 const { ui } = await getInstitute();
 const date = entry.data.date?.slice(0, 10);
 const formattedDate = date ? new Intl.DateTimeFormat('pt-BR',{dateStyle:'long',timeZone:'UTC'}).format(new Date(`${date}T12:00:00Z`)) : null;
 ---
 <article class="news-card">
-  {entry.data.cover && <a href={`/noticias/${entry.id}/`} tabindex="-1" aria-hidden="true" class="news-card-image"><img src={thumbnailUrl(entry.data.cover)} width={entry.data.coverWidth} height={entry.data.coverHeight} alt="" loading="lazy" decoding="async" /></a>}
+  {entry.data.cover && <a href={`/noticias/${entry.id}/`} tabindex="-1" aria-hidden="true" class="news-card-image"><img src={thumbnailUrl(entry.data.cover)} srcset={largePhoto && entry.data.coverWidth && entry.data.coverWidth > 640 ? `${thumbnailUrl(entry.data.cover)} 640w, ${entry.data.cover} ${entry.data.coverWidth}w` : undefined} sizes={largePhoto ? '(max-width: 800px) calc(100vw - 40px), (max-width: 1280px) 56vw, 680px' : undefined} width={entry.data.coverWidth} height={entry.data.coverHeight} alt="" loading="lazy" decoding="async" /></a>}
   <div class="news-card-copy">
     <div class="news-meta">{date && <time datetime={date}>{formattedDate}</time>}{entry.data.draft && <span class="review-badge">{ui.reviewBadge}</span>}</div>
     <Heading><a href={`/noticias/${entry.id}/`}>{entry.data.title}</a></Heading>

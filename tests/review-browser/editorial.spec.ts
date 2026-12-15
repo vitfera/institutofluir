@@ -24,10 +24,14 @@ test('notícias paginam, filtram o acervo completo e preservam estado na URL',as
 
 test('home, parceiros, FAQ e organograma permitem revisão das fontes recuperadas',async ({page}) => {
   await page.goto('/');
-  await expect(page.getByRole('heading',{name:'Acontece no Fluir'})).toBeVisible();
-  await expect(page.locator('.news-card')).toHaveCount(3);
+  await expect(page.getByRole('heading',{name:'Notícias do Fluir'})).toBeVisible();
+  await expect(page.locator('.home-news .news-card')).toHaveCount(1);
+  await expect(page.locator('.home-news-list li')).toHaveCount(3);
   await page.goto('/parceiros/');
-  await expect(page.locator('.partner-card')).toHaveCount(2);
+  const partners = page.locator('.partner-card');
+  await expect(partners).toHaveCount(4);
+  await expect(partners.getByRole('heading', { name: 'Instituto Skambau' })).toBeVisible();
+  await expect(partners.getByRole('heading', { name: 'Associação Feira das Minas' })).toBeVisible();
   await page.goto('/faq/');
   await expect(page.locator('.faq-item')).toHaveCount(6);
   const question=page.locator('.faq-item').first();await question.locator('summary').click();

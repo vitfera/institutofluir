@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageIntro from '../../../components/PageIntro.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
+import DocumentList from '../../../components/DocumentList.astro';
 import { getInstitute, getPartnershipsForView, getDocumentsForView } from '../../../lib/content';
 import '../../../styles/projects.css';
 export async function getStaticPaths() {
@@ -12,6 +13,10 @@ interface Props { partnership: CollectionEntry<'parcerias'> }
 const { partnership } = Astro.props;
 const d = partnership.data;
 const institute = await getInstitute(); const { ui } = institute;
+const trail = [
+  ...institute.navigation.filter(link => ['/', '/transparencia/'].includes(link.href)),
+  { label: ui.partnerships, href: '/transparencia/parcerias/' },
+];
 const { Content } = await render(partnership);
 const projects = await getCollection('projetos', ({id,data}) => !data.draft && (d.relatedProjects.includes(id) || data.partnerships.includes(partnership.id)));
 const documents = (await getDocumentsForView()).filter(({id,data}) => d.publicDocumentIds.includes(id) || data.relatedPartnerships.includes(partnership.id));
@@ -27,7 +32,7 @@ const accountStatuses: Record<string,string> = {
 const sourceIsWeb = d.sourceUrl?.startsWith('https://') || d.sourceUrl?.startsWith('http://');
 ---
 <BaseLayout title={d.title} description={d.description} type={ui.partnerships} noindex={d.draft}>
-  <PageIntro title={d.title} description={d.description} eyebrow={d.publication === 'resumo' ? ui.partnershipSummary : ui.partnerships} />
+  <PageIntro title={d.title} description={d.description} trail={trail} eyebrow={d.publication === 'resumo' ? ui.partnershipSummary : ui.partnerships} />
   <div class="container content-section"><div class="partnership-data">
     {d.draft && <p class="document-review">{ui.reviewNotice}</p>}<div class="prose"><Content /></div>
     <section><h2>{ui.instrument}</h2><dl>
@@ -59,6 +64,6 @@ const sourceIsWeb = d.sourceUrl?.startsWith('https://') || d.sourceUrl?.startsWi
     </section>
     <section><h2>{ui.source}</h2><p class="source-link">{d.verificationSource}</p>{sourceIsWeb && <p><a class="source-link" href={d.sourceUrl}>{d.sourceUrl}</a></p>}<p>{ui.updated}: <time datetime={d.verifiedAt ?? undefined}>{date(d.verifiedAt)}</time></p></section>
     <RelatedLinks title={ui.relatedProjects} links={projects.map(item => ({title: item.data.title, href: `/projetos/${item.id}/`}))} />
-    <RelatedLinks title={ui.relatedDocuments} links={documents.map(item => ({title: item.data.title, href: `/documentos/${item.id}/`}))} />
+    {documents.length > 0 && <section><h2>{ui.relatedDocuments}</h2><DocumentList documents={documents} showYear /></section>}
   </div></div>
 </BaseLayout>

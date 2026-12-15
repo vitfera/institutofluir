@@ -18,7 +18,7 @@ const pages=newsPageCount(news.length);
     </form>
     <p class="news-results" aria-live="polite" aria-atomic="true">{ui.newsResults.replace('{count}',String(news.length)).replace('{page}',String(pageNumber)).replace('{pages}',String(pages))}</p>
   </>}
-  {news.length ? <ul class="news-grid news-list">{news.map((entry,index) => <li data-news-item data-categories={JSON.stringify(entry.data.categories)} data-year={entry.data.date?.slice(0,4) ?? ''} hidden={index < (pageNumber-1)*NEWS_PAGE_SIZE || index >= pageNumber*NEWS_PAGE_SIZE}><NewsCard entry={entry} /></li>)}</ul> : <p class="empty-state">{ui.emptyNews}</p>}
+  {news.length ? <ul class="news-list news-list--editorial" role="list">{news.map((entry,index) => <li data-news-item data-categories={JSON.stringify(entry.data.categories)} data-year={entry.data.date?.slice(0,4) ?? ''} hidden={index < (pageNumber-1)*NEWS_PAGE_SIZE || index >= pageNumber*NEWS_PAGE_SIZE}><NewsCard entry={entry} /></li>)}</ul> : <p class="empty-state">{ui.emptyNews}</p>}
   <p class="empty-state news-no-results" hidden>{ui.newsNoResults}</p>
   {pages > 1 && <nav class="news-pagination" aria-label={ui.newsPagination}>{Array.from({length:pages},(_,index) => index+1).map(page => <a data-news-page={page} href={page === 1 ? '/noticias/' : `/noticias/page/${page}/`} aria-label={ui.newsPageLabel.replace('{page}',String(page))} aria-current={page === pageNumber ? 'page' : undefined}>{page}</a>)}</nav>}
 </div>

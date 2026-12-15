@@ -5,6 +5,7 @@ draft: false
 area: Cultura
 status: institucional
 featured: true
+accent: orange
 partnerships: ["festival-das-minas-986985-2025"]
 indicators: []
 brand:

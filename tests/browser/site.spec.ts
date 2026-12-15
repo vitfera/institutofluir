@@ -37,7 +37,7 @@ test('chamamentos oferecem o edital e o plano de trabalho com cópias para consu
   await page.goto('/chamamentos/');
   await expect(page.getByRole('heading',{name:'Chamamentos e Inscrições',exact:true})).toBeVisible();
   await expect(page.locator('#primary-nav').getByRole('link',{name:'Chamamentos e Inscrições',exact:true})).toHaveAttribute('href','/chamamentos/');
-  await expect(page.locator('.document-catalog a')).toHaveCount(2);
+  await expect(page.locator('.document-title')).toHaveCount(2);
   for (const slug of ['edital-de-cotacao-eletronica-001-2026','festival-das-minas-plano-de-trabalho-2026']) {
     expect((await request.get(`/documentos/${slug}/`)).status()).toBe(200);
     expect((await request.get(`/revisao/arquivos/documentos/${slug}.pdf`)).status()).toBe(404);
@@ -53,13 +53,23 @@ test('chamamentos oferecem o edital e o plano de trabalho com cópias para consu
   await expect(page.locator('main table :is(th, td)')).toHaveCount(252);
 });
 
-test('banner mostra a foto do Raias e a foto de apoio do Festival das Minas', async ({page, request}) => {
+test('home apresenta o Instituto, os projetos e o acesso às oportunidades', async ({ page, request }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading',{level:1})).toHaveText('Fluir é abrir caminhos.');
-  await expect(page.locator('.hero-main-photo img')).toHaveAttribute('src', '/imagens/projetos/raias-do-amanha-natacao.webp');
-  await expect(page.locator('.hero-main-photo figcaption')).toContainText('Raias do Amanhã');
-  await expect(page.locator('.hero-support-photo figcaption')).toHaveText('Festival das Minas');
-  await expect(page.locator('.hero-support-photo img')).toHaveAttribute('src', '/imagens/projetos/festival-das-minas-roda-de-conversa-640.webp');
+  const hero = page.locator('.home-hero');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Cultura, esporte e formação em Goiás.');
+  await expect(hero.getByRole('link', { name: 'Ver projetos' })).toHaveAttribute('href', '/projetos/');
+  await expect(hero.getByRole('link', { name: 'Ver inscrições' })).toHaveAttribute('href', '/chamamentos/');
+  await expect(hero.locator('img')).toHaveCount(1);
+  await expect(hero.locator('img')).toHaveAttribute('src', '/imagens/projetos/raias-do-amanha-orientacao.webp');
+  const access = page.getByRole('navigation', { name: 'Acesso rápido' });
+  await expect(access.getByRole('link', { name: 'Consultar transparência' })).toHaveAttribute('href', '/transparencia/');
+  await expect(access.getByRole('link', { name: 'Apoiar o Instituto' })).toHaveAttribute('href', '/contato/');
+  const projects = page.getByRole('region', { name: 'Nossos projetos' });
+  await expect(projects.getByRole('heading', { name: 'Festival das Minas' })).toBeVisible();
+  await expect(projects.getByRole('heading', { name: 'Raias do Amanhã' })).toBeVisible();
+  for (const name of ['Laço Azul', 'Cine Fluir', 'Fluir Lab', 'Batuquinho']) {
+    await expect(projects.getByRole('link', { name, exact: true })).toBeVisible();
+  }
   expect((await request.get('/imagens/noticias/wp-6762.webp')).status()).toBe(200);
 });
 
@@ -74,6 +84,10 @@ test('portfólio e planejamento aprovados entram no site, com o PDF de referênc
 
 test('Festival das Minas traz galeria, notícias e o resumo da parceria', async ({ page }) => {
   await page.goto('/projetos/festival-das-minas/');
+  const trail = page.getByRole('navigation', { name: 'Caminho da página' });
+  await expect(trail.getByRole('link', { name: 'Projetos', exact: true })).toHaveAttribute('href', '/projetos/');
+  await expect(trail.locator('[aria-current="page"]')).toHaveText('Festival das Minas');
+  await expect(page.getByRole('navigation', { name: 'Nesta página' }).getByRole('link', { name: 'Documentos e parcerias' })).toHaveAttribute('href', '#project-resources');
   const gallery = page.getByRole('region', { name: 'Galeria de imagens', exact: true });
   await expect(gallery.locator('[data-gallery-open]')).toHaveCount(6);
   await expect(page.locator('.project-hero-photo img')).toHaveAttribute('src', '/imagens/projetos/festival-das-minas-roda-de-conversa.webp');
@@ -106,12 +120,28 @@ test('Equipe identifica as biografias existentes e reserva retratos para os cinc
   for (const name of ['Ítalo Fernandes de Lima', 'Tiago dos Santos Alchuffi']) {
     const profile = profiles.getByRole('listitem').filter({ has: page.getByRole('heading', { name, exact: true }) });
     await expect(profile.getByText('Foto', { exact: true })).toBeVisible();
-    await expect(profile.getByText('Função', { exact: true })).toBeVisible();
+    await expect(profile.getByText('Função', { exact: true })).toHaveCount(0);
     await expect(profile.locator('details')).toHaveCount(0);
-    await expect(profile).toHaveText(`Foto ${name} Função`, { useInnerText: true });
+    await expect(profile).toHaveText(`Foto ${name}`, { useInnerText: true });
   }
   await expect(profiles.locator('.team-portrait')).toHaveCount(5);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+});
+
+test('transparência filtra documentos e oferece acesso direto aos formatos', async ({ page }) => {
+  await page.goto('/transparencia/');
+  await page.getByLabel('Buscar documentos').fill('balanco patrimonial');
+  const filters = page.getByText('Filtros', { exact: true });
+  await filters.focus();
+  await page.keyboard.press('Enter');
+  await page.getByLabel('Ano', { exact: true }).selectOption('2024');
+  const rows = page.locator('[data-document-row]:visible');
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first().getByRole('link', { name: 'Balanço Patrimonial 2024', exact: true })).toBeVisible();
+  await expect(rows.first().getByRole('link', { name: 'Consultar em HTML de Balanço Patrimonial 2024' })).toHaveAttribute('href', '/documentos/balanco-patrimonial-2024/conteudo/');
+  await expect(rows.first().getByRole('link', { name: 'Abrir PDF de Balanço Patrimonial 2024' })).toHaveAttribute('href', '/documentos-publicos/balanco-patrimonial-2024.pdf');
+  await page.getByRole('button', { name: 'Limpar filtros' }).click();
+  await expect(rows).toHaveCount(27);
 });
 
 test('organograma disponibiliza PDF conferido e alternativa HTML', async ({page, request}) => {

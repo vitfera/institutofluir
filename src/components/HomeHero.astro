@@ -1,36 +1,41 @@
 ---
-import Icon from './Icon.astro';
-import SectionScenery from './SectionScenery.astro';
+import type { ProjectImage } from '../lib/project-media';
 import { getInstitute } from '../lib/content';
 import { thumbnailUrl } from '../lib/migrated-assets';
-interface Photo { src: string; alt: string; width: number; height: number; title: string; area?: string }
-interface Props { photos: Photo[] }
-const { photos } = Astro.props;
-const [primary, secondary] = photos;
-const { ui, navigation } = await getInstitute();
-const transparencyLabel = navigation.find(link => link.href === '/transparencia/')?.label ?? ui.transparencyCta;
+
+interface Props {
+  photo?: ProjectImage & { title: string };
+}
+
+const { photo } = Astro.props;
+const { ui } = await getInstitute();
 ---
-<section class:list={['home-hero', 'motion-scene', { 'home-hero--photos': Boolean(primary) }]}>
-  <SectionScenery tone="dark" />
-  <div class="container home-hero-grid">
+
+<section class:list={['home-hero', { 'home-hero--photos': photo }]} aria-labelledby="home-title">
+  <div class="home-hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="status-dot" />{ui.heroEyebrow}</p>
-      <h1 data-pagefind-meta="title">{ui.heroTitle}</h1>
-      <p class="lede">{ui.heroDescription}</p>
-      <div class="button-row">
-        <a class="button" href="/projetos/">{ui.projectsCta}<Icon name="arrow" size={20} /></a>
-        <a class="text-link" href="/transparencia/">{transparencyLabel}<Icon name="external" size={18} /></a>
+      <h1 id="home-title" data-pagefind-meta="title">{ui.heroTitle}</h1>
+      <p>{ui.heroDescription}</p>
+      <div class="home-hero-actions">
+        <a class="home-button home-button--orange" href="/projetos/">{ui.heroProjects}</a>
+        <a class="home-button home-button--outline" href="/chamamentos/">{ui.heroCalls}</a>
       </div>
     </div>
-    {primary && <div class="hero-photography">
+    {photo && (
       <figure class="hero-main-photo">
-        <img src={primary.src} srcset={`${thumbnailUrl(primary.src)} 640w, ${primary.src} ${primary.width}w`} sizes="(max-width: 640px) calc(100vw - 3rem), (max-width: 1023px) 45vw, 50vw" width={primary.width} height={primary.height} alt={primary.alt} loading="eager" fetchpriority="high" decoding="async" />
-        <figcaption>{primary.area && <small>{primary.area}</small>}<span>{primary.title}</span></figcaption>
+        <img
+          src={photo.src}
+          srcset={photo.width > 640 ? `${thumbnailUrl(photo.src)} 640w, ${photo.src} ${photo.width}w` : undefined}
+          sizes="(max-width: 800px) 100vw, (max-width: 1600px) 57vw, 912px"
+          width={photo.width}
+          height={photo.height}
+          alt={photo.alt}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <figcaption>{photo.title}</figcaption>
       </figure>
-      {secondary && <figure class="hero-support-photo">
-        <img src={thumbnailUrl(secondary.src)} width={secondary.width} height={secondary.height} alt={secondary.alt} loading="lazy" decoding="async" />
-        <figcaption>{secondary.title}</figcaption>
-      </figure>}
-    </div>}
+    )}
   </div>
 </section>

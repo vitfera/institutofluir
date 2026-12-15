@@ -195,9 +195,18 @@ try {
     const summary=page.locator('main details summary').first();await summary.focus();await page.keyboard.press('Enter');must(await summary.evaluate(node=>node.parentElement.open),'Enter não abriu a resposta');
     await page.keyboard.press('Space');must(!(await summary.evaluate(node=>node.parentElement.open)),'Space não fechou a resposta');
   });
-  await check('Catálogo local contém 29 fichas sem exigir arquivo não aprovado',async()=>{
-    await goto(development,'/documentos/');const links=await page.locator('.document-catalog a').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));must(links.length===29,`Quantidade de fichas: ${links.length}`);
-    for(const path of links)must((await context.request.get(development+path)).status()===200,`Ficha não abre: ${path}`);return {sheets:links.length};
+  await check('Transparência e Chamamentos mantêm as 29 fichas documentais',async()=>{
+    const catalogs=[{path:'/documentos/',count:27},{path:'/chamamentos/',count:2}];
+    const links=new Set();
+    for(const catalog of catalogs){
+      await goto(development,catalog.path);
+      const entries=await page.locator('.document-title').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
+      must(entries.length===catalog.count,`Quantidade de fichas em ${catalog.path}: ${entries.length}`);
+      for(const path of entries)links.add(path);
+    }
+    must(links.size===29,`Total de fichas distintas: ${links.size}`);
+    for(const path of links)must((await context.request.get(development+path)).status()===200,`Ficha não abre: ${path}`);
+    return {sheets:links.size};
   });
   await goto(development,'/revisao/');
   await check('Hierarquia de títulos das notícias em revisão',async()=>{

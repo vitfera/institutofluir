@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('projeto apresenta galeria de imagens relacionadas e notícias em cards', async ({ page }) => {
+test('projeto apresenta galeria com fotos próprias e notícias em lista editorial', async ({ page }) => {
   await page.goto('/projetos/raias-do-amanha/');
   const gallery = page.getByRole('region', { name: 'Galeria de imagens', exact: true });
   await expect(gallery).toBeVisible();
@@ -12,11 +12,11 @@ test('projeto apresenta galeria de imagens relacionadas e notícias em cards', a
   await expect(news.locator('.news-card-image img').first()).toBeVisible();
   const image = gallery.locator('a').first();
   const href = await image.getAttribute('href');
-  expect(href).toMatch(/^\/imagens\/noticias\/[a-z0-9-]+\.webp$/);
+  expect(href).toMatch(/^\/imagens\/projetos\/[a-z0-9-]+\.webp$/);
   expect((await page.request.get(href!)).status()).toBe(200);
 });
 
-test('projeto sem imagens mantém espaço de galeria e resumo amplo', async ({ page }) => {
+test('projeto sem imagens mantém espaço de galeria e resumo legível', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/projetos/fluir-lab/');
   const gallery = page.getByRole('region', { name: 'Galeria de imagens', exact: true });
@@ -24,7 +24,8 @@ test('projeto sem imagens mantém espaço de galeria e resumo amplo', async ({ p
   await expect(gallery.locator('img, button, a')).toHaveCount(0);
   const summary = page.locator('.project-hero .lede');
   const box = await summary.boundingBox();
-  expect(box!.width).toBeGreaterThan(1000);
+  expect(box!.width).toBeGreaterThan(360);
+  expect(box!.width).toBeLessThan(850);
   await expect(summary).toHaveText('Formação cultural gratuita sobre produção, curadoria e mercado de festivais e eventos.');
   await expect(page.getByRole('navigation', { name: 'Nesta página', exact: true }).getByRole('link', { name: 'Galeria', exact: true })).toHaveAttribute('href', '#galeria');
 });

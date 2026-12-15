@@ -5,6 +5,7 @@ draft: false
 area: Esporte
 status: institucional
 featured: true
+accent: teal
 partnerships: []
 indicators: []
 cover: /imagens/projetos/raias-do-amanha-natacao.webp

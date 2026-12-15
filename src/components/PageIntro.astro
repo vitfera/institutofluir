@@ -1,19 +1,20 @@
 ---
-import SectionScenery from './SectionScenery.astro';
+import Breadcrumb from './Breadcrumb.astro';
 
 interface Props {
   title: string;
   description: string;
   eyebrow?: string;
+  trail?: { label: string; href: string }[];
 }
 
-const { title, description, eyebrow } = Astro.props;
+const { title, description, eyebrow, trail } = Astro.props;
 ---
 
-<header class="page-intro-band motion-scene">
-  <SectionScenery variant="ribbon" />
+<header class:list={['page-intro-band', { 'page-intro-band--breadcrumb': trail }]}>
   <div class="page-intro container">
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    {trail && <Breadcrumb items={trail} current={title} />}
+    {eyebrow && <p class="page-context">{eyebrow}</p>}
     <h1 data-pagefind-meta="title">{title}</h1>
     <p class="lede" data-pagefind-meta="description">{description}</p>
   </div>
@@ -21,12 +22,16 @@ const { title, description, eyebrow } = Astro.props;
 
 <style>
   .page-intro-band {
-    background: var(--fluir-water);
-    border-bottom: .3rem solid var(--aqua);
+    background: #fff;
+    border-bottom: 1px solid var(--line);
     margin-bottom: clamp(1.75rem, 4vw, 3.25rem);
   }
-  .page-intro { padding-bottom: clamp(1.85rem, 4vw, 3.5rem); }
-  .eyebrow { color: var(--ink); margin-bottom: .9rem; }
-  h1 { font-weight: 700; overflow-wrap: anywhere; }
-  .lede { color: var(--ink); margin-bottom: 0; }
+  .page-intro {
+    padding-block: clamp(2.1rem, 5vw, 4.5rem) clamp(1.85rem, 4vw, 3.5rem);
+  }
+  .page-intro-band--breadcrumb .page-intro { padding-top: clamp(.9rem, 2vw, 1.6rem); }
+  .page-intro :global(.breadcrumb) { margin-bottom: clamp(1.1rem, 3vw, 2rem); }
+  .page-context { color: var(--muted); margin: 0 0 .65rem; font-weight: 650; }
+  h1 { max-width: 24ch; margin-bottom: .85rem; font-weight: 600; overflow-wrap: anywhere; }
+  .lede { color: var(--muted); margin-bottom: 0; }
 </style>

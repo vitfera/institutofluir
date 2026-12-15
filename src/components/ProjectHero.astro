@@ -1,32 +1,52 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import type { ProjectImage } from '../lib/project-media';
+import Breadcrumb from './Breadcrumb.astro';
 import { getInstitute } from '../lib/content';
 import { thumbnailUrl } from '../lib/migrated-assets';
-import Icon from './Icon.astro';
-import SectionScenery from './SectionScenery.astro';
-interface Props { project: CollectionEntry<'projetos'>; cover?: ProjectImage; hasNews: boolean }
-const { project, cover, hasNews } = Astro.props;
+
+interface Props {
+  project: CollectionEntry<'projetos'>;
+  cover?: ProjectImage;
+  hasNews: boolean;
+  hasResources: boolean;
+  hasCalls: boolean;
+}
+
+const { project, cover, hasNews, hasResources, hasCalls } = Astro.props;
 const { ui, navigation } = await getInstitute();
-const { brand } = project.data;
-const projectsLabel = navigation.find(link => link.href === '/projetos/')!.label;
+const { brand, title, accent } = project.data;
+const trail = navigation.filter(link => ['/', '/projetos/'].includes(link.href));
+const links = [
+  { label: ui.projectAbout, href: '#sobre' },
+  { label: ui.projectGalleryLink, href: '#galeria' },
+  ...(hasResources ? [{ label: ui.projectResources, href: '#project-resources' }] : []),
+  ...(hasCalls ? [{ label: ui.homeCalls, href: '#chamamentos-projeto' }] : []),
+  ...(hasNews ? [{ label: ui.projectNews, href: '#noticias' }] : []),
+];
 ---
-<header class:list={['project-hero motion-scene', { 'project-hero--branded': brand }]}><SectionScenery tone="dark" variant="ribbon" />
-  <div class="container">
-    <a class="project-back" href="/projetos/"><Icon name="arrow" size={18} />{projectsLabel}</a>
-    <div class:list={["project-hero-grid", { "project-hero-grid--split": brand && cover }]}>
+<header class="project-hero">
+  <div class="container project-trail"><Breadcrumb items={trail} current={title} /></div>
+  <div class:list={['project-hero-band', `project-hero-band--${accent}`]}>
+    <div class:list={['container', 'project-hero-grid', { 'project-hero-grid--split': cover }]}>
       <div class="project-hero-copy">
-        <div class="project-hero-labels"><p class="eyebrow">{project.data.area}</p>{project.data.draft && <span class="review-badge">{ui.reviewBadge}</span>}</div>
+        <p class="project-hero-area">{project.data.area}{project.data.draft && <span class="review-badge">{ui.reviewBadge}</span>}</p>
         {brand && <div class="project-hero-brand"><img src={thumbnailUrl(brand.src)} width={brand.width} height={brand.height} alt="" decoding="async" /></div>}
-        <h1 data-pagefind-meta="title">{project.data.title}</h1>
+        <h1 data-pagefind-meta="title">{title}</h1>
         <p class="lede" data-pagefind-meta="description">{project.data.description}</p>
-        <nav class="project-jump-links" aria-label={ui.projectSections}>
-          <a href="#sobre">{ui.projectAbout}<Icon name="arrow" size={18} /></a>
-          <a href="#galeria">{ui.projectGalleryLink}<Icon name="arrow" size={18} /></a>
-          {hasNews && <a href="#noticias">{navigation.find(link => link.href === '/noticias/')!.label}<Icon name="arrow" size={18} /></a>}
-        </nav>
       </div>
-      {cover && <figure class="project-hero-photo"><img src={cover.src} srcset={cover.width > 640 ? `${thumbnailUrl(cover.src)} 640w, ${cover.src} ${cover.width}w` : undefined} sizes={brand ? '(max-width: 760px) calc(100vw - 32px), (max-width: 1288px) 42vw, 530px' : '(max-width: 640px) calc(100vw - 32px), (max-width: 1288px) calc(100vw - 48px), 1240px'} width={cover.width} height={cover.height} alt={cover.alt} loading="eager" fetchpriority="high" decoding="async" /></figure>}
+      {cover && (
+        <figure class="project-hero-photo">
+          <img src={cover.src} srcset={cover.width > 640 ? `${thumbnailUrl(cover.src)} 640w, ${cover.src} ${cover.width}w` : undefined}
+            sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1288px) 51vw, 660px"
+            width={cover.width} height={cover.height} alt={cover.alt} loading="eager" fetchpriority="high" decoding="async" />
+        </figure>
+      )}
     </div>
   </div>
+  <nav class="project-jump-links" aria-label={ui.projectSections}>
+    <ul class="container" role="list">
+      {links.map(link => <li><a href={link.href}>{link.label}</a></li>)}
+    </ul>
+  </nav>
 </header>

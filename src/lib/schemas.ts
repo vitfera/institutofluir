@@ -41,6 +41,13 @@ export const instituteSchema = base.extend({
   navigation: z.array(z.object({ label: text, href: text })).default([]),
   institutionalLinks: z.array(z.object({ label: text, href: text })).default([]),
   homeHeroSources: z.array(text).max(2).default([]),
+  homeHeroPhoto: z.string().regex(projectImage).optional(),
+  homeProjectHighlights: z.array(z.object({
+    project: text,
+    photo: z.string().regex(projectImage).optional(),
+    accent: z.enum(['orange', 'teal']),
+    description: text.optional(),
+  })).max(2).optional(),
   socialLinks: z.array(z.object({label:text,href:z.url().refine(value => value.startsWith('https://'),'Use HTTPS'),icon:z.enum(['instagram','linkedin'])})).default([]),
   areas: z.array(z.object({ title: text, description: text })).default([]),
 });
@@ -48,6 +55,7 @@ export const projectSchema = base.extend({
   area: text, status: z.enum(['institucional', 'em-planejamento', 'em-execucao', 'concluido']).default('institucional'),
   city: text.optional(), dateStart: maybeDate, dateEnd: maybeDate,
   featured: z.boolean().default(false), partnerships: ids, indicators: ids,
+  accent: z.enum(['navy', 'orange', 'teal']).default('navy'),
   brand: z.object({
     src: z.string().regex(projectImage),
     width: z.number().int().positive(),

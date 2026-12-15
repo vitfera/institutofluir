@@ -49,8 +49,8 @@ test('notícias locais exibem 24 matérias e 23 capas, preservando os outros pos
 
 test('transparência local lista 27 documentos e preserva as 29 fichas e PDFs do acervo', async ({page, request}) => {
   await page.goto('/transparencia/');
-  await expect(page.locator('.document-catalog a')).toHaveCount(27);
-  await page.getByRole('link',{name:/DRE 2025/}).click();
+  await expect(page.locator('.document-title')).toHaveCount(27);
+  await page.getByRole('link',{name:'DRE 2025',exact:true}).click();
   await expect(page.locator('h1')).toHaveText('DRE 2025');
   await expect(page.getByRole('link',{name:'Abrir documento PDF'})).toHaveAttribute('href','/documentos-publicos/dre-2025.pdf');
   await expect(page.getByRole('link',{name:'Versão HTML acessível'})).toHaveAttribute('href','/documentos/dre-2025/conteudo/');

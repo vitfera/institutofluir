@@ -2,12 +2,13 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageIntro from '../../../components/PageIntro.astro';
 import DocumentCatalog from '../../../components/DocumentCatalog.astro';
+import DocumentFilters from '../../../components/DocumentFilters.astro';
 import { getInstitute, getTransparencyDocumentsForView } from '../../../lib/content';
 import '../../../styles/projects.css';
 const { ui } = await getInstitute();
 const documents = (await getTransparencyDocumentsForView()).filter(document => document.data.kind === 'institucional');
 ---
 <BaseLayout title={ui.transparencyInstitutional} description={ui.institutionalTransparencyDescription}>
-  <PageIntro title={ui.transparencyInstitutional} description={ui.institutionalTransparencyDescription} eyebrow={ui.transparencyEyebrow} />
-  <section class="container content-section"><DocumentCatalog documents={documents} /><a class="text-link" href="/transparencia/relatorios/">{ui.reports}</a></section>
+  <PageIntro title={ui.transparencyInstitutional} description={ui.institutionalTransparencyDescription} />
+  <section class="container content-section" data-document-browser><DocumentFilters documents={documents} /><DocumentCatalog documents={documents} /><a class="text-link" href="/transparencia/relatorios/">{ui.reports}</a></section>
 </BaseLayout>

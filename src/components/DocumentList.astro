@@ -1,0 +1,84 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { stat } from 'node:fs/promises';
+import { getInstitute } from '../lib/content';
+
+interface Props {
+  documents: CollectionEntry<'documentos'>[];
+  showYear?: boolean;
+}
+
+const { documents, showYear = false } = Astro.props;
+const { ui } = await getInstitute();
+const publicSizes = new Map(await Promise.all(documents.flatMap(({ id, data }) =>
+  !data.draft && data.file ? [stat(`./public${data.file}`).then(file => [id, file.size] as const)] : [],
+)));
+const numbers = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
+const formatSize = (bytes: number) => bytes < 1024 * 1024
+  ? `${numbers.format(bytes / 1024)} KB`
+  : `${numbers.format(bytes / (1024 * 1024))} MB`;
+---
+
+<ul class="document-list" role="list">
+  {documents.map(({ id, data }) => {
+    const size = publicSizes.get(id);
+    const html = !data.draft && data.htmlEquivalentUrl;
+    const pdf = !data.draft && data.file;
+    return (
+      <li data-document-row data-year={data.referenceYear ?? ''} data-kind={data.kind}
+        data-projects={JSON.stringify(data.relatedProjects)} data-partnerships={JSON.stringify(data.relatedPartnerships)}
+        data-document-id={id} data-search={[data.title, data.description, ...data.keywords].join(' ')}>
+        <div class="document-label">
+          <a class="document-title" href={`/documentos/${id}/`}>{data.title}</a>
+          <small>
+            {showYear && data.referenceYear && <span>{data.referenceYear}</span>}
+            {size !== undefined ? <span>PDF · {formatSize(size)}</span> : <span>{ui.documentRecord}</span>}
+            {data.draft && <span class="review-badge">{ui.reviewBadge}</span>}
+          </small>
+        </div>
+        {(html || pdf) && (
+          <div class="document-actions">
+            {html && <a href={html} aria-label={`Consultar em HTML de ${data.title}`}>Consultar em HTML</a>}
+            {pdf && <a href={pdf} target="_blank" rel="noopener noreferrer" aria-label={`Abrir PDF de ${data.title}`}>Abrir PDF</a>}
+            {pdf && <a href={pdf} download aria-label={`Baixar PDF de ${data.title}`}>Baixar PDF</a>}
+          </div>
+        )}
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .document-list > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .2rem 1rem;
+    padding-block: .35rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .document-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .25rem 0;
+    border: 0;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+  .document-title { font-size: 1.08rem; font-weight: 650; }
+  .document-label small {
+    display: flex;
+    justify-content: flex-start;
+    margin: -.24rem 0 .3rem;
+    color: var(--muted);
+    font-size: .875rem;
+    gap: .45rem;
+  }
+  .document-actions { display: flex; flex-wrap: wrap; gap: 0 .75rem; }
+  .document-actions a { font-size: .94rem; font-weight: 600; color: var(--teal); }
+  @media (max-width: 880px) {
+    .document-list > li { grid-template-columns: minmax(0, 1fr); }
+    .document-actions a { align-items: center; }
+  }
+</style>

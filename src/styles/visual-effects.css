@@ -1,21 +1,17 @@
-body:has(.page-progress) { padding-top: 5px; }
-.page-progress { position: fixed; z-index: 90; inset: 0 0 auto; height: 5px; pointer-events: none; background: #dce7e2; }
-.page-progress > span { display: block; width: 100%; height: 100%; background: linear-gradient(90deg,var(--teal),var(--aqua) 55%,var(--orange)); transform: scaleX(0); transform-origin: left; }
-:is(.project-card,.news-card,.partner-card,.indicator-card,.transparency-door,.area,.project-info) { position: relative; border-radius: 12px; box-shadow: 0 5px 18px #142d400c,0 1px 3px #142d4010; }
-:is(.project-card,.news-card,.partner-card,.indicator-card,.transparency-door,.area,.project-info):focus-within { box-shadow: 0 10px 28px #142d4020,0 0 0 1px var(--teal); }
-:is(.project-photo,.project-art,.news-card-image) { border-radius: 11px 11px 0 0; }
-.motion-card { transition: transform .22s ease-out,box-shadow .22s ease-out,border-color .22s ease-out; }
-.motion-card::after { content: ''; position: absolute; inset: -1px; pointer-events: none; border-radius: inherit; padding: 1px; background: radial-gradient(350px circle at var(--card-x,50%) var(--card-y,50%),var(--orange),var(--aqua) 40%,transparent 75%); mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); mask-composite: exclude; opacity: 0; transition: opacity .2s; }
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .motion-card:hover { box-shadow: 0 18px 38px #142d4024,0 0 0 1px #00a6a266; }
-  .motion-card:hover::after { opacity: 1; }
+body:has(.page-progress) { padding-top: 3px; }
+.page-progress {
+  position: fixed;
+  z-index: 90;
+  inset: 0 0 auto;
+  height: 3px;
+  pointer-events: none;
+  background: var(--line);
 }
-@media (min-width:768px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .motion-card[data-pointer-active] { transform: perspective(1100px) rotateX(var(--card-rx,0deg)) rotateY(var(--card-ry,0deg)) translateY(-4px); }
-}
-@media (max-width:767px), (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) {
-  .motion-card { transform: none; }
-}
-@media (prefers-reduced-motion:reduce) {
-  .motion-card, .motion-card::after { transition: none; }
+.page-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--teal);
+  transform: scaleX(0);
+  transform-origin: left;
 }

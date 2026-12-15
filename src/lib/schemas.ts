@@ -55,6 +55,7 @@ export const projectSchema = base.extend({
   area: text, status: z.enum(['institucional', 'em-planejamento', 'em-execucao', 'concluido']).default('institucional'),
   city: text.optional(), dateStart: maybeDate, dateEnd: maybeDate,
   featured: z.boolean().default(false), partnerships: ids, indicators: ids,
+  accent: z.enum(['navy', 'orange', 'teal']).default('navy'),
   brand: z.object({
     src: z.string().regex(projectImage),
     width: z.number().int().positive(),

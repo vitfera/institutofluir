@@ -14,11 +14,12 @@ const { members } = Astro.props;
     <li class="team-profile">
       <div class="team-portrait">
         {member.photo
-          ? <img src={member.photo} alt="" width="112" height="112" loading="lazy" decoding="async" />
+          ? <img src={member.photo} alt="" width="160" height="200" loading="lazy" decoding="async" />
           : <div class="team-portrait-placeholder"><Icon name="image" size={28} /><span>Foto</span></div>}
       </div>
       <h2>{member.name}</h2>
-      <p class:list={['team-role', { 'team-role-placeholder': !member.role }]}>{member.role ?? 'Função'}</p>
+      {member.role ? <p class="team-role">{member.role}</p> :
+        import.meta.env.DEV && <p class="team-role team-role-placeholder">Função</p>}
       {member.biography && (
         <details class="team-biography">
           <summary aria-label={`Ler biografia de ${member.name}`}>Ler biografia</summary>
@@ -34,41 +35,29 @@ const { members } = Astro.props;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: start;
-    gap: 1.25rem;
+    gap: 1.25rem clamp(1.25rem, 5vw, 4rem);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .team-profile {
-    --profile-tint: var(--fluir-water);
-    --profile-accent: var(--teal);
     min-width: 0;
-    padding: clamp(1.25rem, 2.5vw, 2rem);
-    background: linear-gradient(155deg, var(--profile-tint), transparent 13rem) white;
-    border: 1px solid var(--line);
-    border-top: .25rem solid var(--profile-accent);
-    border-radius: .6rem;
-    box-shadow: 0 12px 24px #20364d0d;
-  }
-
-  .team-profile:nth-child(even) {
-    --profile-tint: var(--fluir-sunlight);
-    --profile-accent: var(--orange);
+    padding: 1rem 0 1.5rem;
+    border-top: 1px solid var(--line);
   }
 
   .team-portrait {
     display: grid;
     place-items: center;
-    width: 7rem;
+    width: min(12rem, 100%);
     max-width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 4 / 5;
     margin-bottom: 1.25rem;
     overflow: hidden;
     color: var(--navy);
-    background: var(--profile-tint);
-    border: 1px solid var(--profile-accent);
-    border-radius: .75rem;
+    background: #fff;
+    border: 1px solid var(--line);
   }
 
   .team-portrait-placeholder {
@@ -89,7 +78,7 @@ const { members } = Astro.props;
   h2 {
     margin: 0;
     font-size: clamp(1.5rem, 2.4vw, 2rem);
-    font-weight: 700;
+    font-weight: 600;
     overflow-wrap: anywhere;
   }
 

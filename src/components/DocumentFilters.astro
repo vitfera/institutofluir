@@ -1,0 +1,155 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getProjectsForView, getPartnershipsForView } from '../lib/content';
+
+interface Props { documents: CollectionEntry<'documentos'>[] }
+const { documents } = Astro.props;
+const [projects, partnerships] = await Promise.all([getProjectsForView(), getPartnershipsForView()]);
+const projectIds = new Set(documents.flatMap(document => document.data.relatedProjects));
+const partnershipIds = new Set(documents.flatMap(document => document.data.relatedPartnerships));
+const documentIds = new Set(documents.map(({ id }) => id));
+const instruments = partnerships.filter(({ id, data }) => partnershipIds.has(id) ||
+  data.publicDocumentIds.some(document => documentIds.has(document)));
+const kinds: Record<string, string> = {
+  edital: 'Edital',
+  institucional: 'Institucional',
+  'plano-de-trabalho': 'Plano de trabalho',
+  relatorio: 'Relatório ou demonstrativo',
+  termo: 'Termo de parceria',
+};
+
+const years = [...new Set(documents.map(document => document.data.referenceYear ?? 0))].sort((a, b) => b - a);
+const types = [...new Set(documents.map(document => document.data.kind))];
+const governments = [...new Set(instruments.flatMap(({ data }) => data.governmentBody ? [data.governmentBody] : []))];
+const options = [
+  { label: 'Ano', name: 'year', all: 'Todos os anos', values: years.map(year => ({ id: String(year), label: year ? String(year) : 'Sem ano' })) },
+  { label: 'Tipo de documento', name: 'kind', all: 'Todos os tipos', values: types.map(kind => ({ id: kind, label: kinds[kind] ?? kind })) },
+  { label: 'Projeto', name: 'project', all: 'Todos os projetos', values: projects.filter(({ id }) => projectIds.has(id)).map(({ id, data }) => ({ id, label: data.title })) },
+  { label: 'Órgão parceiro', name: 'government', all: 'Todos os órgãos', values: governments.map(government => ({ id: government, label: government })) },
+  { label: 'Instrumento de parceria', name: 'partnership', all: 'Todos os instrumentos', values: instruments.map(({ id, data }) => ({ id, label: data.instrumentNumber ?? data.title })) },
+].filter(option => option.values.length > 0);
+const metadata = instruments.map(({ id, data }) => ({
+  id, government: data.governmentBody, documents: data.publicDocumentIds,
+}));
+---
+
+{documents.length > 0 && (
+  <form class="document-filters" aria-label="Filtrar documentos" data-document-filters data-instruments={JSON.stringify(metadata)} hidden>
+    <div class="document-filter-query"><label for="document-query">Buscar documentos</label><input id="document-query" name="query" type="search" /></div>
+    <button type="reset">Limpar filtros</button>
+    {options.length > 0 && (
+      <details>
+        <summary>Filtros</summary>
+        <div class="document-filter-options">
+          {options.map(option => (
+            <div>
+              <label for={`document-filter-${option.name}`}>{option.label}</label>
+              <select id={`document-filter-${option.name}`} name={option.name}>
+                <option value="">{option.all}</option>
+                {option.values.map(value => <option value={value.id}>{value.label}</option>)}
+              </select>
+            </div>
+          ))}
+        </div>
+      </details>
+    )}
+    <p class="document-filter-status" role="status"></p>
+  </form>
+)}
+
+<script>
+  const normalize = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+
+  document.querySelectorAll<HTMLFormElement>('[data-document-filters]').forEach(form => {
+    const browser = form.closest('[data-document-browser]');
+    if (!browser) return;
+    const rows = Array.from(browser.querySelectorAll<HTMLElement>('[data-document-row]'));
+    const groups = Array.from(browser.querySelectorAll<HTMLElement>('[data-document-group]'));
+    const status = form.querySelector<HTMLElement>('[role=status]')!;
+    const instruments = JSON.parse(form.dataset.instruments ?? '[]') as {
+      id: string; government?: string; documents: string[];
+    }[];
+
+    const update = () => {
+      const fields = new FormData(form);
+      const query = normalize(String(fields.get('query') ?? '')).split(/\s+/).filter(Boolean);
+      const year = fields.get('year');
+      const kind = fields.get('kind');
+      const project = fields.get('project');
+      const government = fields.get('government');
+      const partnership = fields.get('partnership');
+      const matching = new Set<string>();
+
+      rows.forEach(row => {
+        const projects = JSON.parse(row.dataset.projects ?? '[]') as string[];
+        const relationships = JSON.parse(row.dataset.partnerships ?? '[]') as string[];
+        const related = instruments.filter(instrument =>
+          relationships.includes(instrument.id) || instrument.documents.includes(row.dataset.documentId ?? ''));
+        const searchable = normalize(row.dataset.search ?? '');
+        const groupProject = row.closest<HTMLElement>('[data-document-project-group]')?.dataset.documentProjectGroup;
+        const matchesInstrument = (!government && !partnership) || related.some(instrument =>
+          (!government || instrument.government === government) && (!partnership || instrument.id === partnership));
+        row.hidden = !(query.every(word => searchable.includes(word)) &&
+          (!year || (row.dataset.year || '0') === year) &&
+          (!kind || row.dataset.kind === kind) &&
+          (!project || (groupProject ? groupProject === project : projects.includes(String(project)))) &&
+          matchesInstrument);
+        if (!row.hidden) matching.add(row.dataset.documentId!);
+      });
+
+      groups.forEach(group => { group.hidden = !group.querySelector('[data-document-row]:not([hidden])'); });
+      const count = matching.size;
+      status.textContent = count === 0 ? 'Nenhum documento encontrado.' : count === 1 ? '1 documento' : `${count} documentos`;
+    };
+
+    form.hidden = false;
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    form.addEventListener('submit', event => { event.preventDefault(); update(); });
+    form.addEventListener('reset', () => requestAnimationFrame(update));
+    update();
+  });
+</script>
+
+<style>
+  .document-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: .8rem 1rem;
+    margin-bottom: 2rem;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: .1875rem solid var(--navy);
+  }
+  .document-filter-query, .document-filter-options > div { display: grid; min-width: 0; gap: .35rem; }
+  details, .document-filter-status { grid-column: 1/-1; }
+  summary { width: fit-content; min-height: 44px; padding-block: .55rem; font-weight: 650; }
+  .document-filter-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: .75rem;
+    padding-block: .4rem;
+  }
+  label { font-weight: 650; }
+  input, select, button {
+    min-height: 44px;
+    min-width: 0;
+    max-width: 100%;
+    padding: .4rem .62rem;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--muted);
+    border-radius: 3px;
+  }
+  button { font-weight: 600; }
+  button:hover { background: var(--paper); }
+  .document-filter-status { margin: 0; color: var(--muted); }
+  @media (max-width: 420px) {
+    .document-filter-query { grid-column: 1/-1; }
+    .document-filters > button { grid-row: 2; grid-column: 2; }
+    .document-filters > details { grid-row: 2; grid-column: 1; }
+    .document-filters > details[open] { grid-row: 3; grid-column: 1/-1; }
+  }
+</style>

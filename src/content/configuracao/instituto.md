@@ -196,8 +196,7 @@ ui:
   projectGalleryEmptyTitle: Novos registros em breve
   projectGalleryEmptyDescription: Este espaço vai reunir as imagens do projeto.
   projectNews: Notícias do projeto
-  projectResources: Acompanhe o projeto
-  projectResourcesEyebrow: Documentos e parcerias
+  projectResources: Documentos e parcerias
   organization: Organização da sociedade civil
   period: Vigência
   startDate: Início

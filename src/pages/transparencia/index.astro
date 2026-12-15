@@ -3,14 +3,51 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import Icon from '../../components/Icon.astro';
 import DocumentCatalog from '../../components/DocumentCatalog.astro';
+import DocumentFilters from '../../components/DocumentFilters.astro';
 import { getInstitute, getTransparencyDocumentsForView } from '../../lib/content';
 import '../../styles/projects.css';
 const { ui, navigation } = await getInstitute();
 const documents = await getTransparencyDocumentsForView();
 const title = navigation.find(link => link.href === '/transparencia/')!.label;
-const doors = [{ title: ui.transparencyInstitutional, href: '/transparencia/institucional/', description: ui.documents }, { title: ui.partnerships, href: '/transparencia/parcerias/', description: ui.accountability }];
+const destinations = [
+  { label: ui.homeDocuments, href: '/transparencia/institucional/' },
+  { label: ui.partnerships, href: '/transparencia/parcerias/' },
+];
 ---
 <BaseLayout title={title} description={ui.transparencyDescription}>
-  <PageIntro title={title} description={ui.transparencyDescription} eyebrow={ui.transparencyEyebrow} />
-  <section class="container content-section"><div class="transparency-doors">{doors.map(door => <a class="transparency-door" href={door.href}><p class="eyebrow">{door.description}</p><h2>{door.title}</h2><Icon name="arrow" /></a>)}</div>{documents.length > 0 && <DocumentCatalog documents={documents} />}</section>
+  <PageIntro title={title} description={ui.transparencyDescription} />
+  <div class="container content-section" data-document-browser>
+    <nav class="transparency-index" aria-label={ui.homeTransparencyTitle}>
+      <ul role="list">
+        {destinations.map(link => <li><a href={link.href}>{link.label}<Icon name="arrow" size={20} /></a></li>)}
+      </ul>
+    </nav>
+    <DocumentFilters documents={documents} />
+    <DocumentCatalog documents={documents} />
+  </div>
 </BaseLayout>
+<style>
+  .transparency-index { margin-bottom: 2rem; }
+  .transparency-index ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .transparency-index a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+    padding: 1rem 0;
+    font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+    font-weight: 650;
+    border-block: 1px solid var(--line);
+  }
+  @media (max-width: 580px) {
+    .transparency-index ul { grid-template-columns: minmax(0, 1fr); }
+    .transparency-index li + li a { border-top: 0; }
+  }
+</style>

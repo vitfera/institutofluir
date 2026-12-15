@@ -12,13 +12,15 @@ export async function getStaticPaths() {
 interface Props { document: CollectionEntry<'documentos'> }
 const { document } = Astro.props;
 const { Content } = await render(document);
-const { ui } = await getInstitute();
+const { ui, navigation } = await getInstitute();
+const sectionRoute = document.data.section === 'chamamentos' ? '/chamamentos/' : '/transparencia/';
+const trail = navigation.filter(link => ['/', sectionRoute].includes(link.href));
 const fileUrl = documentFileUrl(document, import.meta.env.DEV);
 const projects = await getCollection('projetos', ({id,data}) => !data.draft && document.data.relatedProjects.includes(id));
 const partnerships = await getCollection('parcerias', ({id,data}) => !data.draft && (document.data.relatedPartnerships.includes(id) || data.publicDocumentIds.includes(document.id)));
 ---
 <BaseLayout title={document.data.title} description={document.data.description} type={ui.document} noindex={document.data.draft}>
-  <PageIntro title={document.data.title} description={document.data.description} eyebrow={document.data.referenceYear ? String(document.data.referenceYear) : ui.document} />
+  <PageIntro title={document.data.title} description={document.data.description} trail={trail} eyebrow={document.data.referenceYear ? String(document.data.referenceYear) : ui.document} />
   <section class="container content-section"><div class="prose"><Content /></div>{document.data.draft && <aside class="document-review"><p>{ui.documentReviewNotice}</p></aside>}{document.data.publication === 'ficha' && <p>{ui.pendingPdf}</p>}<div class="button-row">{fileUrl && <a class="button" href={fileUrl} target="_blank" rel="noopener noreferrer">{document.data.file ? ui.publicFile : ui.reviewFile}</a>}{document.data.htmlEquivalentUrl && <a class="text-link" href={document.data.htmlEquivalentUrl}>{ui.alternative}</a>}</div>
     <RelatedLinks title={ui.relatedProjects} links={projects.map(item => ({title: item.data.title, href: `/projetos/${item.id}/`}))} />
     <RelatedLinks title={ui.relatedPartnerships} links={partnerships.map(item => ({title: item.data.title, href: `/transparencia/parcerias/${item.id}/`}))} />

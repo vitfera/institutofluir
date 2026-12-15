@@ -40,3 +40,17 @@ agrupamento de editais orientaram a organização dos acessos.
 [Inhotim](https://www.inhotim.org.br/),
 [Fundação Tide Setubal](https://fundacaotidesetubal.org.br/) e
 [Instituto Cultural Vale](https://institutoculturalvale.org/editais/).
+
+### Páginas internas
+
+A capa editorial do Festival das Minas usa o laranja junto à fotografia do
+projeto. O Raias usa um fundo turquesa claro. O modelo oferece caminho de
+navegação e atalhos para os conteúdos disponíveis. A galeria mantém a
+ampliação com teclado e toque. O catálogo e as notícias passam a usar
+listagens com fotografias nas entradas que têm acervo.
+
+Transparência e Chamamentos mantêm o agrupamento existente. Os filtros
+combinam palavras, exercício, tipo e vínculos registrados no acervo.
+As ações de HTML, PDF e download remetem às versões já publicadas.
+Em Equipe, a prévia de desenvolvimento conserva o marcador de função
+nos perfis em preenchimento. O build estático exibe funções cadastradas.

@@ -50,8 +50,8 @@ const images = project && !project.data.draft
 
 <style>
   .institute-hero {
-    background: var(--fluir-sunlight);
-    border-bottom: .375rem solid var(--aqua);
+    background: var(--fluir-water);
+    border-bottom: 1px solid var(--line);
     padding-block: clamp(2.75rem, 7vw, 6rem);
   }
   .institute-hero-inner {
@@ -60,8 +60,8 @@ const images = project && !project.data.draft
     gap: clamp(2rem, 5vw, 4.75rem);
   }
   h1 {
-    font-size: clamp(3.1rem, 6vw, 5.85rem);
-    font-weight: 700;
+    font-size: clamp(2.7rem, 5.3vw, 4.25rem);
+    font-weight: 600;
     line-height: .98;
     margin: 0 0 1.5rem;
   }
@@ -74,13 +74,10 @@ const images = project && !project.data.draft
     display: grid;
     align-items: end;
     gap: clamp(.4rem, 1.6vw, 1rem);
-    padding: clamp(.55rem, 1.6vw, 1.25rem);
-    background: var(--aqua);
-    border-radius: .3rem 2.75rem .3rem .3rem;
   }
   .institute-photos.with-pair { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); }
-  .institute-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: .2rem; }
-  .institute-photos img + img { aspect-ratio: 3 / 4; border-top-right-radius: 1.7rem; }
+  .institute-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
+  .institute-photos img + img { aspect-ratio: 3 / 4; }
   figcaption { display: flex; justify-content: flex-end; padding-inline: .2rem; }
   @media (min-width: 701px) {
     .institute-hero-inner.with-photos { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }

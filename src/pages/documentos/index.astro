@@ -2,12 +2,13 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import DocumentCatalog from '../../components/DocumentCatalog.astro';
+import DocumentFilters from '../../components/DocumentFilters.astro';
 import { getInstitute, getTransparencyDocumentsForView } from '../../lib/content';
 import '../../styles/projects.css';
 const { ui } = await getInstitute();
 const documents = await getTransparencyDocumentsForView();
 ---
 <BaseLayout title={ui.documents} description={ui.documentsDescription} type={ui.document}>
-  <PageIntro title={ui.documents} description={ui.documentsDescription} eyebrow={ui.transparencyEyebrow} />
-  <section class="container content-section"><DocumentCatalog documents={documents} /></section>
+  <PageIntro title={ui.documents} description={ui.documentsDescription} />
+  <section class="container content-section" data-document-browser><DocumentFilters documents={documents} /><DocumentCatalog documents={documents} /></section>
 </BaseLayout>

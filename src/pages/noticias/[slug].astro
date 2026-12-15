@@ -9,14 +9,15 @@ import '../../styles/projects.css';
 export async function getStaticPaths() { return (await getNewsForView()).map(entry => ({params:{slug:entry.id},props:{entry}})); }
 interface Props { entry: CollectionEntry<'noticias'> }
 const { entry } = Astro.props; const { Content } = await render(entry);
-const { ui } = await getInstitute();
+const { ui, navigation } = await getInstitute();
+const trail = navigation.filter(link => ['/', '/noticias/'].includes(link.href));
 const documents = (await getDocumentsForView()).filter(document => entry.data.publicDocumentIds.includes(document.id));
 const projects=await getCollection('projetos',({id,data}) => !data.draft && entry.data.relatedProjects.includes(id));
 const partnerships=await getCollection('parcerias',({id,data}) => !data.draft && entry.data.relatedPartnerships.includes(id));
 const date=entry.data.date?.slice(0,10);
 ---
 <BaseLayout title={entry.data.title} description={entry.data.description} type={ui.news} noindex={entry.data.draft} image={entry.data.cover} imageAlt={entry.data.coverAlt} article={{publishedAt:entry.data.publishedAt}}>
-  <PageIntro title={entry.data.title} description={entry.data.description} eyebrow={ui.news} />
+  <PageIntro title={entry.data.title} description={entry.data.description} trail={trail} />
   <article class="container content-section news-article">
     <div class="news-meta">
       {date && <time datetime={date}>{new Intl.DateTimeFormat('pt-BR',{dateStyle:'long',timeZone:'UTC'}).format(new Date(`${date}T12:00:00Z`))}</time>}

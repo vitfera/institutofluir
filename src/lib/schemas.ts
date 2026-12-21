@@ -42,6 +42,7 @@ export const instituteSchema = base.extend({
   institutionalLinks: z.array(z.object({ label: text, href: text })).default([]),
   homeHeroSources: z.array(text).max(2).default([]),
   homeHeroPhoto: z.string().regex(projectImage).optional(),
+  homeParticipationPhoto: z.string().regex(projectImage).optional(),
   homeProjectHighlights: z.array(z.object({
     project: text,
     photo: z.string().regex(projectImage).optional(),

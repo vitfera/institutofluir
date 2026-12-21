@@ -2,6 +2,7 @@
 import type { ProjectImage } from '../lib/project-media';
 import { getInstitute } from '../lib/content';
 import { thumbnailUrl } from '../lib/migrated-assets';
+import Icon from './Icon.astro';
 
 interface Props {
   photo?: ProjectImage & { title: string };
@@ -12,13 +13,16 @@ const { ui } = await getInstitute();
 ---
 
 <section class:list={['home-hero', { 'home-hero--photos': photo }]} aria-labelledby="home-title">
-  <div class="home-hero-grid">
-    <div class="hero-copy">
-      <h1 id="home-title" data-pagefind-meta="title">{ui.heroTitle}</h1>
-      <p>{ui.heroDescription}</p>
-      <div class="home-hero-actions">
-        <a class="home-button home-button--orange" href="/projetos/">{ui.heroProjects}</a>
-        <a class="home-button home-button--outline" href="/chamamentos/">{ui.heroCalls}</a>
+  <div class="home-hero-stage">
+    <div class="hero-panel">
+      <div class="hero-copy">
+        <p class="kicker">{ui.organization}</p>
+        <h1 id="home-title" data-pagefind-meta="title">{ui.heroTitle}</h1>
+        <p class="hero-description">{ui.heroDescription}</p>
+        <div class="home-hero-actions">
+          <a class="button button--sun" href="/projetos/">{ui.heroProjects}<Icon name="arrow" size={20} /></a>
+          <a class="button button--ghost" href="/chamamentos/">{ui.heroCalls}</a>
+        </div>
       </div>
     </div>
     {photo && (
@@ -26,7 +30,7 @@ const { ui } = await getInstitute();
         <img
           src={photo.src}
           srcset={photo.width > 640 ? `${thumbnailUrl(photo.src)} 640w, ${photo.src} ${photo.width}w` : undefined}
-          sizes="(max-width: 800px) 100vw, (max-width: 1600px) 57vw, 912px"
+          sizes="(max-width: 899px) 100vw, 64vw"
           width={photo.width}
           height={photo.height}
           alt={photo.alt}

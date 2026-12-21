@@ -12,6 +12,7 @@ homeHeroSources:
   - raias-do-amanha
   - festival-das-minas
 homeHeroPhoto: /imagens/projetos/raias-do-amanha-orientacao.webp
+homeParticipationPhoto: /imagens/projetos/festival-das-minas-oficina.webp
 homeProjectHighlights:
   - project: festival-das-minas
     photo: /imagens/projetos/festival-das-minas-feira-noturna.webp
@@ -35,7 +36,7 @@ institutionalLinks:
   - { label: Equipe, href: /institucional/equipe/ }
   - { label: Governança, href: /institucional/governanca/ }
 areas:
-  - { title: Cultura, description: Expressões artísticas, memória e identidade cultural. }
+  - { title: Cultura, description: 'Expressões artísticas, memória e identidade cultural.' }
   - { title: Esporte, description: Práticas esportivas e inclusão social. }
   - { title: Formação, description: Capacitação profissional e desenvolvimento comunitário. }
 ui:
@@ -55,6 +56,17 @@ ui:
   heroProjects: Ver projetos
   heroCalls: Ver inscrições
   homeQuickAccess: Acesso rápido
+  homeNameTitle: O significado do nome
+  homeNameWord: fluir
+  homeNameClass: verbo
+  homeNameDefinition: O escorrer de um líquido se adaptando ao seu percurso.
+  homeNameMeaning: No sentido figurado, demonstra a adequação de atuação do Instituto conforme as necessidades e desejos da sociedade.
+  homeProjectsKicker: O que fazemos
+  homeMoreProjects: Mais projetos
+  homeParticipationKicker: Participe
+  homeNewsKicker: Acontece
+  homeTransparencyKicker: Transparência
+  homePartnersKicker: Em rede
   homeSupport: Apoiar o Instituto
   headerSupport: Apoie
   homeInstitutionTitle: O Instituto Fluir

@@ -56,6 +56,7 @@ ui:
   heroCalls: Ver inscrições
   homeQuickAccess: Acesso rápido
   homeSupport: Apoiar o Instituto
+  headerSupport: Apoie
   homeInstitutionTitle: O Instituto Fluir
   homeInstitutionDescription: O Fluir promove feiras de empreendedoras, oficinas culturais e atividades de natação em Goiás.
   homeParticipationTitle: Quer participar de um projeto?
@@ -124,6 +125,7 @@ ui:
   emptyCalls: Os chamamentos serão disponibilizados após revisão e aprovação para publicação.
   footerTitle: Vamos conversar?
   footerDescription: Entre em contato pelo WhatsApp ou por e-mail.
+  footerSiteMap: Navegue
   whatsappOnly: Somente WhatsApp
   whatsapp: Conversar pelo WhatsApp
   footerLegal: Instituto Fluir

@@ -54,3 +54,41 @@ combinam palavras, exercício, tipo e vínculos registrados no acervo.
 As ações de HTML, PDF e download remetem às versões já publicadas.
 Em Equipe, a prévia de desenvolvimento conserva o marcador de função
 nos perfis em preenchimento. O build estático exibe funções cadastradas.
+
+## Identidade derivada da marca — 21/12/2026
+
+Pedido do responsável: aproximar o site das referências do terceiro setor
+(Instituto Cultural Vale, Baccarelli, Inhotim, Instituto Ayrton Senna e
+Instituto KondZilla) e afastar a aparência de modelo genérico. As
+referências orientaram a hierarquia, não foram copiadas: fotografia como
+protagonista, um grafismo próprio e títulos com mais presença.
+
+O grafismo vem da própria logomarca, sem alterá-la: a curva turquesa vira o
+canto arredondado no alto à direita de fotos, faixas e cartões
+(`--flow`), e o ponto laranja marca rótulos, a página atual no menu e as
+composições com arco. O fundo bege deu lugar ao branco, com cinza frio
+(`--mist`) e turquesa claro (`--fluir-water`) nas seções alternadas.
+
+Títulos usam Barlow Condensed 600/700/800, servida localmente com a mesma
+licença OFL da Barlow (`src/assets/fonts/OFL-Barlow-Condensed.txt`); o
+texto segue em Source Sans 3. Caixa alta fica restrita à abertura da home,
+às capas de projeto e aos rótulos curtos.
+
+O turquesa de texto passou de `#007c79` para `#006b68`: 6,4:1 sobre branco
+e 5,6:1 sobre `--fluir-water`, onde o valor anterior ficava abaixo de 4,5:1.
+Sobre o laranja, rótulos e foco usam o azul profundo `#15283a` (7,3:1).
+
+Home: painel azul recortado pela curva sobre a foto do Raias do Amanhã,
+acessos numerados, o significado do nome transcrito da resposta aprovada
+do FAQ, áreas de atuação, destaques de projetos escalonados, faixa de
+participação com foto da oficina do Festival (`homeParticipationPhoto`),
+notícias, duas portas de transparência e parceiros. Projetos sem fotografia
+recebem capa gráfica da marca no catálogo, marcada como decorativa e fora
+do índice de busca. Nenhum número, resultado ou frase institucional novo
+foi criado; os novos rótulos estão na configuração em Markdown.
+
+Verificação em 21/12/2026: `npm run check`, `npm test` (36),
+`npm run test:review` (21), `npm run build`, `npm run test:browser` (20,
+com axe e reflow de 320 a 1440 px) e `npm run verify:build` sem falhas;
+axe sem violações em 19 páginas a 1440 e 375 px. O aceite visual e os
+testes manuais com leitor de tela seguem pendentes.

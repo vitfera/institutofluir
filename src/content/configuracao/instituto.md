@@ -13,14 +13,15 @@ homeHeroSources:
   - festival-das-minas
 homeHeroPhoto: /imagens/projetos/raias-do-amanha-orientacao.webp
 homeParticipationPhoto: /imagens/projetos/festival-das-minas-oficina.webp
+# A ordem desta lista vale para a home e para o início do catálogo de projetos.
 homeProjectHighlights:
+  - project: raias-do-amanha
+    accent: teal
+    description: Uma iniciativa de natação e acesso ao esporte.
   - project: festival-das-minas
     photo: /imagens/projetos/festival-das-minas-feira-noturna.webp
     accent: orange
     description: Feira de empreendedoras, shows, oficinas, rodas de conversa e atividades para crianças.
-  - project: raias-do-amanha
-    accent: teal
-    description: Uma iniciativa de natação e acesso ao esporte.
 cnpj: 45.574.799/0001-68
 navigation:
   - { label: Início, href: / }

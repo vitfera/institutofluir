@@ -5,9 +5,16 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import Icon from '../../components/Icon.astro';
 import { getInstitute, getProjectsForView } from '../../lib/content';
 import '../../styles/projects.css';
-const { ui, navigation } = await getInstitute();
+const { ui, navigation, homeProjectHighlights = [] } = await getInstitute();
 const title = navigation.find(link => link.href === '/projetos/')!.label;
+// Os destaques da home abrem o catálogo, na mesma ordem definida na configuração.
+const highlightOrder = homeProjectHighlights.map(({ project }) => project);
+const highlightRank = (id: string) => {
+  const index = highlightOrder.indexOf(id);
+  return index < 0 ? highlightOrder.length : index;
+};
 const projects = (await getProjectsForView()).sort((a, b) =>
+  highlightRank(a.id) - highlightRank(b.id) ||
   Number(b.data.featured) - Number(a.data.featured) || Number(Boolean(b.data.cover)) - Number(Boolean(a.data.cover)) ||
   a.data.title.localeCompare(b.data.title, 'pt-BR'),
 );

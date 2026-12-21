@@ -84,6 +84,7 @@ ui:
   purposeTitle: Áreas de atuação
   projectsTitle: Nossos projetos
   allProjects: Ver todos os projetos
+  projectsDescription: Iniciativas de cultura, esporte e formação realizadas pelo Instituto Fluir.
   transparencyEyebrow: Informação com clareza
   transparencyTitle: Conhecer também é acompanhar.
   transparencyDescription: Acesse informações institucionais, documentos e a área dedicada às parcerias públicas.

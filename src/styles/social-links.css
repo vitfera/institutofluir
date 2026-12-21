@@ -8,15 +8,16 @@
 .social-link {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   color: inherit;
   border: 1px solid currentColor;
-  border-radius: 3px;
+  border-radius: 50%;
+  transition: background-color .15s, color .15s, border-color .15s;
 }
 
 .social-link:hover {
-  background: white;
-  border-color: white;
-  color: var(--navy);
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
 }

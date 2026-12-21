@@ -10,8 +10,8 @@ const { ui, navigation } = await getInstitute();
 const documents = await getTransparencyDocumentsForView();
 const title = navigation.find(link => link.href === '/transparencia/')!.label;
 const destinations = [
-  { label: ui.homeDocuments, href: '/transparencia/institucional/' },
-  { label: ui.partnerships, href: '/transparencia/parcerias/' },
+  { label: ui.homeDocuments, href: '/transparencia/institucional/', description: ui.institutionalTransparencyDescription },
+  { label: ui.partnerships, href: '/transparencia/parcerias/', description: ui.partnershipsDescription },
 ];
 ---
 <BaseLayout title={title} description={ui.transparencyDescription}>
@@ -19,7 +19,7 @@ const destinations = [
   <div class="container content-section" data-document-browser>
     <nav class="transparency-index" aria-label={ui.homeTransparencyTitle}>
       <ul role="list">
-        {destinations.map(link => <li><a href={link.href}>{link.label}<Icon name="arrow" size={20} /></a></li>)}
+        {destinations.map(link => <li><a href={link.href}><span class="door-label">{link.label}</span><span class="door-description">{link.description}</span><Icon name="arrow" size={24} /></a></li>)}
       </ul>
     </nav>
     <DocumentFilters documents={documents} />
@@ -27,27 +27,34 @@ const destinations = [
   </div>
 </BaseLayout>
 <style>
-  .transparency-index { margin-bottom: 2rem; }
+  .transparency-index { margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
   .transparency-index ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 1.25rem;
+    gap: 1.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
   .transparency-index a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .8rem;
-    padding: 1rem 0;
-    font-size: clamp(1.15rem, 2.2vw, 1.6rem);
-    font-weight: 650;
-    border-block: 1px solid var(--line);
+    display: grid;
+    gap: .5rem;
+    height: 100%;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--navy-deep);
+    color: #fff;
+    border-start-end-radius: var(--flow-small);
+    text-decoration: none;
+    transition: background-color .2s;
   }
-  @media (max-width: 580px) {
+  .transparency-index li + li a { background: var(--navy); }
+  .transparency-index a:hover { background: #31557a; }
+  .transparency-index a:focus-visible { outline-color: var(--navy-deep); }
+  .door-label { font-family: var(--font-display); font-size: clamp(1.9rem, 3.2vw, 2.6rem); font-weight: 700; line-height: 1; }
+  .transparency-index a:hover .door-label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  .door-description { max-width: 38ch; color: #dce6ee; }
+  .transparency-index svg { margin-top: .5rem; color: var(--orange); }
+  @media (max-width: 680px) {
     .transparency-index ul { grid-template-columns: minmax(0, 1fr); }
-    .transparency-index li + li a { border-top: 0; }
   }
 </style>

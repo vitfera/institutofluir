@@ -19,7 +19,7 @@ const { label, links } = Astro.props;
   ul {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-    gap: 0 1rem;
+    gap: 1rem;
     list-style: none;
     padding: 0;
     margin: 0;
@@ -29,13 +29,20 @@ const { label, links } = Astro.props;
     align-items: center;
     justify-content: space-between;
     gap: .85rem;
-    min-height: 3.5rem;
-    padding: .65rem 0;
-    border-top: 1px solid var(--line);
+    height: 100%;
+    min-height: 5rem;
+    padding: 1.1rem 1.35rem;
+    background: var(--mist);
+    border-start-end-radius: var(--flow-small);
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.1;
     text-decoration: none;
-    font-size: clamp(1rem, 1.8vw, 1.25rem);
-    font-weight: 650;
+    transition: background-color .15s;
   }
-  a:hover { text-decoration: underline; }
+  a:hover { background: var(--fluir-water); text-decoration: underline; text-decoration-thickness: 2px; }
+  a :global(svg) { color: var(--teal); transition: transform .2s; }
+  a:hover :global(svg) { transform: translateX(4px); }
   a:focus-visible { outline-color: var(--ink); }
 </style>

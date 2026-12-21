@@ -4,10 +4,9 @@ import Icon from './Icon.astro';
 import SocialLinks from './SocialLinks.astro';
 
 const institute = await getInstitute();
-const { ui, navigation } = institute;
+const { ui, navigation, institutionalLinks } = institute;
 const contact = contactLinks(institute.telefoneE164);
-const links = [
-  { label: ui.institutional, href: '/institucional/' },
+const siteLinks = [
   ...navigation.filter(link => link.href !== '/'),
   { label: ui.partners, href: '/parceiros/' },
   { label: ui.faq, href: '/faq/' },
@@ -15,71 +14,159 @@ const links = [
 ---
 
 <footer class="site-footer" data-pagefind-ignore>
-  <div class="container">
-    <div class="footer-main">
-      <div class="footer-identity">
-        <a href="/" class="footer-brand">
-          <img src="/imagens/instituto-fluir.png" width="104" height="78" alt={institute.title} loading="lazy" />
-        </a>
-        <p>{ui.heroTitle}</p>
-        {institute.cnpj && <p class="cnpj">{ui.cnpj} {institute.cnpj}</p>}
-      </div>
-      <nav aria-label={ui.footerLegal}>
-        <ul class="footer-navigation" role="list">
-          {links.map(link => <li><a href={link.href}>{link.label}</a></li>)}
-        </ul>
-      </nav>
-      <div class="footer-contacts">
+  <div class="footer-contact">
+    <div class="container footer-contact-inner">
+      <div class="footer-contact-copy">
         <h2>{ui.footerTitle}</h2>
+        <p>{ui.footerDescription}</p>
+      </div>
+      <div class="footer-contacts">
         <a class="footer-phone" href={contact.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`${ui.whatsappOnly}: ${contact.display}`}>
-          <span><small>{ui.whatsappOnly}</small>{contact.display}</span><Icon name="external" size={18} />
+          <small>{ui.whatsappOnly}</small>
+          <span>{contact.display}<Icon name="external" size={22} /></span>
         </a>
         {institute.email && <a class="footer-email" href={`mailto:${institute.email}`}>{institute.email}</a>}
-        <SocialLinks />
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>© {new Date().getFullYear()} {institute.title}</p>
-      <nav aria-label="Informações legais">
-        <a href="/politica-de-privacidade/">{ui.privacy}</a>
-        <a href="/acessibilidade/">{ui.accessibility}</a>
-      </nav>
+  </div>
+
+  <div class="footer-base">
+  <div class="container footer-main">
+    <div class="footer-identity">
+      <a href="/" class="footer-brand">
+        <img src="/imagens/instituto-fluir.png" width="200" height="150" alt={institute.title} loading="lazy" />
+      </a>
+      <p>{ui.heroTitle}</p>
+      {institute.cnpj && <p class="cnpj">{ui.cnpj} {institute.cnpj}</p>}
+      <SocialLinks />
     </div>
+    <nav class="footer-nav" aria-label={ui.footerLegal}>
+      <div>
+        <h2>{ui.institutional}</h2>
+        <ul role="list">{institutionalLinks.map(link => <li><a href={link.href}>{link.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>{ui.footerSiteMap}</h2>
+        <ul role="list">{siteLinks.map(link => <li><a href={link.href}>{link.label}</a></li>)}</ul>
+      </div>
+    </nav>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {new Date().getFullYear()} {institute.title} · {ui.organization}</p>
+    <nav aria-label="Informações legais">
+      <a href="/politica-de-privacidade/">{ui.privacy}</a>
+      <a href="/acessibilidade/">{ui.accessibility}</a>
+    </nav>
+  </div>
   </div>
 </footer>
 
 <style>
-  .site-footer { background: var(--navy); color: #fff; border-top: .25rem solid var(--orange); }
-  .site-footer .container { width: min(var(--page-max), calc(100% - 2.5rem)); }
+  .site-footer { color: var(--ink); }
+  .footer-base { background: var(--mist); }
+  .site-footer a { text-decoration: none; }
+  .site-footer a:hover { text-decoration: underline; }
+
+  .footer-contact {
+    position: relative;
+    overflow: hidden;
+    background: var(--navy-deep);
+    color: #fff;
+    border-start-end-radius: var(--flow);
+  }
+  .footer-contact {
+    --ring: clamp(12rem, 22vw, 20rem);
+    --ring-right: clamp(-7rem, -6vw, -3rem);
+    --ring-bottom: clamp(-10rem, -10vw, -5rem);
+  }
+  .footer-contact::before {
+    content: '';
+    position: absolute;
+    right: var(--ring-right);
+    bottom: var(--ring-bottom);
+    width: var(--ring);
+    aspect-ratio: 1;
+    border: clamp(1.4rem, 3vw, 2.75rem) solid var(--aqua);
+    border-radius: 50%;
+  }
+  .footer-contact::after {
+    content: '';
+    position: absolute;
+    right: calc(var(--ring-right) + var(--ring) * .8);
+    bottom: calc(var(--ring-bottom) + var(--ring) * 1.02);
+    width: clamp(1rem, 1.8vw, 1.5rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+  .footer-contact-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+    padding-inline-end: clamp(0rem, 14vw, 12rem);
+  }
+  .footer-contact h2 { margin: 0 0 .75rem; font-size: clamp(2.75rem, 6vw, 5rem); }
+  .footer-contact p { margin: 0; max-width: 48ch; font-size: 1.2rem; color: #dce6ee; }
+  .footer-contacts { display: grid; gap: .5rem; min-width: 0; }
+  .footer-phone { display: grid; gap: .15rem; color: #fff; }
+  .footer-phone small { color: var(--aqua-light); font-size: .9rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .footer-phone span {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .footer-contact .footer-email { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; font-size: 1.1rem; color: #fff; text-decoration: underline; text-decoration-color: #ffffff80; text-underline-offset: .3em; }
+  .footer-contact .footer-email:hover { text-decoration-color: #fff; }
+  .footer-contact :global(a:focus-visible) { outline-color: #fff; }
+
   .footer-main {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
-    gap: 2rem clamp(1rem, 4vw, 3.5rem);
-    align-items: start;
-    padding-bottom: 2rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+    padding-block: clamp(2.75rem, 6vw, 4.5rem);
   }
-  .footer-brand { display: inline-flex; background: #fff; border-radius: 3px; margin-bottom: .75rem; }
-  .footer-identity p { margin: 0; max-width: 24ch; }
-  .footer-identity .cnpj { margin-top: .5rem; }
-  .footer-navigation {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 .85rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  .footer-brand { display: inline-flex; margin-bottom: 1rem; }
+  .footer-brand img { width: 128px; height: 96px; object-fit: contain; }
+  .footer-identity p { margin: 0; max-width: 26ch; font-size: 1.1rem; }
+  .footer-identity .cnpj { margin-top: .5rem; color: var(--muted); font-size: .95rem; }
+  .footer-identity :global(.social-links) { margin-top: 1.25rem; }
+  .footer-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+  .footer-nav h2 { margin: 0 0 .5rem; color: var(--teal); font-size: 1rem; letter-spacing: .12em; text-transform: uppercase; }
+  .footer-nav ul { margin: 0; padding: 0; list-style: none; }
+  .footer-nav a { display: flex; align-items: center; min-height: 44px; font-weight: 600; }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem 1.5rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .95rem;
   }
-  .footer-navigation a { display: flex; align-items: center; min-height: 44px; }
-  .footer-navigation a, .footer-bottom a { text-decoration: none; }
-  .footer-navigation a:hover, .footer-bottom a:hover { text-decoration: underline; }
-  .footer-contacts { gap: .25rem; }
-  .footer-contacts h2 { margin: 0; font-size: 1.55rem; }
-  .footer-phone { gap: .65rem; font-size: 1.2rem; }
-  .footer-phone small { margin: 0; color: #edf6f5; }
-  .footer-email { padding-block: .4rem; }
-  .footer-bottom { align-items: center; border-color: #93a5b5; color: #fff; font-size: .9rem; }
   .footer-bottom p { margin: 0; }
-  .site-footer :global(a:focus-visible) { outline-color: #fff; }
-  @media (max-width: 920px) { .footer-main { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
-  @media (max-width: 600px) { .footer-main { grid-template-columns: minmax(0, 1fr); } }
+  .footer-bottom nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+  .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  @media (max-width: 860px) {
+    .footer-contact-inner, .footer-main { grid-template-columns: minmax(0, 1fr); }
+    .footer-contact-inner { align-items: start; }
+  }
+  @media (max-width: 600px) {
+    .footer-contact { --ring: 9rem; --ring-right: -3rem; --ring-bottom: -4.5rem; }
+    .footer-contact-inner { padding-bottom: 6rem; }
+  }
+  @media (max-width: 359px) {
+    .footer-nav { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  }
 </style>

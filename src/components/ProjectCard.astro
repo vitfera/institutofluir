@@ -9,7 +9,7 @@ interface Props { project: CollectionEntry<'projetos'> }
 
 const { project } = Astro.props;
 const { ui } = await getInstitute();
-const { brand, title, description, area, city, draft, status } = project.data;
+const { brand, title, description, area, city, draft, status, accent } = project.data;
 const { cover } = projectMedia(project.data, import.meta.env.DEV);
 const statuses = {
   institucional: ui.statusInstitutional,
@@ -18,19 +18,21 @@ const statuses = {
   concluido: ui.statusCompleted,
 };
 ---
-<article class:list={['project-card', { 'project-card--has-cover': cover }]} data-project-area={area}>
-  {cover && (
+<article class:list={['project-card', `project-card--${accent}`, { 'project-card--has-cover': cover }]} data-project-area={area}>
+  {cover ? (
     <div class="project-photo">
       <img src={thumbnailUrl(cover.src)}
         srcset={cover.width > 640 ? `${thumbnailUrl(cover.src)} 640w, ${cover.src} ${cover.width}w` : undefined}
-        sizes="(max-width: 680px) calc(100vw - 32px), (max-width: 1288px) 42vw, 500px"
+        sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1360px) 46vw, 620px"
         width={cover.width} height={cover.height} alt={cover.alt} loading="lazy" decoding="async" />
     </div>
+  ) : (
+    <div class="project-photo project-photo--brand" aria-hidden="true" data-pagefind-ignore><span>{title}</span></div>
   )}
   <div class="project-card-copy">
     {brand && <img class="project-card-brand" src={thumbnailUrl(brand.src)} width={brand.width} height={brand.height} alt="" loading="lazy" decoding="async" />}
     <p class="project-card-area">{area}</p>
-    <h2><a href={`/projetos/${project.id}/`}>{title}<Icon name="arrow" size={20} /></a></h2>
+    <h2><a href={`/projetos/${project.id}/`}>{title}<Icon name="arrow" size={22} /></a></h2>
     <p>{description}</p>
     <p class="project-meta">{statuses[status]}{city && ` · ${city}`}{draft && <span class="review-badge">{ui.reviewBadge}</span>}</p>
   </div>

@@ -9,7 +9,7 @@ const current = Astro.url.pathname;
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label={institute.title}><img src="/imagens/instituto-fluir.png" width="200" height="150" alt={institute.title} /></a>
-    <div class="mobile-actions"><SearchControl /><button class="icon-button menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" hidden><Icon name="menu" /><span>{ui.menu}</span></button></div>
+    <div class="mobile-actions"><SearchControl /><a class="button button--sun header-support" href="/contato/">{ui.headerSupport}</a><button class="icon-button menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" hidden><Icon name="menu" /><span>{ui.menu}</span></button></div>
     <nav id="primary-nav" aria-label={ui.navigation}>
       <a href="/" aria-current={current === '/' ? 'page' : undefined}>{navigation[0]?.label}</a>
       <details class:list={['institutional-menu', { 'institutional-menu--current': current.startsWith('/institucional/') }]}><summary>{ui.institutional}<Icon name="chevron" size={15} /></summary><div class="submenu">{institutionalLinks.map(link => <a href={link.href} aria-current={current === link.href ? 'page' : undefined}>{link.label}</a>)}</div></details>
@@ -44,21 +44,44 @@ const current = Astro.url.pathname;
 </script>
 
 <style>
-  .site-header { background: #fff; }
-  .header-inner { width: min(var(--page-max), calc(100% - 2.5rem)); min-height: 82px; }
-  .header-inner .brand { width: 104px; }
-  .header-inner .brand img { display: block; width: 104px; height: 76px; }
-  #primary-nav { font-size: 1rem; gap: clamp(.6rem, 1.5vw, 1.45rem); }
-  #primary-nav > a, .institutional-menu summary { font-weight: 600; }
-  #primary-nav > a:hover, #primary-nav > a[aria-current], .institutional-menu--current summary,
-  .institutional-menu summary:hover { text-decoration: underline; text-underline-offset: .35em; }
-  .mobile-actions :global(.icon-button) { border-radius: 3px; }
+  .header-inner { gap: .75rem 1.5rem; }
+  .brand img { display: block; width: 112px; height: 84px; object-fit: contain; }
+  #primary-nav { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; }
+  #primary-nav > a, .institutional-menu summary { position: relative; }
+  #primary-nav > a:hover, .institutional-menu summary:hover { color: var(--teal); }
+  .header-support { display: none; min-height: 44px; padding-block: .5rem; }
   @media (min-width: 1024px) {
-    .header-inner { justify-content: flex-start; }
-    #primary-nav { margin-inline-start: auto; }
+    .header-inner { justify-content: flex-start; flex-wrap: nowrap; }
+    #primary-nav { margin-inline-start: auto; gap: clamp(.9rem, 1.6vw, 1.6rem); }
+    #primary-nav > a::after, .institutional-menu summary::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -.1rem;
+      width: .45rem;
+      height: .45rem;
+      border-radius: 50%;
+      background: var(--orange);
+      transform: translateX(-50%) scale(0);
+      transition: transform .2s;
+    }
+    #primary-nav > a[aria-current]::after, .institutional-menu--current summary::after { transform: translateX(-50%) scale(1); }
+    #primary-nav > a[aria-current], .institutional-menu--current summary { color: var(--navy); }
+  }
+  @media (min-width: 1240px) {
+    .header-support { display: inline-flex; margin-inline-start: .25rem; }
   }
   @media (max-width: 1023px) {
-    #primary-nav { gap: 0; }
-    .header-inner { gap: .5rem; }
+    .brand img { width: 88px; height: 66px; }
+    #primary-nav { font-size: 1.15rem; }
+    #primary-nav > a[aria-current], .institutional-menu--current summary { color: var(--teal); }
+    #primary-nav > a[aria-current]::before {
+      content: '';
+      width: .5rem;
+      height: .5rem;
+      margin-inline-end: .35rem;
+      border-radius: 50%;
+      background: var(--orange);
+    }
   }
 </style>

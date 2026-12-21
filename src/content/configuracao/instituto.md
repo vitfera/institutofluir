@@ -12,14 +12,16 @@ homeHeroSources:
   - raias-do-amanha
   - festival-das-minas
 homeHeroPhoto: /imagens/projetos/raias-do-amanha-orientacao.webp
+homeParticipationPhoto: /imagens/projetos/festival-das-minas-oficina.webp
+# A ordem desta lista vale para a home e para o início do catálogo de projetos.
 homeProjectHighlights:
+  - project: raias-do-amanha
+    accent: teal
+    description: Uma iniciativa de natação e acesso ao esporte.
   - project: festival-das-minas
     photo: /imagens/projetos/festival-das-minas-feira-noturna.webp
     accent: orange
     description: Feira de empreendedoras, shows, oficinas, rodas de conversa e atividades para crianças.
-  - project: raias-do-amanha
-    accent: teal
-    description: Uma iniciativa de natação e acesso ao esporte.
 cnpj: 45.574.799/0001-68
 navigation:
   - { label: Início, href: / }
@@ -35,7 +37,7 @@ institutionalLinks:
   - { label: Equipe, href: /institucional/equipe/ }
   - { label: Governança, href: /institucional/governanca/ }
 areas:
-  - { title: Cultura, description: Expressões artísticas, memória e identidade cultural. }
+  - { title: Cultura, description: 'Expressões artísticas, memória e identidade cultural.' }
   - { title: Esporte, description: Práticas esportivas e inclusão social. }
   - { title: Formação, description: Capacitação profissional e desenvolvimento comunitário. }
 ui:
@@ -55,7 +57,19 @@ ui:
   heroProjects: Ver projetos
   heroCalls: Ver inscrições
   homeQuickAccess: Acesso rápido
+  homeNameTitle: O significado do nome
+  homeNameWord: fluir
+  homeNameClass: verbo
+  homeNameDefinition: O escorrer de um líquido se adaptando ao seu percurso.
+  homeNameMeaning: No sentido figurado, demonstra a adequação de atuação do Instituto conforme as necessidades e desejos da sociedade.
+  homeProjectsKicker: O que fazemos
+  homeMoreProjects: Mais projetos
+  homeParticipationKicker: Participe
+  homeNewsKicker: Acontece
+  homeTransparencyKicker: Transparência
+  homePartnersKicker: Em rede
   homeSupport: Apoiar o Instituto
+  headerSupport: Apoie
   homeInstitutionTitle: O Instituto Fluir
   homeInstitutionDescription: O Fluir promove feiras de empreendedoras, oficinas culturais e atividades de natação em Goiás.
   homeParticipationTitle: Quer participar de um projeto?
@@ -71,6 +85,7 @@ ui:
   purposeTitle: Áreas de atuação
   projectsTitle: Nossos projetos
   allProjects: Ver todos os projetos
+  projectsDescription: Iniciativas de cultura, esporte e formação realizadas pelo Instituto Fluir.
   transparencyEyebrow: Informação com clareza
   transparencyTitle: Conhecer também é acompanhar.
   transparencyDescription: Acesse informações institucionais, documentos e a área dedicada às parcerias públicas.
@@ -124,6 +139,7 @@ ui:
   emptyCalls: Os chamamentos serão disponibilizados após revisão e aprovação para publicação.
   footerTitle: Vamos conversar?
   footerDescription: Entre em contato pelo WhatsApp ou por e-mail.
+  footerSiteMap: Navegue
   whatsappOnly: Somente WhatsApp
   whatsapp: Conversar pelo WhatsApp
   footerLegal: Instituto Fluir

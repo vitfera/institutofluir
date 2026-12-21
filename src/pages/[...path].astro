@@ -91,10 +91,13 @@ const supportingLinks = [
   .document-transcription :global(th) { text-align: start; }
   .overview-nav { padding-block: clamp(2rem, 5vw, 4.5rem); }
   .supporting-nav { margin-top: 3rem; }
-  .contact-channels { max-width: 65ch; margin-top: 2rem; }
-  .contact-channels h2 { font-size: 1.65rem; }
-  .contact-channels ul { margin: .65rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-  .contact-channels li { display: grid; gap: .2rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
-  .contact-channels span { color: var(--muted); }
-  .contact-channels a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 650; overflow-wrap: anywhere; }
+  .contact-channels { margin-top: clamp(2rem, 5vw, 3rem); }
+  .contact-channels h2 { margin-bottom: 1.25rem; font-size: clamp(2rem, 3.5vw, 2.75rem); }
+  .contact-channels ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .contact-channels li { display: grid; gap: .35rem; padding: clamp(1.5rem, 3vw, 2.25rem); background: var(--navy-deep); color: #fff; border-start-end-radius: var(--flow-small); }
+  .contact-channels li + li { background: var(--navy); }
+  .contact-channels span { color: var(--aqua-light); font-size: .9rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .contact-channels a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 700; line-height: 1.1; overflow-wrap: anywhere; text-decoration: none; }
+  .contact-channels a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .contact-channels a:focus-visible { outline-color: #fff; }
 </style>

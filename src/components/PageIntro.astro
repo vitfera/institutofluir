@@ -14,24 +14,55 @@ const { title, description, eyebrow, trail } = Astro.props;
 <header class:list={['page-intro-band', { 'page-intro-band--breadcrumb': trail }]}>
   <div class="page-intro container">
     {trail && <Breadcrumb items={trail} current={title} />}
-    {eyebrow && <p class="page-context">{eyebrow}</p>}
+    {eyebrow && <p class="kicker">{eyebrow}</p>}
     <h1 data-pagefind-meta="title">{title}</h1>
-    <p class="lede" data-pagefind-meta="description">{description}</p>
+    {description && <p class="lede" data-pagefind-meta="description">{description}</p>}
   </div>
 </header>
 
 <style>
   .page-intro-band {
-    background: #fff;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: clamp(1.75rem, 4vw, 3.25rem);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+    background: var(--fluir-water);
+    border-end-end-radius: var(--flow);
+  }
+  .page-intro-band::before {
+    content: '';
+    position: absolute;
+    right: clamp(-9rem, -7vw, -4rem);
+    top: clamp(-11rem, -9vw, -5rem);
+    width: clamp(13rem, 26vw, 24rem);
+    aspect-ratio: 1;
+    border: clamp(1.5rem, 3vw, 2.75rem) solid var(--aqua);
+    border-radius: 50%;
+    opacity: .55;
+  }
+  .page-intro-band::after {
+    content: '';
+    position: absolute;
+    right: clamp(8rem, 22vw, 21rem);
+    top: clamp(2rem, 5vw, 4rem);
+    width: clamp(1.1rem, 2vw, 1.6rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--orange);
   }
   .page-intro {
-    padding-block: clamp(2.1rem, 5vw, 4.5rem) clamp(1.85rem, 4vw, 3.5rem);
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(2.75rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4.5rem);
+    padding-inline-end: clamp(0rem, 14vw, 14rem);
   }
-  .page-intro-band--breadcrumb .page-intro { padding-top: clamp(.9rem, 2vw, 1.6rem); }
-  .page-intro :global(.breadcrumb) { margin-bottom: clamp(1.1rem, 3vw, 2rem); }
-  .page-context { color: var(--muted); margin: 0 0 .65rem; font-weight: 650; }
-  h1 { max-width: 24ch; margin-bottom: .85rem; font-weight: 600; overflow-wrap: anywhere; }
-  .lede { color: var(--muted); margin-bottom: 0; }
+  .page-intro-band--breadcrumb .page-intro { padding-top: clamp(1rem, 2vw, 1.75rem); }
+  .page-intro :global(.breadcrumb) { margin-bottom: clamp(1.25rem, 3vw, 2.25rem); }
+  h1 { max-width: 20ch; margin-bottom: 1rem; color: var(--navy); font-size: clamp(2.9rem, 6.5vw, 5.5rem); overflow-wrap: anywhere; }
+  .lede { margin-bottom: 0; color: var(--ink); }
+  @media (max-width: 640px) {
+    .page-intro-band::before { right: -4.5rem; top: -5.5rem; width: 9rem; border-width: 1.25rem; }
+    .page-intro-band::after { right: 3.25rem; top: .75rem; width: .9rem; }
+    .page-intro { padding-top: 3rem; }
+    .page-intro-band--breadcrumb .page-intro { padding-top: 1rem; }
+  }
 </style>

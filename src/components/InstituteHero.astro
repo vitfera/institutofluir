@@ -50,36 +50,51 @@ const images = project && !project.data.draft
 
 <style>
   .institute-hero {
+    position: relative;
+    overflow: hidden;
     background: var(--fluir-water);
-    border-bottom: 1px solid var(--line);
+    border-end-end-radius: var(--flow);
     padding-block: clamp(2.75rem, 7vw, 6rem);
   }
+  .institute-hero::before {
+    content: '';
+    position: absolute;
+    left: clamp(-12rem, -10vw, -6rem);
+    bottom: clamp(-18rem, -16vw, -9rem);
+    width: clamp(16rem, 30vw, 26rem);
+    aspect-ratio: 1;
+    border: clamp(1.75rem, 3.5vw, 3rem) solid var(--aqua);
+    border-radius: 50%;
+    opacity: .45;
+  }
   .institute-hero-inner {
+    position: relative;
     display: grid;
     align-items: center;
     gap: clamp(2rem, 5vw, 4.75rem);
   }
   h1 {
-    font-size: clamp(2.7rem, 5.3vw, 4.25rem);
-    font-weight: 600;
-    line-height: .98;
     margin: 0 0 1.5rem;
+    color: var(--navy);
+    font-size: clamp(3rem, 6.4vw, 5.75rem);
+    font-weight: 800;
+    line-height: .92;
+    text-transform: uppercase;
   }
-  .institute-summary { max-width: 35ch; font-size: clamp(1.2rem, 2.15vw, 1.75rem); line-height: 1.5; }
+  .institute-summary { max-width: 30ch; font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.4; }
   .institute-summary :global(p) { margin: 0; }
-  .institute-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.45rem; margin-top: 1.75rem; }
-  .institute-actions .button { gap: .65rem; }
+  .institute-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.45rem; margin-top: 2rem; }
   .institute-figure { min-width: 0; margin: 0; }
   .institute-photos {
     display: grid;
     align-items: end;
-    gap: clamp(.4rem, 1.6vw, 1rem);
+    gap: clamp(.6rem, 1.6vw, 1.1rem);
   }
   .institute-photos.with-pair { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); }
-  .institute-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
-  .institute-photos img + img { aspect-ratio: 3 / 4; }
+  .institute-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-start-end-radius: var(--flow); }
+  .institute-photos img + img { aspect-ratio: 3 / 4; border-radius: 0 0 0 var(--flow-small); }
   figcaption { display: flex; justify-content: flex-end; padding-inline: .2rem; }
   @media (min-width: 701px) {
-    .institute-hero-inner.with-photos { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+    .institute-hero-inner.with-photos { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
   }
 </style>

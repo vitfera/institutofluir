@@ -2,11 +2,19 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import Icon from '../../components/Icon.astro';
 import { getInstitute, getProjectsForView } from '../../lib/content';
 import '../../styles/projects.css';
-const { ui, navigation } = await getInstitute();
+const { ui, navigation, homeProjectHighlights = [] } = await getInstitute();
 const title = navigation.find(link => link.href === '/projetos/')!.label;
+// Os destaques da home abrem o catálogo, na mesma ordem definida na configuração.
+const highlightOrder = homeProjectHighlights.map(({ project }) => project);
+const highlightRank = (id: string) => {
+  const index = highlightOrder.indexOf(id);
+  return index < 0 ? highlightOrder.length : index;
+};
 const projects = (await getProjectsForView()).sort((a, b) =>
+  highlightRank(a.id) - highlightRank(b.id) ||
   Number(b.data.featured) - Number(a.data.featured) || Number(Boolean(b.data.cover)) - Number(Boolean(a.data.cover)) ||
   a.data.title.localeCompare(b.data.title, 'pt-BR'),
 );
@@ -15,8 +23,10 @@ const areas = [...new Set(projects.map(project => project.data.area))].sort();
 <BaseLayout title={title} description={ui.projectsDescription} type={ui.project}>
   <PageIntro title={title} description={ui.projectsDescription} />
   <section class="container content-section">
-    <p><a class="text-link" href="/chamamentos/">{ui.projectCallsLink}</a></p>
-    {areas.length > 1 && <div class="project-filter" id="project-filter" hidden><label for="project-area">{ui.filterLabel}</label><select id="project-area"><option value="">{ui.filterAll}</option>{areas.map(area => <option value={area}>{area}</option>)}</select></div>}
+    <div class="project-toolbar">
+      <p><a class="text-link" href="/chamamentos/">{ui.projectCallsLink}<Icon name="arrow" size={18} /></a></p>
+      {areas.length > 1 && <div class="project-filter" id="project-filter" hidden><label for="project-area">{ui.filterLabel}</label><select id="project-area"><option value="">{ui.filterAll}</option>{areas.map(area => <option value={area}>{area}</option>)}</select></div>}
+    </div>
     <div class="project-grid">{projects.map(project => <ProjectCard project={project} />)}</div>
     <p id="no-projects" class="empty-state" role="status" hidden>{ui.noProjects}</p>
   </section>

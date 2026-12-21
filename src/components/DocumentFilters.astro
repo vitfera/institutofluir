@@ -118,10 +118,9 @@ const metadata = instruments.map(({ id, data }) => ({
     align-items: end;
     gap: .8rem 1rem;
     margin-bottom: 2rem;
-    padding: clamp(1rem, 3vw, 1.75rem);
-    background: #fff;
-    border: 1px solid var(--line);
-    border-top: .1875rem solid var(--navy);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--mist);
+    border-start-end-radius: var(--flow-small);
   }
   .document-filter-query, .document-filter-options > div { display: grid; min-width: 0; gap: .35rem; }
   details, .document-filter-status { grid-column: 1/-1; }
@@ -141,10 +140,11 @@ const metadata = instruments.map(({ id, data }) => ({
     color: var(--ink);
     background: #fff;
     border: 1px solid var(--muted);
-    border-radius: 3px;
+    border-radius: 12px;
   }
-  button { font-weight: 600; }
-  button:hover { background: var(--paper); }
+  input, select { min-height: 48px; padding-inline: .85rem; }
+  button { padding-inline: 1.1rem; border-radius: 999px; font-weight: 700; }
+  button:hover { background: var(--fluir-water); }
   .document-filter-status { margin: 0; color: var(--muted); }
   @media (max-width: 420px) {
     .document-filter-query { grid-column: 1/-1; }
